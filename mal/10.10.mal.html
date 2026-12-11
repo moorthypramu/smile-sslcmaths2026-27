@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>വ്യത്തങ്ങളും വരകളും · SCERT ഗണിതം 10 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 വ്യത്തങ്ങളും വരകളും <span>SCERT ഗണിതം 10</span></h1>
+        <div class="subhead">ഞാണുകൾ, ലംബഞാണുകൾ, തൊടുവര–ഛേദരേഖ സിദ്ധാന്തങ്ങൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⭕ വ്യത്തങ്ങളും വരകളും</span>
+            <span>കേരള SCERT · അധ്യായം 10</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (അധ്യായം 10: വ്യത്തങ്ങളും വരകളും)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "ഒരു വ്യത്തത്തിലെ രണ്ട് ഞാണുകൾ വ്യത്തത്തിനുള്ളിൽ ഖണ്ഡിക്കുന്നു. ഒരു ഞാണിന്റെ ഭാഗങ്ങൾ 3 സെ.മീ, 8 സെ.മീ. മറ്റേ ഞാണിന്റെ ഒരു ഭാഗം 4 സെ.മീ ആയാൽ മറ്റേ ഭാഗം എത്ര?",
+                steps: [
+                    { text: "ഞാണുകൾ വ്യത്തത്തിനുള്ളിൽ ഖണ്ഡിക്കുമ്പോൾ: AP × PB = CP × PD." },
+                    { text: "ഒരു ഞാണിന്റെ ഭാഗങ്ങൾ 3, 8 ⇒ ഗുണനഫലം = 3 × 8 = 24." },
+                    { text: "മറ്റേ ഞാണിന്റെ ഒരു ഭാഗം 4, മറ്റേത് x ⇒ 4x = 24." },
+                    { text: "x = 6 സെ.മീ." },
+                    { text: "<strong>മറ്റേ ഭാഗം = 6 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "ഒരു വ്യത്തത്തിന്റെ വ്യാസത്തെ ലംബമായ ഒരു ഞാൺ മുറിക്കുന്നു. വ്യാസത്തിന്റെ ഭാഗങ്ങൾ 4 സെ.മീ, 9 സെ.മീ. ഞാണിന്റെ പകുതി നീളം എത്ര?",
+                steps: [
+                    { text: "വ്യാസത്തിന് ലംബമായ ഞാണിന്: ab = c², ഇവിടെ a, b വ്യാസത്തിന്റെ ഭാഗങ്ങൾ, c ഞാണിന്റെ പകുതി." },
+                    { text: "a = 4, b = 9 ⇒ c² = 36 ⇒ c = 6 സെ.മീ." },
+                    { text: "ഞാണിന്റെ പകുതി = 6 സെ.മീ, പൂർണ്ണ ഞാൺ = 12 സെ.മീ." },
+                    { text: "<strong>ഞാണിന്റെ പകുതി = 6 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "ഞാണുകൾ ഖണ്ഡിക്കുന്ന ആശയം ഉപയോഗിച്ച് √6 സെ.മീ നീളമുള്ള ഒരു വര വരയ്ക്കുക.",
+                steps: [
+                    { text: "6 = 3 × 2 എന്ന് എഴുതുക." },
+                    { text: "വ്യാസം 3 + 2 = 5 സെ.മീ ആയ ഒരു വ്യത്തം വരയ്ക്കുക." },
+                    { text: "വ്യാസത്തിൽ 3 സെ.മീ, 2 സെ.മീ ആയി വിഭജിക്കുന്ന ബിന്ദു അടയാളപ്പെടുത്തുക." },
+                    { text: "ആ ബിന്ദുവിലൂടെ വ്യാസത്തിന് ലംബമായി ഞാൺ വരയ്ക്കുക." },
+                    { text: "ഞാണിന്റെ പകുതി = √(3 × 2) = √6 സെ.മീ." },
+                    { text: "<strong>ഞാണിന്റെ പകുതി √6 സെ.മീ നീളം നൽകുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "6 സെ.മീ വീതിയും 4 സെ.മീ ഉയരവുമുള്ള ഒരു ചതുരം വരയ്ക്കുക. (i) അതേ പരപ്പളവുള്ളതും ഒരു വശം 7 സെ.മീ ആയതുമായ ചതുരം വരയ്ക്കുക. (ii) അതേ പരപ്പളവുള്ള ഒരു സമചതുരം വരയ്ക്കുക.",
+                steps: [
+                    { text: "ചതുരത്തിന്റെ പരപ്പളവ് = 6 × 4 = 24 ച.സെ.മീ." },
+                    { text: "<strong>(i)</strong> പുതിയ ചതുരം: ഒരു വശം 7 സെ.മീ ⇒ മറ്റേ വശം = 24/7 ≈ 3.43 സെ.മീ." },
+                    { text: "<strong>(ii)</strong> അതേ പരപ്പളവുള്ള സമചതുരം: വശം = √24 = 2√6 ≈ 4.90 സെ.മീ." },
+                    { text: "<strong>(i) വശങ്ങൾ 7 സെ.മീ, 24/7 സെ.മീ, (ii) വശം 2√6 സെ.മീ ആയ സമചതുരം</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ഒരു ബിന്ദു P വ്യത്തകേന്ദ്രത്തിൽ നിന്ന് d അകലത്തിലാണ്. P-യിലൂടെയുള്ള ഒരു വര വ്യത്തത്തെ X, Y എന്നിവയിൽ ഖണ്ഡിക്കുന്നു. r = 6 സെ.മീ, d = 4 സെ.മീ ആയാൽ PX × PY കണ്ടെത്തുക.",
+                steps: [
+                    { text: "തൊടുവര–ഛേദരേഖ സിദ്ധാന്തം: PX × PY = |r² − d²|." },
+                    { text: "= |6² − 4²| = |36 − 16| = 20." },
+                    { text: "<strong>PX × PY = 20 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "ഒരു ബാഹ്യബിന്ദു P-യിൽ നിന്ന് തൊടുവര PT-യും ഛേദരേഖ PXY-യും വരയ്ക്കുന്നു. PT = 6 സെ.മീ, PX = 4 സെ.മീ ആയാൽ PY കണ്ടെത്തുക.",
+                steps: [
+                    { text: "തൊടുവര–ഛേദരേഖ സിദ്ധാന്തം: PX × PY = PT²." },
+                    { text: "4 × PY = 6² = 36." },
+                    { text: "PY = 9 സെ.മീ." },
+                    { text: "<strong>PY = 9 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "ചിത്രത്തിൽ വ്യത്തകേന്ദ്രത്തിൽ നിന്നുള്ള ഒരു രേഖ ഒരു ഞാണിനെ രണ്ട് ഭാഗങ്ങളായി മുറിക്കുന്നു. വ്യത്തത്തിന്റെ ആരം 10 സെ.മീ, കേന്ദ്രത്തിൽ നിന്ന് ഞാണിലേക്കുള്ള ദൂരം 6 സെ.മീ. ഞാണിന്റെ പകുതി കണ്ടെത്തുക.",
+                steps: [
+                    { text: "കേന്ദ്രത്തിൽ നിന്നുള്ള ലംബം ഞാണിനെ സമഭാഗം ചെയ്യും." },
+                    { text: "രൂപപ്പെടുന്ന മട്ടത്രികോണത്തിൽ: r² = d² + (ഞാണിന്റെ പകുതി)²." },
+                    { text: "100 = 36 + (ഞാണിന്റെ പകുതി)² ⇒ (ഞാണിന്റെ പകുതി)² = 64." },
+                    { text: "ഞാണിന്റെ പകുതി = 8 സെ.മീ." },
+                    { text: "<strong>ഞാണിന്റെ പകുതി = 8 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "ചിത്രത്തിൽ O എന്നത് 6 സെ.മീ ആരമുള്ള വ്യത്തത്തിന്റെ കേന്ദ്രമാണ്. OP = 4 സെ.മീ, PB = 5 സെ.മീ. ഞാണിന്റെ നീളം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "O-യിലൂടെയും P-യിലൂടെയും പോകുന്ന രേഖ വ്യത്തത്തെ A, B എന്നിവയിൽ ഖണ്ഡിക്കുന്നു. അതിനാൽ AB ഒരു ഞാണാണ്." },
+                    { text: "PX × PY = |r² − d²| ഉപയോഗിച്ച്: PA × PB = r² − OP² = 36 − 16 = 20." },
+                    { text: "PB = 5 സെ.മീ (P വ്യത്തത്തിനുള്ളിൽ) ⇒ PA × 5 = 20 ⇒ PA = 4 സെ.മീ." },
+                    { text: "ഞാൺ AB = PA + PB = 4 + 5 = 9 സെ.മീ." },
+                    { text: "<strong>ഞാൺ AB = 9 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "ചിത്രത്തിൽ A, B എന്നിവയിൽ രണ്ട് വ്യത്തങ്ങൾ കൂട്ടിമുട്ടുന്നു. A, B എന്നിവയെ ബന്ധിപ്പിക്കുന്ന രേഖയിൽ P എന്ന ബിന്ദുവിൽ നിന്ന് PX, PY എന്നീ തൊടുവരകൾ വരയ്ക്കുന്നു. PA = 9 സെ.മീ, PB = 4 സെ.മീ. തൊടുവരകളുടെ നീളം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "ഒരു ബാഹ്യബിന്ദുവിൽ നിന്നുള്ള തൊടുവരയുടെ വർഗം = ഛേദരേഖാ ഭാഗങ്ങളുടെ ഗുണനഫലം." },
+                    { text: "PX² = PA × PB = 9 × 4 = 36." },
+                    { text: "PX = 6 സെ.മീ. ഒരേ ബിന്ദുവിൽ നിന്നുള്ള തൊടുവരകൾ തുല്യമായതിനാൽ PY = 6 സെ.മീ." },
+                    { text: "<strong>ഓരോ തൊടുവരയുടെയും നീളം = 6 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ചിത്രത്തിൽ AB വ്യത്തത്തിന്റെ വ്യാസമാണ്. PA = 16 സെ.മീ, PQ = 8 സെ.മീ. PB കണ്ടെത്തുക.",
+                steps: [
+                    { text: "PQ എന്നത് Q-വിൽ ഒരു തൊടുവരയാണ്, PAB എന്നത് വ്യാസത്തിലൂടെയുള്ള ഛേദരേഖയാണ്." },
+                    { text: "തൊടുവര–ഛേദരേഖ സിദ്ധാന്തം: PQ² = PA × PB." },
+                    { text: "8² = 16 × PB ⇒ 64 = 16 × PB ⇒ PB = 4 സെ.മീ." },
+                    { text: "<strong>PB = 4 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "ചിത്രത്തിൽ O വ്യത്തകേന്ദ്രമാണ്. PX = 5 സെ.മീ, OX = 7 സെ.മീ, OP = 3 സെ.മീ. PY-യുടെ നീളം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "X, Y എന്നിവ വ്യത്തത്തിലുള്ളതിനാൽ OX = OY = ആരം = 7 സെ.മീ." },
+                    { text: "P വ്യത്തത്തിനുള്ളിൽ (OP = 3 < 7). PX × PY = r² − OP² ഉപയോഗിച്ച്: 5 × PY = 49 − 9 = 40." },
+                    { text: "PY = 8 സെ.മീ." },
+                    { text: "<strong>PY = 8 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "ഒരു വ്യത്തത്തിൽ AB, CD എന്നീ ഞാണുകൾ P എന്ന ബിന്ദുവിൽ ഖണ്ഡിക്കുന്നു. AP = 4 സെ.മീ, PB = 9 സെ.മീ, CP = 6 സെ.മീ. PD കണ്ടെത്തുക.",
+                steps: [
+                    { text: "ഞാണുകൾ ഖണ്ഡിക്കുന്ന സിദ്ധാന്തം: AP × PB = CP × PD." },
+                    { text: "4 × 9 = 6 × PD ⇒ 36 = 6 × PD." },
+                    { text: "PD = 6 സെ.മീ." },
+                    { text: "<strong>PD = 6 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "24 സെ.മീ നീളമുള്ള ഒരു ഞാൺ വ്യത്തകേന്ദ്രത്തിൽ നിന്ന് 5 സെ.മീ അകലത്തിലാണ്. വ്യത്തത്തിന്റെ ആരം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "കേന്ദ്രത്തിൽ നിന്നുള്ള ലംബം ഞാണിനെ സമഭാഗം ചെയ്യും ⇒ ഞാണിന്റെ പകുതി = 12 സെ.മീ." },
+                    { text: "മട്ടത്രികോണം: r² = d² + (ഞാണിന്റെ പകുതി)² = 5² + 12²." },
+                    { text: "r² = 25 + 144 = 169 ⇒ r = 13 സെ.മീ." },
+                    { text: "<strong>ആരം = 13 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "ഒരു ബാഹ്യബിന്ദു P-യിൽ നിന്ന് തൊടുവര PT = 12 സെ.മീ വരയ്ക്കുന്നു. P-യിലൂടെയുള്ള ഛേദരേഖ വ്യത്തത്തെ X, Y എന്നിവയിൽ ഖണ്ഡിക്കുന്നു. PX = 8 സെ.മീ ആയാൽ XY കണ്ടെത്തുക.",
+                steps: [
+                    { text: "തൊടുവര–ഛേദരേഖ സിദ്ധാന്തം: PT² = PX × PY." },
+                    { text: "12² = 8 × PY ⇒ 144 = 8 × PY ⇒ PY = 18 സെ.മീ." },
+                    { text: "XY = PY − PX = 18 − 8 = 10 സെ.മീ." },
+                    { text: "<strong>XY = 10 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "ഒരു ബിന്ദു P വ്യത്തകേന്ദ്രത്തിൽ നിന്ന് 10 സെ.മീ അകലത്തിലാണ്. വ്യത്തത്തിന്റെ ആരം 6 സെ.മീ. P-യിൽ നിന്നുള്ള തൊടുവരയുടെ നീളം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "തൊടുവരയുടെ നീളം: PT² = d² − r²." },
+                    { text: "PT² = 10² − 6² = 100 − 36 = 64." },
+                    { text: "PT = 8 സെ.മീ." },
+                    { text: "<strong>തൊടുവരയുടെ നീളം = 8 സെ.മീ</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

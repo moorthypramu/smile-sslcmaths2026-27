@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Question Paper · SCERT Maths</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #eef4fa 0%, #dbe8f2 100%);
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .wrap {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .header-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 32px 40px;
+            box-shadow: 0 24px 48px -12px rgba(0,30,50,0.25);
+            border: 1px solid rgba(255,255,255,0.8);
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #12324b;
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .gen-btn {
+            background: #1e3b5c;
+            color: #fff;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 12px 24px -8px #1e3b5c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .gen-btn:hover {
+            background: #2d5f8a;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px #1e3b5c;
+        }
+        .meta-line {
+            color: #4f6b82;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        .paper {
+            background: #fff;
+            border-radius: 28px;
+            padding: 36px 40px;
+            box-shadow: 0 16px 40px -12px rgba(0,0,0,0.12);
+            border: 2px solid #e0ecf5;
+        }
+
+        .q-item {
+            display: flex;
+            gap: 18px;
+            padding: 16px 0;
+            border-bottom: 2px dashed #e0ecf5;
+            align-items: flex-start;
+        }
+        .q-item:last-child {
+            border-bottom: none;
+        }
+        .q-num {
+            background: #1e3b5c;
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .q-text {
+            flex: 1;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #0e2a40;
+            font-weight: 500;
+        }
+        .q-chapter {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2d7fa8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #6789a3;
+            font-size: 0.85rem;
+            margin-top: 30px;
+            padding: 16px;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 14px; }
+            .header-card { padding: 22px 20px; }
+            h1 { font-size: 1.4rem; }
+            .gen-btn { padding: 14px 26px; font-size: 1rem; width: 100%; justify-content: center; }
+            .paper { padding: 22px 20px; }
+            .q-item { gap: 12px; }
+            .q-num { width: 36px; height: 36px; font-size: 0.95rem; }
+            .q-text { font-size: 0.98rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="header-card">
+        <div>
+            <h1>🎲 Random Question Paper <span>13 Chapters</span></h1>
+            <div class="meta-line" id="metaLine">English Medium · based on the material prepared by DIET Kannur- 2026</div>
+        </div>
+        <button class="gen-btn" onclick="generatePaper()">🔄 Generate New Paper</button>
+    </div>
+
+    <div class="paper" id="paperContainer"></div>
+
+    <div class="footer">
+     English Medium · based on the material prepared by DIET Kannur- 2026
+    </div>
+</div>
+
+<script>
+/* ===================================================================
+   QUESTION BANK — question titles only, grouped by chapter
+   Chapters 1–8: representative questions from the SCERT syllabus
+   Chapters 9–13: extracted from the uploaded English apps
+   =================================================================== */
+const QUESTION_BANK = {
+  "1": {
+    name: "Arithmetic Sequences",
+    questions: [
+      "Find the 10th term of the arithmetic sequence 5, 8, 11, ...",
+      "Write the algebraic form of the arithmetic sequence 2, 7, 12, ...",
+      "The 7th term of an arithmetic sequence is 30 and the 13th term is 54. Write its algebraic form.",
+      "Prove that the square of any term of the arithmetic sequence 8, 11, 14, ... will not appear in the sequence.",
+      "The sum of the first n terms of an arithmetic sequence is 3n² − 5n. Find the sum of the first 10 terms.",
+      "Find the sum of all two-digit multiples of 6.",
+      "The algebraic form of an arithmetic sequence is 5n − 3. What is its common difference? (3, 5, 6, 8)",
+      "Write the algebraic form of 6, 9, 12, ... and prove that the squares of all terms appear in the same sequence.",
+      "The sum of the first n terms of an arithmetic sequence is n² + 2n. (i) First term (ii) S₃₀ (iii) Algebraic form.",
+      "Find the sums: (i) 1+2+...+100 (ii) 3+6+...+300 (iii) 1+3+...+199 (iv) 2+5+...+299",
+      "Consider all three-digit multiples of 8. (i) First and last terms (ii) Number of terms (iii) Sum.",
+      "Numbers between 100 and 400 leaving remainder 3 when divided by 7: (i) smallest (ii) largest (iii) count (iv) sum.",
+      "The sum of the first n terms of an arithmetic sequence is 2n² + 5n. (i) First term (ii) S₁₀ (iii) Algebraic form."
+    ]
+  },
+  "2": {
+    name: "Circles and Angles",
+    questions: [
+      "What is the relationship between the central angle of an arc and the angle in the arc?",
+      "What is the sum of the central angles of an arc and its alternate arc?",
+      "In the figure, O is the centre. ∠AOB = 110°, ∠OBC = 30°. Find ∠OAB, ∠OBA, ∠ACB, ∠AQB, ∠OCB, ∠BOC, ∠OCA, ∠OAC, ∠AOC.",
+      "In the figure, O is the centre. If ∠PRQ = 40°, what is ∠POQ?",
+      "Prove that in a cyclic quadrilateral, the sum of opposite angles is 180°.",
+      "In the figure, ∠A = 70°, ∠D = 100°. Is it a cyclic quadrilateral? Find ∠B and ∠C.",
+      "In the figure, chords AB and CD intersect at M. Find ∠ACM, ∠CAM, ∠BMD.",
+      "In the figure, PQ is a diameter, ∠PTS = 125°. Find ∠SRQ.",
+      "In the figure, O is the centre. If ∠AOC = 40°, what fraction of the circle is arc ADC?",
+      "If the central angle of an arc is 150°, what is the angle at any point on the alternate arc?",
+      "Statement 1 & 2 – angle in the arc theorem. Choose the correct option.",
+      "In which figures is x + y > 180°?",
+      "In the figure, ∠AOB = 40°, ∠AOC = 40°. Find the fractions of the arcs.",
+      "Prove that 4 circles drawn with the sides of a right triangle as diameters all pass through the right-angle vertex.",
+      "What can we conclude from ∠B + ∠D = 180°, ∠Q + ∠R = 180°, etc.?"
+    ]
+  },
+  "3": {
+    name: "Arithmetic Sequences and Algebra",
+    questions: [
+      "Find the 10th term of the arithmetic sequence 5, 8, 11, ...",
+      "Write the algebraic form of the arithmetic sequence 2, 7, 12, ...",
+      "The 7th term of an arithmetic sequence is 30 and the 13th term is 54. Write its algebraic form.",
+      "Prove that the square of any term of 8, 11, 14, ... will not appear in the sequence.",
+      "The sum of the first n terms is 3n² − 5n. Find S₁₀.",
+      "Find the sum of two-digit multiples of 6; also find the sum of two-digit numbers leaving remainder 1 when divided by 3.",
+      "The algebraic form is xₙ = 5n − 3. What is the common difference? (3, 5, 6, 8)",
+      "Write the algebraic form of 6, 9, 12, ... and prove that the squares appear in the same sequence.",
+      "Sₙ = n² + 2n. (i) First term (ii) S₃₀ (iii) Algebraic form.",
+      "Find the sums: 1+2+...+100, 3+6+...+300, 1+3+...+199, 2+5+...+299.",
+      "Three-digit multiples of 8: first, last, count, sum.",
+      "Numbers between 100 and 400 with remainder 3 (mod 7): smallest, largest, count, sum.",
+      "Sₙ = 2n² + 5n. (i) First term (ii) S₁₀ (iii) Algebraic form."
+    ]
+  },
+  "4": {
+    name: "Maths of Chance",
+    questions: [
+      "One box has 2 black beads and 4 white beads, and another box has 3 black beads and 9 white beads. From which box is the probability of drawing a black bead greater?",
+      "Complete the table: (white 8, black 5), (white 7, black 8), (white 6, black 10), (white 9, black 11) – total beads, probability of white, probability of black",
+      "Numbers from 1 to 10 are written on separate slips of paper and placed in a box. How many even numbers are in the box? If one slip is drawn at random, (a) write the probability of getting an even number as a fraction. (b) write the probability of getting an odd number in decimal form.",
+      "A person is asked to say a two-digit number less than thirty. What is the probability that the number is a prime number? Write the answer as a percentage.",
+      "Two dice are thrown together. i) How many total pairs? ii) Probability that the sum is 9? iii) Probability that the product is 12? iv) Probability that the difference is 2?",
+      "A point is placed at random in the figures shown. What is the probability that the point falls in the shaded region? (Geometric probability)",
+      "How many ways can you wear one blue earring and one bangle from red, green, and blue bangles?",
+      "How many ways can you wear one earring from blue and green earrings and one bangle from red, green, and blue bangles?",
+      "How many ways can you wear one earring from blue, green, and red earrings and one bangle from red, green, and blue bangles?",
+      "One box has four slips numbered 1, 2, 3, 4, and another box has two slips numbered 1, 2. How many possible pairs are there?",
+      "One box contains slips numbered 1 to 10 and another contains slips numbered 1 to 5. If one slip is drawn from each box, in how many ways can both be odd numbers?",
+      "Class 10A has 20 boys and 30 girls. Class 10B has 25 boys and 20 girls. One student is selected from each class. i) Total pairs? ii) Probability both are boys? iii) Probability both are girls? iv) Probability at least one is a boy?",
+      "A bag contains some red balls and 6 black balls. If the probability of drawing a black ball is 2/5, how many balls are in the bag? What is the probability of drawing a red ball?",
+      "In a class of 30 students, if the probability of selecting a girl at random is 1/3, how many boys are in the class? Some more boys join the class. Now, if the probability of selecting a boy is 7/5, how many boys joined?",
+      "Each letter of the word MALAYALAM is written on separate slips and placed in a box. A child draws one slip without looking. What is the probability of drawing the letter A? What is the probability of drawing M?",
+      "What is the probability that February 5, 2024 is a Sunday? (1/7, 2/7, 3/7, 4/7)",
+      "In the figure, the perimeter of the large square is 32 units and the perimeter of the small square is 20 units. If a point is placed at random in the figure, what is the probability that it falls in the unshaded region?",
+      "A bag contains 15 white beads and 25 green beads. One bead is drawn. (i) Probability it is green? (ii) Probability it is white? (iii) How many more green beads should be added so that the probability of drawing a white bead becomes 1/3?",
+      "A class has 30 boys and 20 girls. Another class has 25 boys and 20 girls. One student is selected from each class. (i) Total possible pairs? (ii) Probability both are boys? (iii) Probability at least one is a girl? (iv) Probability one boy and one girl?",
+      "All two-digit numbers are written on slips and placed in a box. One slip is drawn. (i) Probability that both digits are different? (ii) Probability that the number is a perfect square? (iii) Probability that the number is even?"
+
+    ]
+  },
+ "5": {
+    name: "Quadratic Equations",
+    questions: [
+      "If x² = 36, what is x?",
+      "If x² = 100, what is x?",
+      "If x² = 225, what is x?",
+      "If 4x² = 64, what is x?",
+      "If 2x² = 72, what is x?",
+      "If (x−2)² = 625, what is x?",
+      "If (x+3)² = 676, what is x?",
+      "If (2x+3)² = 225, what is x?",
+      "If (x−5)² = 400, what is x?",
+      "All sides of a square were increased by 1 m and the area became 36 m². Find the original side.",
+      "The square of a natural number is 256. (i) The number (ii) Form the equation.",
+      "When the side of a square is decreased by 1 cm, the area is 144 cm². (i) Equation (ii) Side (iii) Change in perimeter.",
+      "If x² + 8x + 16 = 49, find the number.",
+      "Consecutive multiples of 3 and 6 — what are the next terms?",
+      "Product of two consecutive factors of 8 is 768. Find the factors.",
+      "Sum of some terms of 6, 8, 10, ... plus 9 = 1225. How many terms?",
+      "What should be added to x² + 8x to make it a perfect square? If x² + 8x = 20, find x.",
+      "x(x+6) = 720 – find the number of children.",
+      "Rectangle: length = width + 4; area = 140. Find the sides.",
+      "Product of two consecutive odd numbers is 255. Find them.",
+      "Product of two consecutive even numbers is 360. Find them.",
+      "Perimeter 80, area 351. Find the sides.",
+      "Right triangle – legs and area 30. Find the legs.",
+      "Perimeter 80, area 384. Find the sides.",
+      "Sum 27, product 182. Find the numbers. (A) 10,17 (B) 11,16 (C) 12,15 (D) 13,14",
+      "Legs x, x+7; hypotenuse 13. (A) 8,15 (B) 5,12 (C) 6,13 (D) 3,10",
+      "x² − 5 = 4x. (A) 5,−1 (B) 3,−2 (C) 2,3 (D) 1,−5"
+    ]
+  },  
+  "6": {
+    name: "Trigonometry",
+    questions: [
+      "45°-45°-90° triangle – smaller side 1 cm. Larger side?",
+      "45°-45°-90° – smaller side 5 cm. Larger side?",
+      "45°-45°-90° – one smaller side 7. The other and the larger side?",
+      "45°-45°-90° – hypotenuse 4√2. Smaller sides?",
+      "Square ABCD, AC = 10. (i) ∠BAC (ii) Side (iii) Area.",
+      "30°-60°-90° – smallest side 1. Middle and largest sides?",
+      "30°-60°-90° – smallest side 5. Middle and largest sides?",
+      "30°-60°-90° – hypotenuse 8. Smallest and middle sides?",
+      "Rectangle – diagonal 10. (i) Length, width (ii) Area.",
+      "Define sin, cos, tan.",
+      "Values of sin, cos, tan for 30°, 45°, 60°.",
+      "Sides 8, 6; angle 140°. Area?",
+      "Sides 8, 10; angle 50°. Area?",
+      "tan x° = ? (a/c, b/c, a/b, b/a)",
+      "PQR – ∠Q=90°, ∠R=45°, QR=5. PR?",
+      "cos A = 3/5, AB = 3. (i) AC (ii) sin A.",
+      "Statement 1 & 2 – 45-45-90 and diagonal square.",
+      "AB=12, AC=8, ∠BAC=70°. (a) CD (b) Area.",
+      "Parallelogram – diagonals 8, 10; angle 40°.",
+      "Sun at 38°, shadow 24 m. Height of the tree?",
+      "60°, 30° – child and tree, 20 m back, child 1.5 m.",
+      "River – 70°, 50°, 10 m. (b) Width (c) Height.",
+      "Building – 50°, 25°, 12 m.",
+      "Building and tower – 30°, 60°, 50 m.",
+      "∠A=55°, ∠C=50°, AC=6. Circumcircle diameter, AB, BC."
+    ]
+  },  
+
+
+  "7": {
+    name: "Coordinate Geometry",
+    questions: [
+      "3 m east, 4 m south, 3 m west, 7 m north. Final position?",
+      "Isosceles triangle – base 3, height 4. Vertices?",
+      "(0,0), (3,0), (1½,4) – verify the height.",
+      "Parallelogram – 6 cm, 4 cm, 60°. Vertices?",
+      "Rectangle – sides parallel to axes. Other vertices?",
+      "Rectangle – given opposite vertices, find the other two.",
+      "(4,−2), (−3,−1) – distance.",
+      "(1,5), (2,7), (3,9) – collinearity.",
+      "(0,2) – position? (A) x-axis (B) y-axis (C) both (D) neither",
+      "(x,2x), (2x,3x) – equidistant from (5,0). x?",
+      "(0,3), (2,0), (2,0) – what type of figure? (A) equilateral (B) isosceles (C) collinear (D) none",
+      "Diameter endpoints (1,2), (3,4) – radius?",
+      "Statement 1 & 2 – distance formula.",
+      "Statement 1 & 2 – median of equilateral triangle.",
+      "Statement 1 & 2 – right triangle check.",
+      "Equilateral triangle – base 4. Height?",
+      "Circle – centre (2,2), radius 5. 8 points.",
+      "(2,3), (5,3), (2,7) – prove right triangle.",
+      "Triangle A(2,3), B(8,3), C(5,7) – area.",
+      "Quadrilateral A(1,0), B(6,0), C(8,4), D(3,4) – area.",
+      "Plot the points – (i), (ii), (iii)."
+    ]
+  },
+  "8": {
+    name: "Tangents",
+    questions: [
+      "Tangents at Q and R intersect at P. ∠OQP, ∠ORP, sum, ∠QPR.",
+      "Tangents at A and B intersect at P. ∠APB, ∠ACB, ∠ADB; ∠APB=60°; ∠ACB=50°.",
+      "Tangents at P, Q, R. ∠P=60°, ∠Q=70°. ∠R, ∠AOC, ∠AOB, ∠BOC.",
+      "Construction: radius 2 cm, P 6 cm away – tangents.",
+      "Construction: radius 2.5 cm, P 7 cm away.",
+      "Construction: equilateral triangle – sides tangent to the circle.",
+      "Construction: triangle 50°, 60°, 70° – sides tangent to the circle.",
+      "Construction: isosceles triangle with 40° angle.",
+      "Construction: incircle radius 2, angles 55°, 75°.",
+      "Triangle 5, 6, 7 – incircle, inradius.",
+      "Triangle – side 5, angles 65°, 55° – incircle.",
+      "∠AOB = 120° – ∠ABP, ∠BAP, ∠APB, ∠ACB.",
+      "∠AOB = 130° – ∠OBC, ∠APB, ∠ABC.",
+      "∠ABC = 70° – ∠APB, ∠AOB.",
+      "∠PRQ = 50° – ∠POQ, ∠QPS.",
+      "Tangents – AR=4, BS=3, CP=2, QD=2.5. AQ, BR, CS, DP, sides.",
+      "Perimeter of the triangle, inradius.",
+      "∠DCQ=50°, ∠BPC=65°, ∠D=70°. ∠CAD, ∠BAC, ∠BCD."
+    ]
+  },
+  "9": {
+    name: "Polynomials and Equations",
+    questions: [
+      "Find 25 × 29.",
+      "Find 35 × 38.",
+      "Find 43 × 49.",
+      "Find 51 × 56.",
+      "Expand: (x+1)(x+4), (x+3)(x−6), (x−1)(x+4), (x−3)(x−4).",
+      "Factorise x² − 9x + 20.",
+      "Factorise x² + 34x + 280.",
+      "Factorise x²+25x+150, x²+4x−192, x²−x−210.",
+      "Solve x² − 7x + 10 = 0.",
+      "Rectangle – side 4 more, area 221.",
+      "Rectangle – side 3 more, area 154.",
+      "Sum from 1 to n = 325.",
+      "At which points does x² − 4x + 4 intersect the x-axis?",
+      "Solve 2x² + 13x − 15 = 0.",
+      "Product of two consecutive natural numbers is 240.",
+      "Product of two consecutive even numbers is 288.",
+      "Sequence 5, 9, 13, … – which term's square is 2025?",
+      "Right triangle – find the sides.",
+      "Rectangle – length 3 times width, area 418.",
+      "Rectangle – perimeter 82, area 400.",
+      "Sequence 5, 9, 13, … – how many terms sum to 152?",
+      "Right triangle – area 375, legs.",
+      "Sum from 1 to n = 465.",
+      "Solve x² + 4x + 3 = 0.",
+      "x²+5x perfect square; x²+5x=24.",
+      "x² = 5x − 6. (A) 6,−1 (B) 3,−2 (C) 2,3 (D) 5,1"
+    ]
+  },
+  "10": {
+    name: "Circles and Lines",
+    questions: [
+      "Two chords of a circle intersect inside the circle. If the segments of one chord are 3 cm and 8 cm, and one segment of the other chord is 4 cm, find the other segment.",
+      "A diameter of a circle is cut by a perpendicular chord. The segments of the diameter are 4 cm and 9 cm. Find the length of half the chord.",
+      "Draw a line segment of length √6 cm using the intersecting chords idea.",
+      "Draw a rectangle of sides 6 cm and 4 cm. (i) Draw a rectangle of the same area with one side 7 cm. (ii) Draw a square of the same area.",
+      "A point P is at distance d from the centre of a circle of radius r. A line through P cuts the circle at X and Y. If r = 6 cm and d = 4 cm, find PX × PY.",
+      "From a point P outside a circle, a tangent PT and a secant PXY are drawn. If PT = 6 cm and PX = 4 cm, find PY.",
+      "In the figure, a line from the centre of a circle cuts a chord into two parts. The radius of the circle is 10 cm and the distance from the centre to the chord is 6 cm. Find half the chord.",
+      "In the figure, O is the centre of a circle of radius 6 cm. OP = 4 cm, PB = 5 cm. Find the length of the chord AB.",
+      "In the figure, two circles touch at A and B. From point P on the line AB, tangents PX and PY are drawn. PA = 9 cm, PB = 4 cm. Find the length of the tangents.",
+      "In the figure, AB is a diameter of the circle. PA = 16 cm, PQ = 8 cm. Find PB.",
+      "In the figure, O is the centre. PX = 5 cm, OX = 7 cm, OP = 3 cm. Find the length of PY.",
+      "Two chords AB and CD intersect at P inside a circle. AP = 4 cm, PB = 9 cm, CP = 6 cm. Find PD.",
+      "A chord of length 24 cm is at a distance of 5 cm from the centre of a circle. Find the radius of the circle.",
+      "From an external point P, a tangent PT = 12 cm is drawn. A secant through P cuts the circle at X and Y with PX = 8 cm. Find XY.",
+      "A point P is 10 cm from the centre of a circle of radius 6 cm. Find the length of the tangent from P to the circle."
+    ]
+  },
+  "11": {
+    name: "Geometry and Algebra",
+    questions: [
+      "For a parallelogram with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃), (x₄, y₄), prove that x₁ + x₃ = x₂ + x₄ and y₁ + y₃ = y₂ + y₄.",
+      "Find the midpoint of the line joining each pair: (i) (3,1), (11,1) (ii) (2,3), (8,3) (iii) (−1,2), (7,2) (iv) (1,2), (1,6) (v) (−3,−5), (−3,1)",
+      "Find the midpoint M of the line joining A(2,3) and B(6,7).",
+      "Find the coordinates of point P that divides AB in the ratio 1:2, where A(3,4) and B(9,7).",
+      "Find two more points on the line joining each pair: (i) (2,0), (3,2) (ii) (3,1), (5,4) (iii) (−2,3), (1,5) (iv) (−1,−2), (3,3) (v) (0,3), (2,7)",
+      "Find the slope of the line through each pair: (i) (0,2), (6,4) (ii) (3,1), (−2,6) (iii) (4,7), (6,10) (iv) (5,−3), (4,−2) (v) (4,6), (6,3)",
+      "Check whether (1,4), (5,2), (3,6) are collinear.",
+      "A line through (4,3) has slope 1/2. Find two more points on this line.",
+      "A line through (2,5) has slope 1/3. Check whether these points lie on it: i) (5,6) ii) (3,8) iii) (9,−7) iv) (17,10)",
+      "Write the equation of the line through each pair: i) (3,0), (5,1) ii) (0,2), (1,3) iii) (−1,2), (6,4) iv) (5,3), (8,5) v) (3,5), (7,4)",
+      "i) Find the slope of the line through (2,4) and (5,10). ii) Write the equation of the line.",
+      "i) Write the equation of the line through (1,1) and (2,3). ii) If (x, y) is on this line, prove that (x+1, y+2) is also on the line.",
+      "Write the equation of the circle with centre (0,0) and radius 3 units.",
+      "Write the equation of the circle with centre at origin and radius 4 units. Write the coordinates of 2 points on this circle.",
+      "Write the equation of the circle with centre (3,4) and radius 8 units.",
+      "Write the equation of the circle with centre (−2,4) and radius 5 units.",
+      "Write the equation of the circle with centre (−1,−3) and radius 7 units.",
+      "The endpoints of a diameter of a circle are (1,2) and (7,10). i) What is the centre? ii) Write the equation of the circle.",
+      "The equation of a circle is (x−1)² + (y−2)² = 16. Find its centre and radius.",
+      "The equation of a circle is x² + y² − 4x − 6y − 12 = 0. Find its centre and radius.",
+      "In the figure, A and B have coordinates (6,0) and (0,8). AB is the diameter of a circle. i) What is the centre? ii) Find the radius. iii) Write the equation."
+    ]
+  },
+  "12": {
+    name: "Solids",
+    questions: [
+      "A square pyramid has base edge 12 cm and lateral edge 10 cm. Find its slant height.",
+      "A square pyramid has slant height 13 cm and base edge 10 cm. Find its height.",
+      "Complete the table for square pyramids (measurements in cm): base edge (a), slant height (l), lateral edge (e), height (h). (Row 1: a=6, e=5; Row 2: l=10, h=8; Row 3: a=10, h=12; Row 4: l=12, e=15)",
+      "A square pyramid has base edge 12 cm and lateral edge 10 cm. Find (a) slant height (b) base area (c) lateral surface area (d) total surface area.",
+      "A square pyramid has base perimeter 40 cm and height 12 cm. Find (a) base edge (b) slant height (c) lateral surface area.",
+      "A square pyramid has base edge 5 cm and height 12 cm. Find (a) base area (b) volume.",
+      "Complete the table for square pyramids: base edge (a), height (h), slant height (l), base area, volume. (Row 1: a=10, l=13; Row 2: h=8, base area=144; Row 3: h=9, l=15; Row 4: a=40, h=21)",
+      "A sector of radius 12 cm and central angle 60° is rolled to form a cone. Find its slant height and base radius.",
+      "A sector of central angle 120° and radius 18 cm is rolled into a cone. Find its slant height and base radius.",
+      "A cone has base diameter 12 cm and height 8 cm. Find (a) slant height (b) curved surface area (c) base area (d) total surface area.",
+      "A sector of central angle 120° and radius 12 cm is rolled into a cone. Find (a) slant height (b) curved surface area (c) total surface area.",
+      "A metal sheet of radius 15 cm has a sector of central angle 72° cut out and rolled into a cone. Find (a) slant height (b) curved surface area.",
+      "A cone has base radius 6 cm. Its slant height is twice the base radius. Find (a) slant height (b) curved surface area.",
+      "Complete the table for cones: base radius (r), height (h), slant height (l), base area, volume. (Row 1: r=5, h=12; Row 2: h=8, l=10; Row 3: r=9, l=15; Row 4: r=15, h=20)",
+      "A sphere has diameter 20 cm. Find its surface area and volume.",
+      "A solid sphere has surface area 120π cm². It is cut into two hemispheres. Find the surface area of one hemisphere.",
+      "A metal sphere of radius 9 cm is melted and recast into spheres of radius 3 cm. How many small spheres can be made?",
+      "The diameters of two hemispheres are in the ratio 2:5. (i) Ratio of radii (ii) Ratio of surface areas (iii) If the surface area of the second hemisphere is 50 cm², find the surface area of the first.",
+      "The largest possible sphere is carved out of a cube. The volume of the sphere is 288π cm³. Find the volume of the cube."
+    ]
+  },
+  "13": {
+    name: "Statistics (Median)",
+    questions: [
+      "Find the median of the numbers: 12, 5, 18, 14, 22, 6, 10.",
+      "The marks obtained by 10 students are: 32, 41, 20, 15, 42, 50, 36, 40, 45, 38. Find the median mark.",
+      "Find the median of: (i) 5, 10, 18, 9, 16, 25, 22",
+      "Find the median of: (ii) 42, 38, 36, 50, 40, 32, 43, 29",
+      "Find the median of: (iii) 102, 105, 120, 106, 125, 132, 121, 130, 124, 112",
+      "Find the median of: (iv) 18, 21, 17, 24, 20",
+      "The weights (in kg) of 7 students are: 32, 40, 38, 42, 30, 34, 38. Find the median weight.",
+      "Find the median of the first 9 even numbers.",
+      "The marks obtained by 10 students are: 30, 28, 25, 32, 20, 36, 24, 33, 27, 38. Find the median.",
+      "The frequency distribution of weights is: 30→3, 40→6, 50→8, 60→12, 70→9, 80→3. Total = 41. Find the median weight.",
+      "Monthly income of 45 families: 5000→4, 5500→6, 6000→8, 6500→10, 7000→9, 7500→7, 8000→1. Find the median income.",
+      "Daily wages of workers: 650→5, 750→8, 850→9, 950→11, 1050→7, 1150→6. Find the median wage.",
+      "Ages of members in a unit: 20-30→5, 30-40→10, 40-50→5, 50-60→8, 60-70→4, 70-80→3. Total = 35. Find the median age.",
+      "Ages of workers: 20-30→9, 30-40→10, 40-50→8, 50-60→5, 60-70→1. (i) Which worker's age is taken as median? (ii) Find the median age.",
+      "Daily wages: 800-900→5, 900-1000→7, 1000-1100→6, 1100-1200→10, 1200-1300→15, 1300-1400→2. (i) Which worker's wage is the median? (ii) Find the median wage.",
+      "Electricity usage of families: 80-100→8, 100-120→12, 120-140→10, 140-160→9, 160-180→6. (i) Which family's usage is the median? (ii) Which is the median class? (iii) Find the median usage."
+    ]
+  }
+};
+
+/* ===================================================================
+   GENERATE PAPER — one random question per chapter (no answers)
+   =================================================================== */
+function generatePaper() {
+    const container = document.getElementById('paperContainer');
+    container.innerHTML = '';
+
+    const chapterKeys = Object.keys(QUESTION_BANK); // 1..13
+    const selected = [];
+
+    chapterKeys.forEach(key => {
+        const chapter = QUESTION_BANK[key];
+        const pool = chapter.questions;
+        const randomQ = pool[Math.floor(Math.random() * pool.length)];
+        selected.push({
+            chapterNum: key,
+            chapterName: chapter.name,
+            q: randomQ
+        });
+    });
+
+    // Update meta
+    document.getElementById('metaLine').textContent =
+        `One question per chapter · ${selected.length} questions total · ${new Date().toLocaleString('en-IN')}`;
+
+    // Render each question
+    selected.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.innerHTML = `
+            <div class="q-num">${idx + 1}</div>
+            <div class="q-text">
+                <span class="q-chapter">Unit ${item.chapterNum} · ${item.chapterName}</span>
+                ${item.q}
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+/* ===================================================================
+   INITIAL LOAD
+   =================================================================== */
+window.addEventListener('DOMContentLoaded', generatePaper);
+</script>
+</body>
+</html>

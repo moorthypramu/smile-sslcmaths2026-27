@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ഘനരൂപങ്ങൾ · SCERT ഗണിതം 12 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 ഘനരൂപങ്ങൾ <span>SCERT ഗണിതം 12</span></h1>
+        <div class="subhead">സമചതുരസ്തൂപിക, വൃത്തസ്തൂപിക, ഗോളം · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📦 ഘനരൂപങ്ങൾ</span>
+            <span>കേരള SCERT · അധ്യായം 12</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (അധ്യായം 12: ഘനരൂപങ്ങൾ)
+        //  വിഷയങ്ങൾ: സമചതുരസ്തൂപിക, വൃത്തസ്തൂപിക, ഗോളം
+        // ===================================================================
+        const questions = [
+            // ---------- സമചതുരസ്തൂപിക ----------
+            {
+                id: 1,
+                title: "ഒരു സമചതുരസ്തൂപികയുടെ പാദവക്ക് 12 സെ.മീ, പാർശ്വവക്ക് 10 സെ.മീ ആയാൽ ചരിവുയരം എത്ര?",
+                steps: [
+                    { text: "സമചതുരസ്തൂപികയിൽ: e² = l² + (a/2)², ഇവിടെ e = പാർശ്വവക്ക്, l = ചരിവുയരം, a = പാദവക്ക്." },
+                    { text: "a = 12 സെ.മീ ⇒ a/2 = 6 സെ.മീ, e = 10 സെ.മീ." },
+                    { text: "10² = l² + 6² ⇒ 100 = l² + 36 ⇒ l² = 64." },
+                    { text: "l = 8 സെ.മീ." },
+                    { text: "<strong>ചരിവുയരം = 8 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "ഒരു സമചതുരസ്തൂപികയുടെ ചരിവുയരം 13 സെ.മീ, പാദവക്ക് 10 സെ.മീ ആയാൽ ഉയരം എത്ര?",
+                steps: [
+                    { text: "സമചതുരസ്തൂപികയിൽ: l² = h² + (a/2)²." },
+                    { text: "l = 13 സെ.മീ, a = 10 സെ.മീ ⇒ a/2 = 5 സെ.മീ." },
+                    { text: "13² = h² + 5² ⇒ 169 = h² + 25 ⇒ h² = 144." },
+                    { text: "h = 12 സെ.മീ." },
+                    { text: "<strong>ഉയരം = 12 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "സമചതുരസ്തൂപികകളുടെ അളവുകൾ (സെ.മീ) പട്ടികയിൽ നൽകിയിരിക്കുന്നു: പാദവക്ക് (a), ചരിവുയരം (l), പാർശ്വവക്ക് (e), ഉയരം (h). വിട്ടുഭാഗം പൂരിപ്പിക്കുക. (വരി 1: a=6, e=5; വരി 2: l=10, h=8; വരി 3: a=10, h=12; വരി 4: l=12, e=15)",
+                steps: [
+                    { text: "<strong>വരി 1:</strong> a = 6, e = 5. e² = l² + (a/2)² ⇒ 25 = l² + 9 ⇒ l² = 16 ⇒ l = 4. l² = h² + (a/2)² ⇒ 16 = h² + 9 ⇒ h² = 7 ⇒ h = √7." },
+                    { text: "<strong>വരി 2:</strong> l = 10, h = 8. l² = h² + (a/2)² ⇒ 100 = 64 + (a/2)² ⇒ (a/2)² = 36 ⇒ a/2 = 6 ⇒ a = 12. e² = l² + (a/2)² = 100 + 36 = 136 ⇒ e = √136 = 2√34." },
+                    { text: "<strong>വരി 3:</strong> a = 10, h = 12. (a/2) = 5. l² = h² + (a/2)² = 144 + 25 = 169 ⇒ l = 13. e² = l² + (a/2)² = 169 + 25 = 194 ⇒ e = √194." },
+                    { text: "<strong>വരി 4:</strong> l = 12, e = 15. e² = l² + (a/2)² ⇒ 225 = 144 + (a/2)² ⇒ (a/2)² = 81 ⇒ a/2 = 9 ⇒ a = 18. l² = h² + (a/2)² ⇒ 144 = h² + 81 ⇒ h² = 63 ⇒ h = 3√7." }
+                ]
+            },
+            {
+                id: 4,
+                title: "ഒരു സമചതുരസ്തൂപികയുടെ പാദവക്ക് 12 സെ.മീ, പാർശ്വവക്ക് 10 സെ.മീ ആണ്. (a) ചരിവുയരം (b) പാദപരപ്പളവ് (c) പാർശ്വമുഖ പരപ്പളവ് (d) ഉപരിതല പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "<strong>(a) ചരിവുയരം:</strong> e² = l² + (a/2)² ⇒ 100 = l² + 36 ⇒ l = 8 സെ.മീ." },
+                    { text: "<strong>(b) പാദപരപ്പളവ്:</strong> a² = 12² = 144 ച.സെ.മീ." },
+                    { text: "<strong>(c) പാർശ്വമുഖ പരപ്പളവ്:</strong> 2al = 2 × 12 × 8 = 192 ച.സെ.മീ." },
+                    { text: "<strong>(d) ഉപരിതല പരപ്പളവ്:</strong> പാദപരപ്പളവ് + പാർശ്വമുഖ പരപ്പളവ് = 144 + 192 = 336 ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 5,
+                title: "ഒരു സമചതുരസ്തൂപികയുടെ പാദചുറ്റളവ് 40 സെ.മീ, ഉയരം 12 സെ.മീ. (a) പാദവക്ക് (b) ചരിവുയരം (c) പാർശ്വമുഖ പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "<strong>(a) പാദവക്ക്:</strong> ചുറ്റളവ് = 4a = 40 ⇒ a = 10 സെ.മീ." },
+                    { text: "<strong>(b) ചരിവുയരം:</strong> l² = h² + (a/2)² = 144 + 25 = 169 ⇒ l = 13 സെ.മീ." },
+                    { text: "<strong>(c) പാർശ്വമുഖ പരപ്പളവ്:</strong> 2al = 2 × 10 × 13 = 260 ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 6,
+                title: "ഒരു സമചതുരസ്തൂപികയുടെ പാദവക്ക് 5 സെ.മീ, ഉയരം 12 സെ.മീ. (a) പാദപരപ്പളവ് (b) വ്യാപ്തം കാണുക.",
+                steps: [
+                    { text: "<strong>(a) പാദപരപ്പളവ്:</strong> a² = 5² = 25 ച.സെ.മീ." },
+                    { text: "<strong>(b) വ്യാപ്തം:</strong> V = (1/3) × പാദപരപ്പളവ് × ഉയരം = (1/3) × 25 × 12 = 100 ഘനസെ.മീ." }
+                ]
+            },
+            {
+                id: 7,
+                title: "സമചതുരസ്തൂപികകളുടെ പട്ടിക പൂർത്തിയാക്കുക: പാദവക്ക് (a), ഉയരം (h), ചരിവുയരം (l), പാദപരപ്പളവ്, വ്യാപ്തം. (വരി 1: a=10, l=13; വരി 2: h=8, പാദപരപ്പളവ്=144; വരി 3: h=9, l=15; വരി 4: a=40, h=21)",
+                steps: [
+                    { text: "<strong>വരി 1:</strong> a = 10, l = 13. l² = h² + (a/2)² ⇒ 169 = h² + 25 ⇒ h² = 144 ⇒ h = 12. പാദപരപ്പളവ് = 100. വ്യാപ്തം = (1/3) × 100 × 12 = 400 ഘനസെ.മീ." },
+                    { text: "<strong>വരി 2:</strong> h = 8, പാദപരപ്പളവ് = 144 ⇒ a² = 144 ⇒ a = 12 ⇒ a/2 = 6. l² = 64 + 36 = 100 ⇒ l = 10. വ്യാപ്തം = (1/3) × 144 × 8 = 384 ഘനസെ.മീ." },
+                    { text: "<strong>വരി 3:</strong> h = 9, l = 15. l² = h² + (a/2)² ⇒ 225 = 81 + (a/2)² ⇒ (a/2)² = 144 ⇒ a/2 = 12 ⇒ a = 24. പാദപരപ്പളവ് = 576. വ്യാപ്തം = (1/3) × 576 × 9 = 1728 ഘനസെ.മീ." },
+                    { text: "<strong>വരി 4:</strong> a = 40, h = 21. a/2 = 20. l² = 21² + 20² = 441 + 400 = 841 ⇒ l = 29. പാദപരപ്പളവ് = 1600. വ്യാപ്തം = (1/3) × 1600 × 21 = 11200 ഘനസെ.മീ." }
+                ]
+            },
+
+            // ---------- വൃത്തസ്തൂപിക ----------
+            {
+                id: 8,
+                title: "ആരം 12 സെ.മീ, കേന്ദ്രകോൺ 60° ആയ ഒരു വൃത്താംശം വളച്ചുണ്ടാക്കുന്ന വൃത്തസ്തൂപികയുടെ ചരിവുയരവും പാദ ആരവും എത്ര?",
+                steps: [
+                    { text: "വൃത്താംശം വളച്ച് വൃത്തസ്തൂപിക ഉണ്ടാക്കുമ്പോൾ വൃത്താംശത്തിന്റെ ആരം സ്തൂപികയുടെ ചരിവുയരമാകും: l = R = 12 സെ.മീ." },
+                    { text: "വൃത്താംശത്തിന്റെ ചാപനീളം സ്തൂപികയുടെ പാദചുറ്റളവാകും: (x/360) × 2πR = 2πr." },
+                    { text: "x/360 = r/l ⇒ 60/360 = r/12 ⇒ r = 12 × (60/360) = 2 സെ.മീ." },
+                    { text: "<strong>ചരിവുയരം = 12 സെ.മീ, പാദ ആരം = 2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "കേന്ദ്രകോൺ 120°, ആരം 18 സെ.മീ ആയ വൃത്താംശം വളച്ചുണ്ടാക്കുന്ന വൃത്തസ്തൂപികയുടെ ചരിവുയരവും പാദ ആരവും എത്ര?",
+                steps: [
+                    { text: "ചരിവുയരം = വൃത്താംശത്തിന്റെ ആരം = 18 സെ.മീ." },
+                    { text: "x/360 = r/l ⇒ 120/360 = r/18 ⇒ r = 18 × (1/3) = 6 സെ.മീ." },
+                    { text: "<strong>ചരിവുയരം = 18 സെ.മീ, പാദ ആരം = 6 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ഒരു വൃത്തസ്തൂപികയുടെ പാദ വ്യാസം 12 സെ.മീ, ഉയരം 8 സെ.മീ. (a) ചരിവുയരം (b) വക്രതല പരപ്പളവ് (c) പാദപരപ്പളവ് (d) ഉപരിതല പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "പാദ വ്യാസം = 12 സെ.മീ ⇒ ആരം r = 6 സെ.മീ, ഉയരം h = 8 സെ.മീ." },
+                    { text: "<strong>(a) ചരിവുയരം:</strong> l² = r² + h² = 36 + 64 = 100 ⇒ l = 10 സെ.മീ." },
+                    { text: "<strong>(b) വക്രതല പരപ്പളവ്:</strong> πrl = π × 6 × 10 = 60π ച.സെ.മീ." },
+                    { text: "<strong>(c) പാദപരപ്പളവ്:</strong> πr² = π × 36 = 36π ച.സെ.മീ." },
+                    { text: "<strong>(d) ഉപരിതല പരപ്പളവ്:</strong> πr² + πrl = 36π + 60π = 96π ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 11,
+                title: "കേന്ദ്രകോൺ 120°, ആരം 12 സെ.മീ ആയ വൃത്താംശം വളച്ചുണ്ടാക്കുന്ന വൃത്തസ്തൂപികയുടെ (a) ചരിവുയരം (b) വക്രതല പരപ്പളവ് (c) ഉപരിതല പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "<strong>(a) ചരിവുയരം:</strong> l = R = 12 സെ.മീ." },
+                    { text: "പാദ ആരം: x/360 = r/l ⇒ 120/360 = r/12 ⇒ r = 4 സെ.മീ." },
+                    { text: "<strong>(b) വക്രതല പരപ്പളവ്:</strong> πrl = π × 4 × 12 = 48π ച.സെ.മീ." },
+                    { text: "<strong>(c) ഉപരിതല പരപ്പളവ്:</strong> πr² + πrl = π × 16 + 48π = 64π ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 12,
+                title: "ആരം 15 സെ.മീ ഉള്ള ലോഹത്തകിടിൽ നിന്ന് 72° കേന്ദ്രകോണുള്ള ഒരു വൃത്താംശം വളച്ചുണ്ടാക്കുന്ന വൃത്തസ്തൂപികയുടെ (a) ചരിവുയരം (b) വക്രതല പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "<strong>(a) ചരിവുയരം:</strong> l = R = 15 സെ.മീ." },
+                    { text: "പാദ ആരം: x/360 = r/l ⇒ 72/360 = r/15 ⇒ r = 15 × (1/5) = 3 സെ.മീ." },
+                    { text: "<strong>(b) വക്രതല പരപ്പളവ്:</strong> πrl = π × 3 × 15 = 45π ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 13,
+                title: "ഒരു വൃത്തസ്തൂപികയുടെ പാദ ആരം 6 സെ.മീ. ചരിവുയരം പാദ ആരത്തിന്റെ ഇരട്ടിയാണ്. (a) ചരിവുയരം (b) വക്രതല പരപ്പളവ് കാണുക.",
+                steps: [
+                    { text: "<strong>(a) ചരിവുയരം:</strong> l = 2r = 2 × 6 = 12 സെ.മീ." },
+                    { text: "<strong>(b) വക്രതല പരപ്പളവ്:</strong> πrl = π × 6 × 12 = 72π ച.സെ.മീ." }
+                ]
+            },
+            {
+                id: 14,
+                title: "വൃത്തസ്തൂപികകളുടെ പട്ടിക പൂർത്തിയാക്കുക: പാദ ആരം (r), ഉയരം (h), ചരിവുയരം (l), പാദപരപ്പളവ്, വ്യാപ്തം. (വരി 1: r=5, h=12; വരി 2: h=8, l=10; വരി 3: r=9, l=15; വരി 4: r=15, h=20)",
+                steps: [
+                    { text: "<strong>വരി 1:</strong> r = 5, h = 12. l² = 25 + 144 = 169 ⇒ l = 13. പാദപരപ്പളവ് = 25π. വ്യാപ്തം = (1/3)π × 25 × 12 = 100π ഘനസെ.മീ." },
+                    { text: "<strong>വരി 2:</strong> h = 8, l = 10. l² = r² + h² ⇒ 100 = r² + 64 ⇒ r² = 36 ⇒ r = 6. പാദപരപ്പളവ് = 36π. വ്യാപ്തം = (1/3)π × 36 × 8 = 96π ഘനസെ.മീ." },
+                    { text: "<strong>വരി 3:</strong> r = 9, l = 15. l² = r² + h² ⇒ 225 = 81 + h² ⇒ h² = 144 ⇒ h = 12. പാദപരപ്പളവ് = 81π. വ്യാപ്തം = (1/3)π × 81 × 12 = 324π ഘനസെ.മീ." },
+                    { text: "<strong>വരി 4:</strong> r = 15, h = 20. l² = 225 + 400 = 625 ⇒ l = 25. പാദപരപ്പളവ് = 225π. വ്യാപ്തം = (1/3)π × 225 × 20 = 1500π ഘനസെ.മീ." }
+                ]
+            },
+
+            // ---------- ഗോളം ----------
+            {
+                id: 15,
+                title: "20 സെ.മീ വ്യാസമുള്ള ഒരു ഗോളത്തിന്റെ ഉപരിതല പരപ്പളവും വ്യാപ്തവും കണക്കാക്കുക.",
+                steps: [
+                    { text: "വ്യാസം = 20 സെ.മീ ⇒ ആരം r = 10 സെ.മീ." },
+                    { text: "ഉപരിതല പരപ്പളവ് = 4πr² = 4π × 100 = 400π ച.സെ.മീ." },
+                    { text: "വ്യാപ്തം = (4/3)πr³ = (4/3)π × 1000 = (4000/3)π ഘനസെ.മീ." },
+                    { text: "<strong>ഉപരിതല പരപ്പളവ് = 400π ച.സെ.മീ, വ്യാപ്തം = (4000/3)π ഘനസെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "ഒരു കട്ടിയായ ഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് 120π ച.സെ.മീ ആണ്. ഇത് മുറിച്ച് രണ്ട് അർധഗോളങ്ങളാക്കുന്നു. ഒരു അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് എത്ര?",
+                steps: [
+                    { text: "ഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് = 4πr² = 120π ⇒ r² = 30 ⇒ r = √30 സെ.മീ." },
+                    { text: "അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് = 3πr² = 3π × 30 = 90π ച.സെ.മീ." },
+                    { text: "<strong>ഒരു അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് = 90π ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "9 സെ.മീ ആരമുള്ള ഒരു ലോഹഗോളം ഉരുക്കി 3 സെ.മീ ആരമുള്ള എത്ര ഗോളങ്ങൾ ഉണ്ടാക്കാം?",
+                steps: [
+                    { text: "വലിയ ഗോളത്തിന്റെ വ്യാപ്തം = (4/3)π × 9³ = (4/3)π × 729." },
+                    { text: "ചെറിയ ഗോളത്തിന്റെ വ്യാപ്തം = (4/3)π × 3³ = (4/3)π × 27." },
+                    { text: "ഗോളങ്ങളുടെ എണ്ണം = വലിയ ഗോളത്തിന്റെ വ്യാപ്തം / ചെറിയ ഗോളത്തിന്റെ വ്യാപ്തം = 729/27 = 27." },
+                    { text: "<strong>27 ചെറിയ ഗോളങ്ങൾ</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "രണ്ട് അർധഗോളങ്ങളുടെ വ്യാസങ്ങൾ തമ്മിലുള്ള അംശബന്ധം 2:5. (i) ആരങ്ങൾ തമ്മിലുള്ള അംശബന്ധം എഴുതുക. (ii) ഉപരിതല പരപ്പളവുകൾ തമ്മിലുള്ള അംശബന്ധം കണക്കാക്കുക. (iii) രണ്ടാമത്തെ അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് 50 ച.സെ.മീ ആണെങ്കിൽ, ഒന്നാമത്തെ അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് എത്ര?",
+                steps: [
+                    { text: "<strong>(i)</strong> ആരങ്ങൾ വ്യാസങ്ങളുടെ അതേ അനുപാതത്തിലായിരിക്കും ⇒ 2:5." },
+                    { text: "<strong>(ii)</strong> അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് = 3πr². അനുപാതം = (2/5)² = 4/25." },
+                    { text: "<strong>(iii)</strong> ഉപരിതല പരപ്പളവുകൾ 4x, 25x എന്നെടുക്കാം. 25x = 50 ⇒ x = 2. ഒന്നാമത്തെ അർധഗോളത്തിന്റെ ഉപരിതല പരപ്പളവ് = 4x = 8 ച.സെ.മീ." },
+                    { text: "<strong>(i) 2:5, (ii) 4:25, (iii) 8 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "ഒരു സമചതുരക്കട്ടയിൽ നിന്ന് പരമാവധി വലുപ്പമുള്ള ഗോളം ചെത്തിയെടുക്കുന്നു. ഗോളത്തിന്റെ വ്യാപ്തം 288π ഘനസെ.മീ ആണെങ്കിൽ സമചതുരക്കട്ടയുടെ വ്യാപ്തം കണക്കാക്കുക.",
+                steps: [
+                    { text: "സമചതുരക്കട്ടയിൽ പരമാവധി വലുപ്പമുള്ള ഗോളത്തിന്റെ വ്യാസം = സമചതുരക്കട്ടയുടെ വശം." },
+                    { text: "ഗോളത്തിന്റെ വ്യാപ്തം = (4/3)πr³ = 288π ⇒ r³ = 216 ⇒ r = 6 സെ.മീ." },
+                    { text: "സമചതുരക്കട്ടയുടെ വശം = 2r = 12 സെ.മീ." },
+                    { text: "സമചതുരക്കട്ടയുടെ വ്യാപ്തം = 12³ = 1728 ഘനസെ.മീ." },
+                    { text: "<strong>സമചതുരക്കട്ടയുടെ വ്യാപ്തം = 1728 ഘനസെ.മീ</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

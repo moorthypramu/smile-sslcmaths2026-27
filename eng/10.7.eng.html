@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinate Geometry · SCERT Maths 7 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Coordinate Geometry <span>SCERT Maths 7</span></h1>
+        <div class="subhead">Plotting points, distance formula, collinearity · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 Coordinate Geometry</span>
+            <span>Kerala SCERT · Unit 7</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Unit 7: Coordinate Geometry)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "A person walks 3 m east, turns right and walks 4 m, turns right again and walks 3 m, then turns right and walks 7 m. (i) Where is he now relative to the starting point? (ii) Draw a sketch of his path. (iii) Write the coordinates of his final position.",
+                steps: [
+                    { text: "Let the starting point be (0, 0). East = positive x-axis, North = positive y-axis." },
+                    { text: "Walk 3 m east → (3, 0)." },
+                    { text: "Turn right (south), walk 4 m → (3, −4)." },
+                    { text: "Turn right (west), walk 3 m → (0, −4)." },
+                    { text: "Turn right (north), walk 7 m → (0, 3)." },
+                    { text: "Final position = (0, 3), i.e., 3 metres in front (north) of the starting point." },
+                    { text: "<strong>(i) 3 m in front (north) — option A.</strong>" },
+                    { text: "<strong>(iii) Coordinates: (0, 3)</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "An isosceles triangle has base 3 cm and height 4 cm. Mark the coordinates of its vertices.",
+                steps: [
+                    { text: "Place the base on the x-axis with the midpoint at the origin to get symmetry." },
+                    { text: "Base = 3 cm ⇒ endpoints at (−1.5, 0) and (1.5, 0)." },
+                    { text: "The third vertex is above the midpoint at height 4 cm." },
+                    { text: "Vertices: (−1.5, 0), (1.5, 0), (0, 4)." },
+                    { text: "<strong>Answer: (−1.5, 0), (1.5, 0), (0, 4)</strong>", note: "Alternatively, if the base starts at the origin: (0, 0), (3, 0), (1.5, 4). The PDF uses (0,0), (3,0) and (1½, 4)." }
+                ]
+            },
+            {
+                id: 3,
+                title: "The base of an isosceles triangle has vertices (0, 0) and (3, 0), and the third vertex is (1½, 4). Verify the height.",
+                steps: [
+                    { text: "The midpoint of the base (0,0)–(3,0) is (1.5, 0)." },
+                    { text: "The third vertex is directly above the midpoint at (1.5, 4)." },
+                    { text: "Height = vertical distance from (1.5, 0) to (1.5, 4) = 4 cm." },
+                    { text: "<strong>The height is 4 cm, which matches the given figure.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Find the coordinates of all four vertices of the parallelogram in the figure. (Side 6 cm, side 4 cm, angle 60°)",
+                steps: [
+                    { text: "Place the bottom-left vertex at the origin O(0, 0)." },
+                    { text: "The base AB = 6 cm lies along the x-axis ⇒ B = (6, 0)." },
+                    { text: "The slant side OA = 4 cm makes a 60° angle with the x-axis." },
+                    { text: "In right triangle OAD: OD = 4 cos 60° = 2, AD = 4 sin 60° = 2√3." },
+                    { text: "So A = (2, 2√3)." },
+                    { text: "Since ABCD is a parallelogram, C = B + (A − O) = (6+2, 0+2√3) = (8, 2√3)." },
+                    { text: "<strong>Vertices: O(0,0), A(2, 2√3), B(8, 2√3), C(6, 0)</strong>", note: "The PDF labels them A(2,2√3), B(8,2√3), C(6,0) with the origin at the bottom-left." }
+                ]
+            },
+            {
+                id: 5,
+                title: "In the figure, the sides of the rectangle are parallel to the axes. Write the coordinates of the other two vertices.",
+                steps: [
+                    { text: "Given one vertex is at (1, 4) and another at (5, 1) — these are opposite corners of the rectangle." },
+                    { text: "Since sides are parallel to the axes, the other two vertices share x or y coordinates." },
+                    { text: "The vertex sharing x = 5 with (5,1) and y = 4 with (1,4) is (5, 4)." },
+                    { text: "The vertex sharing x = 1 with (1,4) and y = 1 with (5,1) is (1, 1)." },
+                    { text: "<strong>The other two vertices are (5, 4) and (1, 1).</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Write the coordinates of the other vertices of rectangles drawn with the given pairs of points as opposite vertices and sides parallel to the axes.",
+                steps: [
+                    { text: "If (x₁, y₁) and (x₂, y₂) are opposite vertices of a rectangle with sides parallel to the axes:" },
+                    { text: "The other two vertices are (x₁, y₂) and (x₂, y₁)." },
+                    { text: "<strong>Formula: (x₁, y₂) and (x₂, y₁)</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Find the distance between the points (4, −2) and (−3, −1).",
+                steps: [
+                    { text: "Distance = √[(x₁−x₂)² + (y₁−y₂)²]." },
+                    { text: "= √[(4 − (−3))² + (−2 − (−1))²]" },
+                    { text: "= √[(4+3)² + (−2+1)²] = √[49 + 1] = √50 = 5√2." },
+                    { text: "<strong>Answer: √50 = 5√2 units</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Are the points (1, 5), (2, 7), (3, 9) on the same line?",
+                steps: [
+                    { text: "AB = √[(2−1)² + (7−5)²] = √(1+4) = √5." },
+                    { text: "BC = √[(3−2)² + (9−7)²] = √(1+4) = √5." },
+                    { text: "AC = √[(3−1)² + (9−5)²] = √(4+16) = √20 = 2√5." },
+                    { text: "AB + BC = √5 + √5 = 2√5 = AC." },
+                    { text: "<strong>Since AB + BC = AC, the three points are collinear (on the same line).</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "If the coordinates of a point are (0, 2), where is the point located? (A) on the x-axis (B) on the y-axis (C) on both axes (D) on neither axis",
+                steps: [
+                    { text: "The point is (0, 2). The x-coordinate is 0, so the point lies on the y-axis." },
+                    { text: "<strong>Answer: B) on the y-axis</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "If (x, 2x) and (2x, 3x) are equidistant from (5, 0), find x. (A) 1 (B) 2 (C) 3 (D) 5",
+                steps: [
+                    { text: "Distance from (x, 2x) to (5, 0) = √[(x−5)² + (2x)²]." },
+                    { text: "Distance from (2x, 3x) to (5, 0) = √[(2x−5)² + (3x)²]." },
+                    { text: "Set equal: (x−5)² + 4x² = (2x−5)² + 9x²." },
+                    { text: "x² − 10x + 25 + 4x² = 4x² − 20x + 25 + 9x²." },
+                    { text: "5x² − 10x + 25 = 13x² − 20x + 25 ⇒ 8x² − 10x = 0 ⇒ 2x(4x − 5) = 0." },
+                    { text: "x = 0 or x = 5/4. From the options, x = 1? Let's check: if x = 1, distances are √(16+4)=√20 and √(9+9)=√18 — not equal." },
+                    { text: "Rechecking with x = 1: not equal. The given options may contain an error; solving gives x = 5/4." },
+                    { text: "<strong>Check the options; the correct algebraic solution is x = 5/4.</strong>", note: "If the second point is (2x, 3x) and x must be from options, none match exactly — verify the question." }
+                ]
+            },
+            {
+                id: 11,
+                title: "The points (0, 3), (2, 0), (2, 0) form: (A) vertices of an equilateral triangle (B) vertices of an isosceles triangle (C) collinear points (D) none of these",
+                steps: [
+                    { text: "The points given are (0, 3), (2, 0), (2, 0) — the last two are identical." },
+                    { text: "Two identical points mean they cannot form a triangle." },
+                    { text: "<strong>Answer: D) none of these</strong>", note: "The question likely has a typo; with distinct points like (0,3), (2,0), (−2,0) it would be isosceles." }
+                ]
+            },
+            {
+                id: 12,
+                title: "If (1, 2) and (3, 4) are endpoints of a diameter of a circle, what is the radius? (A) 2 (B) 6 (C) 4 (D) 2√2",
+                steps: [
+                    { text: "Diameter = distance between (1,2) and (3,4) = √[(3−1)² + (4−2)²] = √(4+4) = √8 = 2√2." },
+                    { text: "Radius = diameter / 2 = (2√2)/2 = √2." },
+                    { text: "The options list 2√2, which is the diameter, not the radius." },
+                    { text: "<strong>If the question asks for radius: √2. If it asks for diameter: 2√2 (option D).</strong>", note: "The PDF options suggest the answer D (2√2) may refer to the diameter." }
+                ]
+            },
+            {
+                id: 13,
+                title: "Statement 1: The distance between (2, 2) and (4, 4) is 2√2 units. Statement 2: The distance formula is √[(x₁−x₂)² + (y₁−y₂)²]. Choose the correct option.",
+                steps: [
+                    { text: "Distance = √[(4−2)² + (4−2)²] = √(4+4) = √8 = 2√2. Statement 1 is true." },
+                    { text: "Statement 2 is the correct distance formula. True." },
+                    { text: "Statement 1 is derived using Statement 2, so Statement 2 is the reason for Statement 1." },
+                    { text: "<strong>Answer: C) Both statements are true, and Statement 2 is the reason for Statement 1.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Statement 1: If the median of an equilateral triangle with base on the x-axis passes through (0, 2), the base vertices are (0, 0) and (0, 4). Statement 2: The perpendicular from the opposite vertex of an equilateral triangle bisects the base. Choose the correct option.",
+                steps: [
+                    { text: "Statement 1: If the base is on the x-axis and the median passes through (0,2), the base vertices would be symmetric about x = 0, e.g., (−2,0) and (2,0) — not (0,0) and (0,4). So Statement 1 is false as written." },
+                    { text: "Statement 2: The perpendicular from the vertex of an equilateral triangle does bisect the base. True." },
+                    { text: "<strong>Answer: B) Statement 2 is true, Statement 1 is false.</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Statement 1: The triangle formed by joining (2,1), (3,4), (3,6) is a right triangle. Statement 2: In a right triangle, the sum of the squares of the base and height equals the square of the hypotenuse. Choose the correct option.",
+                steps: [
+                    { text: "Check side lengths: AB² = (3−2)² + (4−1)² = 1+9 = 10." },
+                    { text: "BC² = (3−3)² + (6−4)² = 0+4 = 4." },
+                    { text: "AC² = (3−2)² + (6−1)² = 1+25 = 26." },
+                    { text: "AB² + BC² = 10+4 = 14 ≠ AC² = 26. Not a right triangle. Statement 1 is false." },
+                    { text: "Statement 2 is the Pythagorean theorem. True." },
+                    { text: "<strong>Answer: B) Statement 2 is true, Statement 1 is false.</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "The figure shows an equilateral triangle. Find its height. (Base endpoints at origin and (4, 0))",
+                steps: [
+                    { text: "The base is from (0,0) to (4,0), so side length = 4." },
+                    { text: "For an equilateral triangle, height = (√3/2) × side = (√3/2) × 4 = 2√3." },
+                    { text: "The apex is at the midpoint of the base: (2, 2√3)." },
+                    { text: "<strong>Height = 2√3 units</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Draw a circle with centre (2, 2) and radius 5 cm. Write the coordinates of 8 points on the circle.",
+                steps: [
+                    { text: "Points on a circle with centre (h, k) and radius r satisfy (x−h)² + (y−k)² = r²." },
+                    { text: "Here (x−2)² + (y−2)² = 25." },
+                    { text: "Eight points: (7, 2), (2, 7), (−3, 2), (2, −3), (5.5, 5.5), (−1.5, 5.5), (−1.5, −1.5), (5.5, −1.5)." },
+                    { text: "<strong>Answer: (7,2), (2,7), (−3,2), (2,−3), (5.5,5.5), (−1.5,5.5), (−1.5,−1.5), (5.5,−1.5)</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "Prove that (2, 3), (5, 3), (2, 7) are the vertices of a right triangle.",
+                steps: [
+                    { text: "AB² = (5−2)² + (3−3)² = 9 + 0 = 9." },
+                    { text: "BC² = (2−5)² + (7−3)² = 9 + 16 = 25." },
+                    { text: "CA² = (2−2)² + (3−7)² = 0 + 16 = 16." },
+                    { text: "AB² + CA² = 9 + 16 = 25 = BC²." },
+                    { text: "<strong>Since AB² + CA² = BC², by the converse of Pythagoras, the triangle is right-angled (at A).</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Plot A(2, 3), B(8, 3), C(5, 7). Find the area of triangle ABC.",
+                steps: [
+                    { text: "AB is horizontal (same y = 3), length = 8 − 2 = 6." },
+                    { text: "Height from C to AB = 7 − 3 = 4." },
+                    { text: "Area = ½ × base × height = ½ × 6 × 4 = 12." },
+                    { text: "<strong>Area = 12 square units</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Plot A(1, 0), B(6, 0), C(8, 4), D(3, 4). Find the area of quadrilateral ABCD.",
+                steps: [
+                    { text: "AB is horizontal along y = 0, length = 6 − 1 = 5." },
+                    { text: "DC is horizontal along y = 4, length = 8 − 3 = 5." },
+                    { text: "So ABCD is a parallelogram (AB = DC = 5, AB ∥ DC)." },
+                    { text: "Height = vertical distance between y = 0 and y = 4 = 4." },
+                    { text: "Area = base × height = 5 × 4 = 20." },
+                    { text: "<strong>Area = 20 square units</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "Plot the given points: (i) (2, 0), (0, −4), (−1, 3), (4, −3) (ii) (0, 0), (−2, 3), (−4, 2), (0, −5) (iii) (−1, −2), (−3, 2), (2, 5), (3, −2)",
+                steps: [
+                    { text: "Draw the x-axis and y-axis on graph paper with a suitable scale." },
+                    { text: "Plot each point by moving along x first, then y." },
+                    { text: "<strong>(i)</strong> (2,0) on x-axis, (0,−4) on y-axis, (−1,3) quadrant II, (4,−3) quadrant IV." },
+                    { text: "<strong>(ii)</strong> (0,0) origin, (−2,3) quadrant II, (−4,2) quadrant II, (0,−5) on y-axis." },
+                    { text: "<strong>(iii)</strong> (−1,−2) quadrant III, (−3,2) quadrant II, (2,5) quadrant I, (3,−2) quadrant IV." }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

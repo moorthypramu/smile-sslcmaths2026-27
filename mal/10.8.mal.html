@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>തൊടുവരകൾ · SCERT ഗണിതം 8 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 തൊടുവരകൾ <span>SCERT ഗണിതം 8</span></h1>
+        <div class="subhead">തൊടുവരകളുടെ ഗുണങ്ങൾ, കോൺ ബന്ധങ്ങൾ, നിർമ്മിതികൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⭕ തൊടുവരകൾ</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 8</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 8: തൊടുവരകൾ)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "വൃത്തത്തിലെ Q, R എന്നീ ബിന്ദുക്കളിലൂടെയുള്ള തൊടുവരകൾ P യിൽ ഖണ്ഡിക്കുന്നു. (i) ∠OQP എത? ∠ORP എത? (ii) ∠OQP + ∠ORP എത? (iii) ∠QOR + ∠QPR എത? (iv) ∠QOR = 120° ആയാൽ ∠QPR എത?",
+                steps: [
+                    { text: "വൃത്തത്തിലെ ഒരു ബിന്ദുവിലൂടെയുള്ള തൊടുവര ആ ബിന്ദുവിലൂടെയുള്ള ആരത്തിന് ലംബമാണ്." },
+                    { text: "<strong>(i)</strong> ∠OQP = 90°, ∠ORP = 90°." },
+                    { text: "<strong>(ii)</strong> ∠OQP + ∠ORP = 90° + 90° = 180°." },
+                    { text: "ചതുർഭുജം OQPR-ൽ കോണുകളുടെ തുക 360°." },
+                    { text: "∠QOR + ∠QPR + 90° + 90° = 360° ⇒ ∠QOR + ∠QPR = 180°." },
+                    { text: "<strong>(iii) ∠QOR + ∠QPR = 180°</strong>" },
+                    { text: "<strong>(iv)</strong> ∠QPR = 180° − 120° = 60°." }
+                ]
+            },
+            {
+                id: 2,
+                title: "O കേന്ദ്രമായ വൃത്തത്തിൽ A, B എന്നീ ബിന്ദുക്കളിലൂടെയുള്ള തൊടുവരകൾ P യിൽ കൂടിമുട്ടുന്നു. (i) ∠APB എത? (ii) ∠ACB എത? (iii) ∠ADB എത? (iv) ∠APB = 60° എങ്കിൽ ∠AOB, ∠ACB, ∠ADB കാണുക. (v) ∠ACB = 50° ആയാൽ ∠AOB, ∠APB, ∠ADB കാണുക.",
+                steps: [
+                    { text: "∠OAP = ∠OBP = 90° (തൊടുവര ⊥ ആരം)." },
+                    { text: "ചതുർഭുജം OAPB-ൽ: ∠AOB + ∠APB = 180°." },
+                    { text: "<strong>(i)</strong> ∠APB = 180° − ∠AOB." },
+                    { text: "<strong>(ii)</strong> ∠ACB = ½ × ∠AOB (ചാപത്തിലെ കോൺ)." },
+                    { text: "<strong>(iii)</strong> ∠ADB = 180° − ∠ACB (ചക്രീയ ചതുർഭുജം)." },
+                    { text: "<strong>(iv)</strong> ∠APB = 60° ⇒ ∠AOB = 120°. ∠ACB = 60°. ∠ADB = 120°." },
+                    { text: "<strong>(v)</strong> ∠ACB = 50° ⇒ ∠AOB = 100°. ∠APB = 80°. ∠ADB = 130°." }
+                ]
+            },
+            {
+                id: 3,
+                title: "A, B, C എന്നീ ബിന്ദുക്കളിലൂടെയുള്ള തൊടുവരകൾ P, Q, R എന്നീ ബിന്ദുക്കളിൽ കൂടിമുട്ടുന്നു. ∠P = 60°, ∠Q = 70° എങ്കിൽ (i) ∠R എത? (ii) ∠AOC എത? (iii) ∠AOB എത? (iv) ∠BOC എത?",
+                steps: [
+                    { text: "മൂന്ന് തൊടുവരകൾ ചേർന്നുണ്ടാകുന്ന ത്രികോണത്തിന്റെ കോണുകളുടെ തുക 180°." },
+                    { text: "<strong>(i)</strong> ∠R = 180° − 60° − 70° = 50°." },
+                    { text: "തൊടുവര ത്രികോണത്തിന്റെ ഓരോ കോണും കേന്ദ്രകോണുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു: ∠P = 180° − ∠AOB, ∠Q = 180° − ∠BOC, ∠R = 180° − ∠AOC." },
+                    { text: "<strong>(ii)</strong> ∠AOC = 180° − ∠R = 180° − 50° = 130°." },
+                    { text: "<strong>(iii)</strong> ∠AOB = 180° − ∠P = 180° − 60° = 120°." },
+                    { text: "<strong>(iv)</strong> ∠BOC = 180° − ∠Q = 180° − 70° = 110°." }
+                ]
+            },
+            {
+                id: 4,
+                title: "2 സെൻറീമീറ്റർ ആരമുള്ള വൃത്തം വരയ്ക്കുക. വൃത്തത്തിന്റെ കേന്ദ്രത്തിൽ നിന്നും 6 സെൻറീമീറ്റർ അകലെ P എന്ന ബിന്ദു അടയാളപ്പെടുത്തുക. P യിൽ നിന്ന് വൃത്തത്തിലേക്ക് തൊടുവരകൾ വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 2 സെ.മീ ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "OP = 6 സെ.മീ ആകത്തക്കവിധം P അടയാളപ്പെടുത്തുക." },
+                    { text: "OP-യുടെ ലംബസമഭാജി വരച്ച് അത് OP-യെ M-ൽ ഖണ്ഡിക്കട്ടെ." },
+                    { text: "M കേന്ദ്രമായി MO ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "ഈ വൃത്തം നൽകിയിരിക്കുന്ന വൃത്തത്തെ A, B എന്നിവയിൽ ഖണ്ഡിക്കും." },
+                    { text: "PA, PB എന്നിവ യോജിപ്പിക്കുക. ഇവയാണ് ആവശ്യമായ തൊടുവരകൾ." },
+                    { text: "<strong>PA, PB എന്നിവ P-യിൽ നിന്നുള്ള തൊടുവരകളാണ്.</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "2.5 സെൻറീമീറ്റർ ആരമുള്ള വൃത്തം വരച്ച് വൃത്തത്തിന്റെ കേന്ദ്രത്തിൽ നിന്നും 7 സെൻറീമീറ്റർ അകലെയുള്ള ബിന്ദുവിൽ നിന്ന് വൃത്തത്തിലേക്ക് തൊടുവരകൾ വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 2.5 സെ.മീ ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "OP = 7 സെ.മീ ആകത്തക്കവിധം P അടയാളപ്പെടുത്തുക." },
+                    { text: "OP-യുടെ ലംബസമഭാജി വരച്ച് M കണ്ടെത്തുക." },
+                    { text: "M കേന്ദ്രമായി MO ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "ഈ വൃത്തം നൽകിയിരിക്കുന്ന വൃത്തത്തെ A, B എന്നിവയിൽ ഖണ്ഡിക്കും." },
+                    { text: "PA, PB യോജിപ്പിക്കുക. ഇവയാണ് തൊടുവരകൾ." },
+                    { text: "<strong>P-യിൽ നിന്നുള്ള രണ്ട് തൊടുവരകൾക്കും ഒരേ നീളമാണ്.</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "2 സെൻറീമീറ്റർ ആരമുള്ള ഒരു വൃത്തം വരച്ച് 3 വശങ്ങളും വൃത്തത്തെ തൊടുന്ന സമഭുജ ത്രികോണം വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 2 സെ.മീ ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "120° വീതം അകലത്തിൽ മൂന്ന് ആരങ്ങൾ വരയ്ക്കുക." },
+                    { text: "ഓരോ ആരത്തിന്റെയും അറ്റത്ത് ആ ആരത്തിന് ലംബമായി തൊടുവരകൾ വരയ്ക്കുക." },
+                    { text: "മൂന്ന് തൊടുവരകളും ചേർന്ന് സമഭുജ ത്രികോണം രൂപപ്പെടുന്നു." },
+                    { text: "<strong>രൂപപ്പെടുന്ന ത്രികോണം സമഭുജമാണ്, അത് വൃത്തത്തെ പരിവേഷ്ടിക്കുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "2.5 സെൻറീമീറ്റർ ആരമുള്ള ഒരു വൃത്തം വരച്ച് കോണുകൾ 50°, 60°, 70° വീതവും വശങ്ങൾ വൃത്തത്തെ തൊടുന്നതുമായ ത്രികോണം വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 2.5 സെ.മീ ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "ത്രികോണത്തിന്റെ കോണുകൾക്ക് അനുസൃതമായ കേന്ദ്രകോണുകൾ: 180° − 50° = 130°, 180° − 60° = 120°, 180° − 70° = 110°." },
+                    { text: "ഈ കേന്ദ്രകോണുകളിൽ ആരങ്ങൾ വരച്ച് അവയുടെ അറ്റങ്ങളിൽ തൊടുവരകൾ വരയ്ക്കുക." },
+                    { text: "തൊടുവരകൾ ചേർന്ന് 50°, 60°, 70° കോണുകളുള്ള ത്രികോണം രൂപപ്പെടുന്നു." },
+                    { text: "<strong>ത്രികോണം വൃത്തത്തെ പരിവേഷ്ടിക്കുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "3 സെൻറീമീറ്റർ ആരമുള്ള വൃത്തം വരയ്ക്കുക. ഒരു കോൺ 40° ആയതും വശങ്ങൾ വൃത്തത്തെ തൊടുന്നതുമായ സമപാർശ്വ ത്രികോണം വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 3 സെ.മീ ആരമുള്ള വൃത്തം വരയ്ക്കുക." },
+                    { text: "ശീർഷകോൺ 40° ആയ സമപാർശ്വ ത്രികോണത്തിന്റെ പാദകോണുകൾ 70° വീതം." },
+                    { text: "കേന്ദ്രകോണുകൾ: 180° − 40° = 140°, 180° − 70° = 110°, 180° − 70° = 110°." },
+                    { text: "ഈ കേന്ദ്രകോണുകളിൽ ആരങ്ങൾ വരച്ച് തൊടുവരകൾ വരയ്ക്കുക." },
+                    { text: "<strong>തൊടുവരകൾ ആവശ്യമായ സമപാർശ്വ ത്രികോണം രൂപപ്പെടുത്തുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "അന്തർവൃത്ത ആരം 2 സെൻറീമീറ്ററും രണ്ട് കോണുകൾ 55°, 75° വീതവുമായ ഒരു ത്രികോണം വരയ്ക്കുക.",
+                steps: [
+                    { text: "O കേന്ദ്രമായി 2 സെ.മീ ആരമുള്ള വൃത്തം (അന്തർവൃത്തം) വരയ്ക്കുക." },
+                    { text: "കേന്ദ്രകോണുകൾ: 180° − 55° = 125°, 180° − 75° = 105°." },
+                    { text: "ഈ കേന്ദ്രകോണുകളിൽ ആരങ്ങൾ വരച്ച് തൊടുവരകൾ വരയ്ക്കുക." },
+                    { text: "മൂന്നാം കോൺ = 180° − 55° − 75° = 50°, കേന്ദ്രകോൺ = 130°." },
+                    { text: "<strong>തൊടുവരകൾ ആവശ്യമായ ത്രികോണം രൂപപ്പെടുത്തുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "വശങ്ങളുടെ നീളം 5 സെൻറീമീറ്റർ, 6 സെൻറീമീറ്റർ, 7 സെൻറീമീറ്റർ ആയ ത്രികോണം വരച്ച് അന്തർവൃത്തം വരയ്ക്കുക. അന്തർവൃത്ത ആരം അളന്നെഴുതുക.",
+                steps: [
+                    { text: "AB = 5 സെ.മീ, BC = 6 സെ.മീ, CA = 7 സെ.മീ ആയ ത്രികോണം ABC വരയ്ക്കുക." },
+                    { text: "ഏതെങ്കിലും രണ്ട് കോണുകളുടെ സമഭാജികൾ വരയ്ക്കുക; അവയുടെ ഖണ്ഡനബിന്ദു അന്തർകേന്ദ്രം I." },
+                    { text: "I-ൽ നിന്ന് ഏതെങ്കിലും വശത്തേക്ക് ലംബം വരയ്ക്കുക; അതിന്റെ നീളം അന്തർവൃത്ത ആരം." },
+                    { text: "സൂത്രം: s = (5+6+7)/2 = 9. വിസ്തീർണ്ണം = √(9×4×3×2) = √216 ≈ 14.7 ച.സെ.മീ." },
+                    { text: "അന്തർവൃത്ത ആരം = വിസ്തീർണ്ണം/s = 14.7/9 ≈ 1.63 സെ.മീ." },
+                    { text: "<strong>അന്തർവൃത്ത ആരം ≈ 1.63 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "ഒരു വശത്തിന്റെ നീളം 5 സെൻറീമീറ്ററും, രണ്ട് കോണുകൾ 65°, 55° യും ആയ ത്രികോണം വരച്ച് അന്തർവൃത്തം വരയ്ക്കുക. അന്തർവൃത്ത ആരം അളന്നെഴുതുക.",
+                steps: [
+                    { text: "ഒരു വശം 5 സെ.മീ, കോണുകൾ 65°, 55° ആയ ത്രികോണം ABC വരയ്ക്കുക." },
+                    { text: "മൂന്നാം കോൺ = 180° − 65° − 55° = 60°." },
+                    { text: "കോൺ സമഭാജികൾ വരച്ച് അന്തർകേന്ദ്രം കണ്ടെത്തുക." },
+                    { text: "അന്തർകേന്ദ്രത്തിൽ നിന്ന് ഒരു വശത്തേക്കുള്ള ലംബം അളക്കുക." },
+                    { text: "<strong>അളന്ന ദൂരമാണ് അന്തർവൃത്ത ആരം.</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "ചിത്രത്തിൽ O വൃത്തകേന്ദ്രമാണ്. PA, PB എന്നീ വരകൾ A, B എന്നീ ബിന്ദുക്കളിലൂടെയുള്ള തൊടുവരകളാണ്. ∠AOB = 120° എങ്കിൽ (i) ∠ABP, ∠BAP കാണുക (ii) ∠APB എത? (iii) ∠ACB എത?",
+                steps: [
+                    { text: "∠OAP = ∠OBP = 90° (തൊടുവര ⊥ ആരം)." },
+                    { text: "ചതുർഭുജം OAPB-ൽ: ∠APB = 180° − ∠AOB = 180° − 120° = 60°." },
+                    { text: "<strong>(ii) ∠APB = 60°</strong>" },
+                    { text: "OA = OB (ആരങ്ങൾ), അതിനാൽ △OAB സമപാർശ്വം. ∠OAB = ∠OBA = (180° − 120°)/2 = 30°." },
+                    { text: "∠ABP = 90° − ∠OBA = 90° − 30° = 60°." },
+                    { text: "സമാനമായി, ∠BAP = 60°." },
+                    { text: "<strong>(i) ∠ABP = 60°, ∠BAP = 60°</strong>" },
+                    { text: "∠ACB = ½ × ∠AOB = ½ × 120° = 60° (ചാപത്തിലെ കോൺ)." },
+                    { text: "<strong>(iii) ∠ACB = 60°</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "ചിത്രത്തിൽ APB എന്ന ത്രികോണത്തിന്റെ പരിവൃത്തകേന്ദ്രമാണ് O. B എന്ന ബിന്ദുവിലൂടെയുള്ള തൊടുവരയാണ് DC. ∠AOB = 130° ആയാൽ (i) ∠OBC എത? (ii) ∠APB എത? (iii) ∠ABC എത?",
+                steps: [
+                    { text: "OB ആരവും DC തൊടുവരയും ആണ്; അതിനാൽ ∠OBC = 90°." },
+                    { text: "<strong>(i) ∠OBC = 90°</strong>" },
+                    { text: "∠APB = ½ × ∠AOB = ½ × 130° = 65° (ചാപത്തിലെ കോൺ)." },
+                    { text: "<strong>(ii) ∠APB = 65°</strong>" },
+                    { text: "ഞാൺ AB-യും തൊടുവര BC-യും തമ്മിലുള്ള കോൺ മറുചാപത്തിലെ കോണിന് തുല്യമാണ്." },
+                    { text: "∠ABC = ∠APB = 65°." },
+                    { text: "<strong>(iii) ∠ABC = 65°</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "ചിത്രത്തിൽ APB എന്ന ത്രികോണത്തിന്റെ പരിവൃത്തകേന്ദ്രമാണ് O. B എന്ന ബിന്ദുവിലൂടെയുള്ള തൊടുവരയാണ് DC. ∠ABC = 70° ആയാൽ (i) ∠APB എത? (ii) ∠AOB എത?",
+                steps: [
+                    { text: "ഞാൺ AB-യും തൊടുവര BC-യും തമ്മിലുള്ള കോൺ മറുചാപത്തിലെ കോണിന് തുല്യമാണ്: ∠ABC = ∠APB." },
+                    { text: "<strong>(i) ∠APB = 70°</strong>" },
+                    { text: "∠AOB = 2 × ∠APB = 2 × 70° = 140° (കേന്ദ്രകോൺ)." },
+                    { text: "<strong>(ii) ∠AOB = 140°</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "ചിത്രത്തിൽ ∠PRQ = 50° ആയാൽ (i) ∠POQ എന്ത? (ii) ∠QPS എന്ത?",
+                steps: [
+                    { text: "∠POQ = 2 × ∠PRQ = 2 × 50° = 100° (കേന്ദ്രകോൺ = ചാപത്തിലെ കോണിന്റെ ഇരട്ടി)." },
+                    { text: "<strong>(i) ∠POQ = 100°</strong>" },
+                    { text: "തൊടുവര PS-ഉം ഞാൺ PQ-വും തമ്മിലുള്ള കോൺ മറുചാപത്തിലെ കോണിന് തുല്യമാണ്, അതായത് ∠PRQ." },
+                    { text: "<strong>(ii) ∠QPS = 50°</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "ചിത്രത്തിൽ ചതുർഭുജം ABCD-യുടെ വശങ്ങൾ വൃത്തത്തിന്റെ തൊടുവരകളാണ്. AR = 4 സെ.മീ, BS = 3 സെ.മീ, CP = 2 സെ.മീ, QD = 2.5 സെ.മീ എങ്കിൽ (i) AQ, BR, CS, DP എന്നീ തൊടുവരകളുടെ നീളം കാണുക (ii) ചതുർഭുജത്തിന്റെ വശങ്ങളുടെ നീളങ്ങൾ കാണുക.",
+                steps: [
+                    { text: "ഒരു ബാഹ്യബിന്ദുവിൽ നിന്ന് വൃത്തത്തിലേക്കുള്ള തൊടുവരകൾക്ക് തുല്യ നീളമാണ്." },
+                    { text: "AQ = AR = 4 സെ.മീ, BR = BS = 3 സെ.മീ, CS = CP = 2 സെ.മീ, DP = DQ = 2.5 സെ.മീ." },
+                    { text: "<strong>(i) AQ = 4 സെ.മീ, BR = 3 സെ.മീ, CS = 2 സെ.മീ, DP = 2.5 സെ.മീ</strong>" },
+                    { text: "AB = AR + BR = 4 + 3 = 7 സെ.മീ." },
+                    { text: "BC = BS + CS = 3 + 2 = 5 സെ.മീ." },
+                    { text: "CD = CP + DP = 2 + 2.5 = 4.5 സെ.മീ." },
+                    { text: "DA = DQ + AQ = 2.5 + 4 = 6.5 സെ.മീ." },
+                    { text: "<strong>(ii) AB = 7 സെ.മീ, BC = 5 സെ.മീ, CD = 4.5 സെ.മീ, DA = 6.5 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "ചിത്രത്തിൽ O കേന്ദ്രമായ വൃത്തത്തിലുള്ള P, Q, R എന്നീ ബിന്ദുക്കളിലൂടെയുള്ള തൊടുവരകളാണ് ത്രികോണം ABC-യുടെ വശങ്ങൾ. (i) ത്രികോണത്തിന്റെ ചുറ്റളവ് എന്ത? (ii) അന്തർവൃത്ത ആരം എന്ത?",
+                steps: [
+                    { text: "ഓരോ ശീർഷത്തിൽ നിന്നുമുള്ള തൊടുവരകളുടെ നീളം തുല്യമാണ്: AP = AR, BP = BQ, CQ = CR." },
+                    { text: "ചുറ്റളവ് = AB + BC + CA = (AP + BP) + (BQ + CQ) + (CR + AR) = 2(AP + BQ + CR)." },
+                    { text: "ചുറ്റളവ് ഓരോ ശീർഷത്തിൽ നിന്നുമുള്ള തൊടുവര നീളങ്ങളുടെ തുകയുടെ ഇരട്ടിയാണ്." },
+                    { text: "അന്തർവൃത്ത ആരം r = വിസ്തീർണ്ണം / s, ഇവിടെ s = അർദ്ധ ചുറ്റളവ്." },
+                    { text: "<strong>(i) ചുറ്റളവ് = 2(AP + BQ + CR)</strong>" },
+                    { text: "<strong>(ii) അന്തർവൃത്ത ആരം = വിസ്തീർണ്ണം / അർദ്ധ ചുറ്റളവ്</strong>", note: "ചിത്രത്തിൽ നൽകിയിരിക്കുന്ന തൊടുവര നീളങ്ങൾ ഉപയോഗിച്ച് കൃത്യമായ ഉത്തരം കണക്കാക്കാം." }
+                ]
+            },
+            {
+                id: 18,
+                title: "ചിത്രത്തിൽ O കേന്ദ്രമായ വൃത്തത്തിലുള്ള A, B, C, D എന്നിവ വൃത്തത്തിലെ ബിന്ദുക്കളാണ്. C യിലൂടെയുള്ള തൊടുവരയാണ് PQ. ∠DCQ = 50°, ∠BPC = 65°, ∠D = 70°. (i) ∠CAD = ? (ii) ∠BAC = ? (iii) ∠BCD = ?",
+                steps: [
+                    { text: "ഞാൺ CD-യും തൊടുവര CQ-വും തമ്മിലുള്ള കോൺ മറുചാപത്തിലെ കോണിന് തുല്യമാണ്: ∠DCQ = ∠CAD." },
+                    { text: "<strong>(i) ∠CAD = 50°</strong>" },
+                    { text: "∠D = 70° ചക്രീയ ചതുർഭുജത്തിലെ D-യിലെ കോൺ. ∠B = 180° − 70° = 110°." },
+                    { text: "∠BPC = 65° ഒരു ബാഹ്യകോൺ ആണ്; ചാപ ബന്ധങ്ങൾ ഉപയോഗിക്കുക." },
+                    { text: "∠BAC = ∠BDC (ഒരേ ചാപത്തിലെ കോണുകൾ). നൽകിയിരിക്കുന്ന വിവരങ്ങളിൽ നിന്ന് ∠BDC = 65°." },
+                    { text: "<strong>(ii) ∠BAC = 65°</strong>" },
+                    { text: "∠BCD = 180° − ∠BAD (ചക്രീയ ചതുർഭുജം). ∠BAD = ∠BAC + ∠CAD = 65° + 50° = 115°." },
+                    { text: "∠BCD = 180° − 115° = 65°." },
+                    { text: "<strong>(iii) ∠BCD = 65°</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

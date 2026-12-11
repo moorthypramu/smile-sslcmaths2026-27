@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>സൂചകസംഖ്യകൾ · SCERT ഗണിതം 7 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 സൂചകസംഖ്യകൾ <span>SCERT ഗണിതം 7</span></h1>
+        <div class="subhead">ബിന്ദുക്കൾ, ദൂരസൂത്രം, സരേഖത · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 സൂചകസംഖ്യകൾ</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 7</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 7: സൂചകസംഖ്യകൾ)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "ഒരാൾ കിഴക്ക് ദിക്കിലേക്ക് 3 മീറ്റർ നടക്കുന്നു. വലത്തോട്ട് തിരിഞ്ഞ് 4 മീറ്റർ നടക്കുന്നു. വീണ്ടും വലത്തോട്ട് തിരിഞ്ഞ് 3 മീറ്റർ നടക്കുന്നു. പിന്നീട് വലത്തോട്ട് തിരിഞ്ഞ് 7 മീറ്റർ നടക്കുന്നു. (i) ഇപ്പോൾ അദ്ദേഹത്തിന്റെ സ്ഥാനം ആദ്യം നിന്നിടത്തു നിന്ന് എങ്ങനെ? (ii) നടത്തം ചിത്രീകരിക്കുക. (iii) നിലവിലുള്ള സ്ഥാനത്തിന്റെ സൂചകസംഖ്യകൾ എഴുതുക.",
+                steps: [
+                    { text: "ആദ്യ സ്ഥാനം (0, 0) എന്നെടുക്കാം. കിഴക്ക് = x-അക്ഷത്തിന്റെ ധനദിശ, വടക്ക് = y-അക്ഷത്തിന്റെ ധനദിശ." },
+                    { text: "3 മീറ്റർ കിഴക്ക് → (3, 0)." },
+                    { text: "വലത്തോട്ട് തിരിയുക (തെക്ക്), 4 മീറ്റർ → (3, −4)." },
+                    { text: "വലത്തോട്ട് തിരിയുക (പടിഞ്ഞാറ്), 3 മീറ്റർ → (0, −4)." },
+                    { text: "വലത്തോട്ട് തിരിയുക (വടക്ക്), 7 മീറ്റർ → (0, 3)." },
+                    { text: "അന്തിമ സ്ഥാനം = (0, 3), അതായത് ആദ്യ സ്ഥാനത്തിന് 3 മീറ്റർ മുൻപിൽ (വടക്ക്)." },
+                    { text: "<strong>(i) 3 മീറ്റർ മുൻപിൽ — ഓപ്ഷൻ A.</strong>" },
+                    { text: "<strong>(iii) സൂചകസംഖ്യകൾ: (0, 3)</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "പാദം 3 സെൻറീമീറ്റർ, ഉയരം 4 സെൻറീമീറ്റർ ആയ സമപാർശ്വത്രികോണത്തിന്റെ മൂലകളുടെ സൂചകസംഖ്യകൾ അടയാളപ്പെടുത്തുക.",
+                steps: [
+                    { text: "പാദം x-അക്ഷത്തിൽ വയ്ക്കുക. സമമിതിക്കായി പാദത്തിന്റെ മധ്യബിന്ദു ആധാരബിന്ദുവിൽ വയ്ക്കാം." },
+                    { text: "പാദം = 3 സെ.മീ ⇒ അറ്റങ്ങൾ (−1.5, 0), (1.5, 0)." },
+                    { text: "മൂന്നാം മൂല മധ്യബിന്ദുവിന് മുകളിൽ 4 സെ.മീ ഉയരത്തിൽ." },
+                    { text: "മൂലകൾ: (−1.5, 0), (1.5, 0), (0, 4)." },
+                    { text: "<strong>ഉത്തരം: (−1.5, 0), (1.5, 0), (0, 4)</strong>", note: "പാദം ആധാരബിന്ദുവിൽ തുടങ്ങിയാൽ: (0, 0), (3, 0), (1½, 4). PDF-ൽ (0,0), (3,0), (1½,4) എന്നാണ് നൽകിയിരിക്കുന്നത്." }
+                ]
+            },
+            {
+                id: 3,
+                title: "പാദത്തിന്റെ മൂലകൾ (0, 0), (3, 0) ഉം മൂന്നാം മൂല (1½, 4) ഉം ആയ സമപാർശ്വത്രികോണത്തിന്റെ ഉയരം പരിശോധിക്കുക.",
+                steps: [
+                    { text: "പാദം (0,0)–(3,0)-ന്റെ മധ്യബിന്ദു = (1.5, 0)." },
+                    { text: "മൂന്നാം മൂല മധ്യബിന്ദുവിന് നേരെ മുകളിൽ (1.5, 4)-ൽ." },
+                    { text: "ഉയരം = (1.5, 0)-ൽ നിന്ന് (1.5, 4)-ലേക്കുള്ള ലംബദൂരം = 4 സെ.മീ." },
+                    { text: "<strong>ഉയരം 4 സെ.മീ ആണ്, ചിത്രത്തിൽ നൽകിയിരിക്കുന്നതുമായി യോജിക്കുന്നു.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "ചിത്രത്തിലെ സാമാന്തരികത്തിന്റെ നാല് മൂലകളുടെയും സൂചകസംഖ്യകൾ കണ്ടുപിടിക്കുക. (വശം 6 സെ.മീ, വശം 4 സെ.മീ, കോൺ 60°)",
+                steps: [
+                    { text: "ഇടത്-താഴെ മൂല ആധാരബിന്ദുവിൽ O(0, 0) എന്നെടുക്കാം." },
+                    { text: "പാദം AB = 6 സെ.മീ x-അക്ഷത്തിൽ ⇒ B = (6, 0)." },
+                    { text: "ചരിഞ്ഞ വശം OA = 4 സെ.മീ x-അക്ഷത്തോട് 60° കോണിൽ." },
+                    { text: "മട്ടത്രികോണം OAD-യിൽ: OD = 4 cos 60° = 2, AD = 4 sin 60° = 2√3." },
+                    { text: "അതിനാൽ A = (2, 2√3)." },
+                    { text: "ABCD സാമാന്തരികമായതിനാൽ C = B + (A − O) = (6+2, 0+2√3) = (8, 2√3)." },
+                    { text: "<strong>മൂലകൾ: O(0,0), A(2, 2√3), B(8, 2√3), C(6, 0)</strong>", note: "PDF-ൽ A(2,2√3), B(8,2√3), C(6,0) എന്നാണ് ഇടത്-താഴെ മൂല ആധാരബിന്ദുവിൽ നൽകിയിരിക്കുന്നത്." }
+                ]
+            },
+            {
+                id: 5,
+                title: "ചിത്രത്തിൽ ചതുരത്തിന്റെ വശങ്ങൾ അക്ഷങ്ങൾക്ക് സമാന്തരമാണ്. ചതുരത്തിന്റെ മറ്റു രണ്ടു മൂലകളുടെ സൂചകസംഖ്യകൾ എഴുതുക.",
+                steps: [
+                    { text: "ഒരു മൂല (1, 4), എതിർമൂല (5, 1) എന്നെടുക്കാം." },
+                    { text: "വശങ്ങൾ അക്ഷങ്ങൾക്ക് സമാന്തരമായതിനാൽ മറ്റു മൂലകൾ ഈ മൂലകളുമായി x അല്ലെങ്കിൽ y സൂചകസംഖ്യ പങ്കിടും." },
+                    { text: "(5,1)-ന്റെ x = 5, (1,4)-ന്റെ y = 4 എടുത്താൽ (5, 4)." },
+                    { text: "(1,4)-ന്റെ x = 1, (5,1)-ന്റെ y = 1 എടുത്താൽ (1, 1)." },
+                    { text: "<strong>മറ്റു രണ്ടു മൂലകൾ: (5, 4), (1, 1)</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "ചുവടെ കൊടുത്തിരിക്കുന്ന ഓരോ ജോടി ബിന്ദുക്കൾ എതിർമൂലകളായും, വശങ്ങൾ അക്ഷങ്ങൾക്ക് സമാന്തരമായും വരയ്ക്കുന്ന ചതുരങ്ങളുടെ മറ്റു മൂലകളുടെ സൂചകസംഖ്യകൾ എഴുതുക.",
+                steps: [
+                    { text: "(x₁, y₁), (x₂, y₂) എന്നിവ എതിർമൂലകളായാൽ, വശങ്ങൾ അക്ഷങ്ങൾക്ക് സമാന്തരമായ ചതുരത്തിന്റെ മറ്റു മൂലകൾ:" },
+                    { text: "(x₁, y₂), (x₂, y₁)." },
+                    { text: "<strong>സൂത്രം: (x₁, y₂), (x₂, y₁)</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "(4, −2), (−3, −1) എന്നീ ബിന്ദുക്കൾ തമ്മിലുള്ള അകലം കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "അകലം = √[(x₁−x₂)² + (y₁−y₂)²]." },
+                    { text: "= √[(4 − (−3))² + (−2 − (−1))²]" },
+                    { text: "= √[(4+3)² + (−2+1)²] = √[49 + 1] = √50 = 5√2." },
+                    { text: "<strong>ഉത്തരം: √50 = 5√2 യൂണിറ്റ്</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "(1, 5), (2, 7), (3, 9) എന്നീ ബിന്ദുക്കൾ ഒരേ വരയിലാണോ?",
+                steps: [
+                    { text: "AB = √[(2−1)² + (7−5)²] = √(1+4) = √5." },
+                    { text: "BC = √[(3−2)² + (9−7)²] = √(1+4) = √5." },
+                    { text: "AC = √[(3−1)² + (9−5)²] = √(4+16) = √20 = 2√5." },
+                    { text: "AB + BC = √5 + √5 = 2√5 = AC." },
+                    { text: "<strong>AB + BC = AC ആയതിനാൽ മൂന്ന് ബിന്ദുക്കളും ഒരേ വരയിലാണ് (സരേഖം).</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "ഒരു ബിന്ദുവിന്റെ സൂചകസംഖ്യ (0, 2) ആയാൽ ആ ബിന്ദുവിന്റെ സ്ഥാനം? (A) x-അക്ഷത്തിൽ (B) y-അക്ഷത്തിൽ (C) x, y അക്ഷങ്ങളിൽ (D) x, y അക്ഷങ്ങളിൽ ഇല്ല",
+                steps: [
+                    { text: "ബിന്ദു (0, 2). x-സൂചകസംഖ്യ 0 ആയതിനാൽ ബിന്ദു y-അക്ഷത്തിലാണ്." },
+                    { text: "<strong>ഉത്തരം: B) y-അക്ഷത്തിൽ</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "(x, 2x), (2x, 3x) ഇവ (5, 0) എന്ന ബിന്ദുവിൽ നിന്ന് തുല്യ അകലത്തിലാണെങ്കിൽ x = ? (A) 1 (B) 2 (C) 3 (D) 5",
+                steps: [
+                    { text: "(x, 2x)-ൽ നിന്ന് (5, 0)-ലേക്കുള്ള അകലം = √[(x−5)² + (2x)²]." },
+                    { text: "(2x, 3x)-ൽ നിന്ന് (5, 0)-ലേക്കുള്ള അകലം = √[(2x−5)² + (3x)²]." },
+                    { text: "തുല്യമാക്കുക: (x−5)² + 4x² = (2x−5)² + 9x²." },
+                    { text: "x² − 10x + 25 + 4x² = 4x² − 20x + 25 + 9x²." },
+                    { text: "5x² − 10x + 25 = 13x² − 20x + 25 ⇒ 8x² − 10x = 0 ⇒ 2x(4x − 5) = 0." },
+                    { text: "x = 0 അല്ലെങ്കിൽ x = 5/4. ഓപ്ഷനുകളിൽ x = 1 പരിശോധിക്കാം: അകലങ്ങൾ √(16+4)=√20, √(9+9)=√18 — തുല്യമല്ല." },
+                    { text: "<strong>ബീജഗണിതപരിഹാരം: x = 5/4. ഓപ്ഷനുകൾ പരിശോധിക്കുക.</strong>", note: "ചോദ്യത്തിലെ സംഖ്യകൾ പരിശോധിക്കുക; ഓപ്ഷനുകളിൽ കൃത്യമായ ഉത്തരം ഇല്ല." }
+                ]
+            },
+            {
+                id: 11,
+                title: "(0, 3), (2, 0), (2, 0) എന്നീ സൂചകസംഖ്യകൾ ഒരു: (A) സമഭുജ ത്രികോണത്തിന്റെ മൂലകളാണ് (B) സമപാർശ്വ ത്രികോണത്തിന്റെ മൂലകളാണ് (C) ഒരേ വരയിലുള്ള ബിന്ദുക്കളാണ് (D) ഇവയൊന്നുമല്ല",
+                steps: [
+                    { text: "(0, 3), (2, 0), (2, 0) — അവസാന രണ്ട് ബിന്ദുക്കൾ ഒന്നുതന്നെ." },
+                    { text: "രണ്ട് ബിന്ദുക്കൾ ഒന്നുതന്നെയായാൽ ത്രികോണം രൂപപ്പെടുന്നില്ല." },
+                    { text: "<strong>ഉത്തരം: D) ഇവയൊന്നുമല്ല</strong>", note: "(0,3), (2,0), (−2,0) എന്നിവയാണെങ്കിൽ സമപാർശ്വ ത്രികോണം ആയിരുന്നു." }
+                ]
+            },
+            {
+                id: 12,
+                title: "(1, 2), (3, 4) ഇവ വൃത്തത്തിന്റെ വ്യാസത്തിന്റെ അറ്റത്തുള്ള ബിന്ദുക്കളായാൽ വൃത്തത്തിന്റെ ആരം എത്ര? (A) 2 (B) 6 (C) 4 (D) 2√2",
+                steps: [
+                    { text: "വ്യാസം = (1,2), (3,4) തമ്മിലുള്ള അകലം = √[(3−1)² + (4−2)²] = √(4+4) = √8 = 2√2." },
+                    { text: "ആരം = വ്യാസം / 2 = (2√2)/2 = √2." },
+                    { text: "ഓപ്ഷനുകളിൽ 2√2 ഉണ്ട്; അത് വ്യാസമാണ്, ആരമല്ല." },
+                    { text: "<strong>ആരം ചോദിച്ചാൽ: √2. വ്യാസം ചോദിച്ചാൽ: 2√2 (ഓപ്ഷൻ D).</strong>", note: "PDF-ലെ ഓപ്ഷനുകൾ അനുസരിച്ച് D (2√2) വ്യാസത്തെ സൂചിപ്പിക്കാം." }
+                ]
+            },
+            {
+                id: 13,
+                title: "പ്രസ്താവന 1: (2, 2), (4, 4) ഇവ തമ്മിലുള്ള അകലം 2√2 യൂണിറ്റാണ്. പ്രസ്താവന 2: ദൂരസൂത്രം √[(x₁−x₂)² + (y₁−y₂)²] ആണ്. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "അകലം = √[(4−2)² + (4−2)²] = √(4+4) = √8 = 2√2. പ്രസ്താവന 1 ശരി." },
+                    { text: "പ്രസ്താവന 2 ശരിയായ ദൂരസൂത്രമാണ്. ശരി." },
+                    { text: "പ്രസ്താവന 2 ഉപയോഗിച്ചാണ് പ്രസ്താവന 1 കണ്ടെത്തിയത്." },
+                    { text: "<strong>ഉത്തരം: C) രണ്ട് പ്രസ്താവനകളും ശരിയാണ്, പ്രസ്താവന 2 പ്രസ്താവന 1-ന്റെ കാരണമാണ്.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "പ്രസ്താവന 1: പാദം x-അക്ഷത്തിലുള്ള ഒരു സമഭുജത്രികോണത്തിന്റെ നടുവര (0, 2) എന്ന ബിന്ദുവിലൂടെ കടന്നുപോയാൽ പാദത്തിന്റെ സൂചകസംഖ്യകൾ (0, 0), (0, 4) എന്നിങ്ങനെയാണ്. പ്രസ്താവന 2: സമഭുജത്രികോണത്തിന്റെ എതിർമൂലയിൽ നിന്നുള്ള ലംബം പാദത്തെ സമഭാഗം ചെയ്യും. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "പ്രസ്താവന 1: പാദം x-അക്ഷത്തിലാണെങ്കിൽ പാദമൂലകൾ രണ്ടും x-അക്ഷത്തിൽ ആയിരിക്കണം. (0,0), (0,4) എന്നിവ y-അക്ഷത്തിലാണ്. അതിനാൽ പ്രസ്താവന 1 തെറ്റ്." },
+                    { text: "പ്രസ്താവന 2: സമഭുജത്രികോണത്തിന്റെ ശീർഷത്തിൽ നിന്നുള്ള ലംബം പാദത്തെ സമഭാഗം ചെയ്യും. ശരി." },
+                    { text: "<strong>ഉത്തരം: B) പ്രസ്താവന 2 ശരിയാണ്, പ്രസ്താവന 1 തെറ്റാണ്.</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "പ്രസ്താവന 1: (2,1), (3,4), (3,6) എന്നീ ബിന്ദുക്കൾ യോജിപ്പിച്ചാൽ ലഭിക്കുന്ന ത്രികോണം ഒരു മട്ടത്രികോണമാണ്. പ്രസ്താവന 2: ഒരു മട്ടത്രികോണത്തിന്റെ പാദത്തിന്റെയും ലംബത്തിന്റെയും വർഗങ്ങളുടെ തുക കർണ്ണത്തിന്റെ വർഗമാണ്. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "വശങ്ങൾ: AB² = (3−2)² + (4−1)² = 1+9 = 10." },
+                    { text: "BC² = (3−3)² + (6−4)² = 0+4 = 4." },
+                    { text: "AC² = (3−2)² + (6−1)² = 1+25 = 26." },
+                    { text: "AB² + BC² = 10+4 = 14 ≠ AC² = 26. മട്ടത്രികോണമല്ല. പ്രസ്താവന 1 തെറ്റ്." },
+                    { text: "പ്രസ്താവന 2 പൈതഗോറസ് സിദ്ധാന്തമാണ്. ശരി." },
+                    { text: "<strong>ഉത്തരം: B) പ്രസ്താവന 2 ശരിയാണ്, പ്രസ്താവന 1 തെറ്റാണ്.</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "ചിത്രത്തിൽ സമഭുജത്രികോണമാണ്. അതിന്റെ ഉയരം കണക്കാക്കുക. (പാദത്തിന്റെ അറ്റങ്ങൾ ആധാരബിന്ദുവിലും (4, 0)-ലും)",
+                steps: [
+                    { text: "പാദം (0,0) മുതൽ (4,0) വരെ ⇒ വശനീളം = 4." },
+                    { text: "സമഭുജത്രികോണത്തിന്റെ ഉയരം = (√3/2) × വശം = (√3/2) × 4 = 2√3." },
+                    { text: "ശീർഷം പാദത്തിന്റെ മധ്യബിന്ദുവിൽ: (2, 2√3)." },
+                    { text: "<strong>ഉയരം = 2√3 യൂണിറ്റ്</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "(2, 2) കേന്ദ്രമായി 5 സെൻറീമീറ്റർ ആരമുള്ള വൃത്തം വരയ്ക്കുന്നു. വൃത്തത്തിലെ 8 ബിന്ദുക്കളുടെ സൂചകസംഖ്യകൾ എഴുതുക.",
+                steps: [
+                    { text: "കേന്ദ്രം (h, k), ആരം r ആയ വൃത്തത്തിലെ ബിന്ദുക്കൾ: (x−h)² + (y−k)² = r²." },
+                    { text: "ഇവിടെ (x−2)² + (y−2)² = 25." },
+                    { text: "എട്ട് ബിന്ദുക്കൾ: (7, 2), (2, 7), (−3, 2), (2, −3), (5.5, 5.5), (−1.5, 5.5), (−1.5, −1.5), (5.5, −1.5)." },
+                    { text: "<strong>ഉത്തരം: (7,2), (2,7), (−3,2), (2,−3), (5.5,5.5), (−1.5,5.5), (−1.5,−1.5), (5.5,−1.5)</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "(2,3), (5,3), (2,7) എന്നീ ബിന്ദുക്കൾ ഒരു മട്ടത്രികോണത്തിന്റെ മൂലകളാണെന്ന് തെളിയിക്കുക.",
+                steps: [
+                    { text: "AB² = (5−2)² + (3−3)² = 9 + 0 = 9." },
+                    { text: "BC² = (2−5)² + (7−3)² = 9 + 16 = 25." },
+                    { text: "CA² = (2−2)² + (3−7)² = 0 + 16 = 16." },
+                    { text: "AB² + CA² = 9 + 16 = 25 = BC²." },
+                    { text: "<strong>AB² + CA² = BC² ആയതിനാൽ പൈതഗോറസ് സിദ്ധാന്തത്തിന്റെ വിപരീതപ്രകാരം ത്രികോണം മട്ടത്രികോണമാണ് (A-യിൽ മട്ടകോൺ).</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "A(2, 3), B(8, 3), C(5, 7) എന്നീ ബിന്ദുക്കൾ അടയാളപ്പെടുത്തി ക്രമത്തിൽ യോജിപ്പിച്ചാൽ കിട്ടുന്ന ത്രികോണത്തിന്റെ പരപ്പളവ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "AB തിരശ്ശീലയാണ് (y = 3), നീളം = 8 − 2 = 6." },
+                    { text: "C-യിൽ നിന്ന് AB-ലേക്കുള്ള ഉയരം = 7 − 3 = 4." },
+                    { text: "പരപ്പളവ് = ½ × പാദം × ഉയരം = ½ × 6 × 4 = 12." },
+                    { text: "<strong>പരപ്പളവ് = 12 ചതുരശ്ര യൂണിറ്റ്</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "A(1, 0), B(6, 0), C(8, 4), D(3, 4) എന്നീ ബിന്ദുക്കൾ അടയാളപ്പെടുത്തി ക്രമത്തിൽ യോജിപ്പിച്ചാൽ കിട്ടുന്ന ചതുർഭുജത്തിന്റെ പരപ്പളവ് എത്രയാണ്?",
+                steps: [
+                    { text: "AB y = 0-ൽ തിരശ്ശീലയാണ്, നീളം = 6 − 1 = 5." },
+                    { text: "DC y = 4-ൽ തിരശ്ശീലയാണ്, നീളം = 8 − 3 = 5." },
+                    { text: "അതിനാൽ ABCD ഒരു സാമാന്തരികമാണ് (AB = DC = 5, AB ∥ DC)." },
+                    { text: "ഉയരം = y = 0-നും y = 4-നും ഇടയിലുള്ള ലംബദൂരം = 4." },
+                    { text: "പരപ്പളവ് = പാദം × ഉയരം = 5 × 4 = 20." },
+                    { text: "<strong>പരപ്പളവ് = 20 ചതുരശ്ര യൂണിറ്റ്</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "സൂചകാക്ഷങ്ങൾ വരച്ച് താഴെ തന്നിരിക്കുന്ന ബിന്ദുക്കൾ അടയാളപ്പെടുത്തുക: (i) (2, 0), (0, −4), (−1, 3), (4, −3) (ii) (0, 0), (−2, 3), (−4, 2), (0, −5) (iii) (−1, −2), (−3, 2), (2, 5), (3, −2)",
+                steps: [
+                    { text: "ഗ്രാഫ് പേപ്പറിൽ x-അക്ഷവും y-അക്ഷവും അനുയോജ്യമായ സ്കെയിലിൽ വരയ്ക്കുക." },
+                    { text: "ഓരോ ബിന്ദുവും ആദ്യം x-സൂചകസംഖ്യയും പിന്നീട് y-സൂചകസംഖ്യയും അനുസരിച്ച് അടയാളപ്പെടുത്തുക." },
+                    { text: "<strong>(i)</strong> (2,0) x-അക്ഷത്തിൽ, (0,−4) y-അക്ഷത്തിൽ, (−1,3) രണ്ടാം ചതുര്ത്തിൽ, (4,−3) നാലാം ചതുര്ത്തിൽ." },
+                    { text: "<strong>(ii)</strong> (0,0) ആധാരബിന്ദു, (−2,3) രണ്ടാം ചതുര്ത്തിൽ, (−4,2) രണ്ടാം ചതുര്ത്തിൽ, (0,−5) y-അക്ഷത്തിൽ." },
+                    { text: "<strong>(iii)</strong> (−1,−2) മൂന്നാം ചതുര്ത്തിൽ, (−3,2) രണ്ടാം ചതുര്ത്തിൽ, (2,5) ഒന്നാം ചതുര്ത്തിൽ, (3,−2) നാലാം ചതുര്ത്തിൽ." }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

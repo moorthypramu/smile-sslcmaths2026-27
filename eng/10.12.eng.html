@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solids · SCERT Maths 12 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Solids <span>SCERT Maths 12</span></h1>
+        <div class="subhead">Square pyramids, circular cones, and spheres · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📦 Solids</span>
+            <span>Kerala SCERT · Chapter 12</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Chapter 12: Solids)
+        //  Topics: Square Pyramid, Circular Cone, Sphere
+        // ===================================================================
+        const questions = [
+            // ---------- SQUARE PYRAMID ----------
+            {
+                id: 1,
+                title: "A square pyramid has base edge 12 cm and lateral edge 10 cm. Find its slant height.",
+                steps: [
+                    { text: "For a square pyramid: e² = l² + (a/2)², where e = lateral edge, l = slant height, a = base edge." },
+                    { text: "Given a = 12 cm ⇒ a/2 = 6 cm, e = 10 cm." },
+                    { text: "10² = l² + 6² ⇒ 100 = l² + 36 ⇒ l² = 64." },
+                    { text: "l = 8 cm." },
+                    { text: "<strong>Slant height = 8 cm</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "A square pyramid has slant height 13 cm and base edge 10 cm. Find its height.",
+                steps: [
+                    { text: "For a square pyramid: l² = h² + (a/2)²." },
+                    { text: "Given l = 13 cm, a = 10 cm ⇒ a/2 = 5 cm." },
+                    { text: "13² = h² + 5² ⇒ 169 = h² + 25 ⇒ h² = 144." },
+                    { text: "h = 12 cm." },
+                    { text: "<strong>Height = 12 cm</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Complete the table for square pyramids (measurements in cm): base edge (a), slant height (l), lateral edge (e), height (h). (Row 1: a=6, e=5; Row 2: l=10, h=8; Row 3: a=10, h=12; Row 4: l=12, e=15)",
+                steps: [
+                    { text: "<strong>Row 1:</strong> a = 6, e = 5. e² = l² + (a/2)² ⇒ 25 = l² + 9 ⇒ l² = 16 ⇒ l = 4. l² = h² + (a/2)² ⇒ 16 = h² + 9 ⇒ h² = 7 ⇒ h = √7." },
+                    { text: "<strong>Row 2:</strong> l = 10, h = 8. l² = h² + (a/2)² ⇒ 100 = 64 + (a/2)² ⇒ (a/2)² = 36 ⇒ a/2 = 6 ⇒ a = 12. e² = l² + (a/2)² = 100 + 36 = 136 ⇒ e = √136 = 2√34." },
+                    { text: "<strong>Row 3:</strong> a = 10, h = 12. (a/2) = 5. l² = h² + (a/2)² = 144 + 25 = 169 ⇒ l = 13. e² = l² + (a/2)² = 169 + 25 = 194 ⇒ e = √194." },
+                    { text: "<strong>Row 4:</strong> l = 12, e = 15. e² = l² + (a/2)² ⇒ 225 = 144 + (a/2)² ⇒ (a/2)² = 81 ⇒ a/2 = 9 ⇒ a = 18. l² = h² + (a/2)² ⇒ 144 = h² + 81 ⇒ h² = 63 ⇒ h = 3√7." }
+                ]
+            },
+            {
+                id: 4,
+                title: "A square pyramid has base edge 12 cm and lateral edge 10 cm. Find (a) slant height (b) base area (c) lateral surface area (d) total surface area.",
+                steps: [
+                    { text: "<strong>(a) Slant height:</strong> e² = l² + (a/2)² ⇒ 100 = l² + 36 ⇒ l = 8 cm." },
+                    { text: "<strong>(b) Base area:</strong> a² = 12² = 144 cm²." },
+                    { text: "<strong>(c) Lateral surface area:</strong> 2al = 2 × 12 × 8 = 192 cm²." },
+                    { text: "<strong>(d) Total surface area:</strong> base area + lateral surface area = 144 + 192 = 336 cm²." }
+                ]
+            },
+            {
+                id: 5,
+                title: "A square pyramid has base perimeter 40 cm and height 12 cm. Find (a) base edge (b) slant height (c) lateral surface area.",
+                steps: [
+                    { text: "<strong>(a) Base edge:</strong> Perimeter = 4a = 40 ⇒ a = 10 cm." },
+                    { text: "<strong>(b) Slant height:</strong> l² = h² + (a/2)² = 144 + 25 = 169 ⇒ l = 13 cm." },
+                    { text: "<strong>(c) Lateral surface area:</strong> 2al = 2 × 10 × 13 = 260 cm²." }
+                ]
+            },
+            {
+                id: 6,
+                title: "A square pyramid has base edge 5 cm and height 12 cm. Find (a) base area (b) volume.",
+                steps: [
+                    { text: "<strong>(a) Base area:</strong> a² = 5² = 25 cm²." },
+                    { text: "<strong>(b) Volume:</strong> V = (1/3) × base area × height = (1/3) × 25 × 12 = 100 cm³." }
+                ]
+            },
+            {
+                id: 7,
+                title: "Complete the table for square pyramids: base edge (a), height (h), slant height (l), base area, volume. (Row 1: a=10, l=13; Row 2: h=8, base area=144; Row 3: h=9, l=15; Row 4: a=40, h=21)",
+                steps: [
+                    { text: "<strong>Row 1:</strong> a = 10, l = 13. l² = h² + (a/2)² ⇒ 169 = h² + 25 ⇒ h² = 144 ⇒ h = 12. Base area = 100. Volume = (1/3) × 100 × 12 = 400 cm³." },
+                    { text: "<strong>Row 2:</strong> h = 8, base area = 144 ⇒ a² = 144 ⇒ a = 12 ⇒ a/2 = 6. l² = 64 + 36 = 100 ⇒ l = 10. Volume = (1/3) × 144 × 8 = 384 cm³." },
+                    { text: "<strong>Row 3:</strong> h = 9, l = 15. l² = h² + (a/2)² ⇒ 225 = 81 + (a/2)² ⇒ (a/2)² = 144 ⇒ a/2 = 12 ⇒ a = 24. Base area = 576. Volume = (1/3) × 576 × 9 = 1728 cm³." },
+                    { text: "<strong>Row 4:</strong> a = 40, h = 21. a/2 = 20. l² = 21² + 20² = 441 + 400 = 841 ⇒ l = 29. Base area = 1600. Volume = (1/3) × 1600 × 21 = 11200 cm³." }
+                ]
+            },
+
+            // ---------- CIRCULAR CONE ----------
+            {
+                id: 8,
+                title: "A sector of radius 12 cm and central angle 60° is rolled to form a cone. Find its slant height and base radius.",
+                steps: [
+                    { text: "When a sector is rolled into a cone, the radius of the sector becomes the slant height of the cone: l = R = 12 cm." },
+                    { text: "The arc length of the sector equals the base circumference: (x/360) × 2πR = 2πr." },
+                    { text: "x/360 = r/l ⇒ 60/360 = r/12 ⇒ r = 12 × (60/360) = 2 cm." },
+                    { text: "<strong>Slant height = 12 cm, base radius = 2 cm</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "A sector of central angle 120° and radius 18 cm is rolled into a cone. Find its slant height and base radius.",
+                steps: [
+                    { text: "Slant height of the cone = radius of the sector = 18 cm." },
+                    { text: "x/360 = r/l ⇒ 120/360 = r/18 ⇒ r = 18 × (1/3) = 6 cm." },
+                    { text: "<strong>Slant height = 18 cm, base radius = 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "A cone has base diameter 12 cm and height 8 cm. Find (a) slant height (b) curved surface area (c) base area (d) total surface area.",
+                steps: [
+                    { text: "Base diameter = 12 cm ⇒ radius r = 6 cm, height h = 8 cm." },
+                    { text: "<strong>(a) Slant height:</strong> l² = r² + h² = 36 + 64 = 100 ⇒ l = 10 cm." },
+                    { text: "<strong>(b) Curved surface area:</strong> πrl = π × 6 × 10 = 60π cm²." },
+                    { text: "<strong>(c) Base area:</strong> πr² = π × 36 = 36π cm²." },
+                    { text: "<strong>(d) Total surface area:</strong> πr² + πrl = 36π + 60π = 96π cm²." }
+                ]
+            },
+            {
+                id: 11,
+                title: "A sector of central angle 120° and radius 12 cm is rolled into a cone. Find (a) slant height (b) curved surface area (c) total surface area.",
+                steps: [
+                    { text: "<strong>(a) Slant height:</strong> l = R = 12 cm." },
+                    { text: "Base radius: x/360 = r/l ⇒ 120/360 = r/12 ⇒ r = 4 cm." },
+                    { text: "<strong>(b) Curved surface area:</strong> πrl = π × 4 × 12 = 48π cm²." },
+                    { text: "<strong>(c) Total surface area:</strong> πr² + πrl = π × 16 + 48π = 64π cm²." }
+                ]
+            },
+            {
+                id: 12,
+                title: "A metal sheet of radius 15 cm has a sector of central angle 72° cut out and rolled into a cone. Find (a) slant height (b) curved surface area.",
+                steps: [
+                    { text: "<strong>(a) Slant height:</strong> l = R = 15 cm." },
+                    { text: "Base radius: x/360 = r/l ⇒ 72/360 = r/15 ⇒ r = 15 × (1/5) = 3 cm." },
+                    { text: "<strong>(b) Curved surface area:</strong> πrl = π × 3 × 15 = 45π cm²." }
+                ]
+            },
+            {
+                id: 13,
+                title: "A cone has base radius 6 cm. Its slant height is twice the base radius. Find (a) slant height (b) curved surface area.",
+                steps: [
+                    { text: "<strong>(a) Slant height:</strong> l = 2r = 2 × 6 = 12 cm." },
+                    { text: "<strong>(b) Curved surface area:</strong> πrl = π × 6 × 12 = 72π cm²." }
+                ]
+            },
+            {
+                id: 14,
+                title: "Complete the table for cones: base radius (r), height (h), slant height (l), base area, volume. (Row 1: r=5, h=12; Row 2: h=8, l=10; Row 3: r=9, l=15; Row 4: r=15, h=20)",
+                steps: [
+                    { text: "<strong>Row 1:</strong> r = 5, h = 12. l² = 25 + 144 = 169 ⇒ l = 13. Base area = 25π. Volume = (1/3)π × 25 × 12 = 100π cm³." },
+                    { text: "<strong>Row 2:</strong> h = 8, l = 10. l² = r² + h² ⇒ 100 = r² + 64 ⇒ r² = 36 ⇒ r = 6. Base area = 36π. Volume = (1/3)π × 36 × 8 = 96π cm³." },
+                    { text: "<strong>Row 3:</strong> r = 9, l = 15. l² = r² + h² ⇒ 225 = 81 + h² ⇒ h² = 144 ⇒ h = 12. Base area = 81π. Volume = (1/3)π × 81 × 12 = 324π cm³." },
+                    { text: "<strong>Row 4:</strong> r = 15, h = 20. l² = 225 + 400 = 625 ⇒ l = 25. Base area = 225π. Volume = (1/3)π × 225 × 20 = 1500π cm³." }
+                ]
+            },
+
+            // ---------- SPHERE ----------
+            {
+                id: 15,
+                title: "A sphere has diameter 20 cm. Find its surface area and volume.",
+                steps: [
+                    { text: "Diameter = 20 cm ⇒ radius r = 10 cm." },
+                    { text: "Surface area = 4πr² = 4π × 100 = 400π cm²." },
+                    { text: "Volume = (4/3)πr³ = (4/3)π × 1000 = (4000/3)π cm³." },
+                    { text: "<strong>Surface area = 400π cm², Volume = (4000/3)π cm³</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "A solid sphere has surface area 120π cm². It is cut into two hemispheres. Find the surface area of one hemisphere.",
+                steps: [
+                    { text: "Total surface area of sphere = 4πr² = 120π ⇒ r² = 30 ⇒ r = √30 cm." },
+                    { text: "Surface area of a hemisphere = 3πr² = 3π × 30 = 90π cm²." },
+                    { text: "<strong>Surface area of one hemisphere = 90π cm²</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "A metal sphere of radius 9 cm is melted and recast into spheres of radius 3 cm. How many small spheres can be made?",
+                steps: [
+                    { text: "Volume of large sphere = (4/3)π × 9³ = (4/3)π × 729." },
+                    { text: "Volume of small sphere = (4/3)π × 3³ = (4/3)π × 27." },
+                    { text: "Number of spheres = Volume of large sphere / Volume of small sphere = 729/27 = 27." },
+                    { text: "<strong>27 small spheres</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "The diameters of two hemispheres are in the ratio 2:5. (i) What is the ratio of their radii? (ii) Find the ratio of their surface areas. (iii) If the surface area of the second hemisphere is 50 cm², find the surface area of the first hemisphere.",
+                steps: [
+                    { text: "<strong>(i)</strong> Radii are in the same ratio as diameters ⇒ 2:5." },
+                    { text: "<strong>(ii)</strong> Surface area of a hemisphere = 3πr². Ratio = (2/5)² = 4/25." },
+                    { text: "<strong>(iii)</strong> Let the surface areas be 4x and 25x. Given 25x = 50 ⇒ x = 2. First hemisphere surface area = 4x = 8 cm²." },
+                    { text: "<strong>(i) 2:5, (ii) 4:25, (iii) 8 cm²</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "The largest possible sphere is carved out of a cube. The volume of the sphere is 288π cm³. Find the volume of the cube.",
+                steps: [
+                    { text: "For the largest sphere in a cube, the diameter of the sphere equals the side of the cube." },
+                    { text: "Volume of sphere = (4/3)πr³ = 288π ⇒ r³ = 216 ⇒ r = 6 cm." },
+                    { text: "Side of the cube = 2r = 12 cm." },
+                    { text: "Volume of the cube = 12³ = 1728 cm³." },
+                    { text: "<strong>Volume of the cube = 1728 cm³</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

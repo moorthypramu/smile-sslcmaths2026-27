@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circles and Angles · SCERT Maths 2 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Circles and Angles <span>SCERT Maths 2</span></h1>
+        <div class="subhead">Arcs, central angles, cyclic quadrilaterals · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⭕ Circles and Angles</span>
+            <span>Kerala SCERT · Unit 2</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Unit 2: Circles and Angles)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "What is the relationship between the central angle of an arc and the angle in the arc?",
+                steps: [
+                    { text: "<strong>Theorem:</strong> The angle formed by joining the endpoints of an arc to any point on the circle (not on the arc) is half of the central angle subtended by the same arc." },
+                    { text: "That is, ∠PRQ = ½ × ∠POQ (where O is the centre, PQ is the arc, R is a point not on the arc)." },
+                    { text: "<strong>Example:</strong> If ∠PRQ = 40°, then ∠POQ = 2 × 40° = 80°." },
+                    { text: "<strong>Angle in a semicircle:</strong> When the two endpoints of a diameter are joined to any point on the circle, the angle formed is always 90° (right angle)." }
+                ]
+            },
+            {
+                id: 2,
+                title: "What is the sum of the central angles of an arc and its alternate arc?",
+                steps: [
+                    { text: "Central angle of an arc + Central angle of its alternate arc = 360°" },
+                    { text: "Reason: The two arcs together make the complete circle (360°)." },
+                    { text: "<strong>Example:</strong> If the central angle of an arc is 150°, the central angle of the alternate arc = 360° − 150° = 210°." },
+                    { text: "<strong>Example:</strong> If the central angle of an arc is 160°, the angle at any point on the alternate arc = 160° ÷ 2 = 80°." }
+                ]
+            },
+            {
+                id: 3,
+                title: "In the figure, O is the centre. ∠AOB = 110°, ∠OBC = 30°. Find ∠OAB, ∠OBA, ∠ACB, ∠AQB, ∠OCB, ∠BOC, ∠OCA, ∠OAC, ∠AOC.",
+                steps: [
+                    { text: "Given: ∠AOB = 110°, ∠OBC = 30°." },
+                    { text: "OA = OB (radii of the same circle). So △OAB is isosceles." },
+                    { text: "∠OAB = ∠OBA = (180° − 110°) / 2 = 70° / 2 = 35°." },
+                    { text: "<strong>∠OAB = 35°, ∠OBA = 35°.</strong>" },
+                    { text: "∠ACB = ½ × ∠AOB = ½ × 110° = 55° (angle in the arc theorem)." },
+                    { text: "<strong>∠ACB = 55°.</strong>" },
+                    { text: "∠AQB = ½ × ∠AOB = 55° (angles in the same arc are equal)." },
+                    { text: "<strong>∠AQB = 55°.</strong>" },
+                    { text: "OB = OC (radii). △OBC is isosceles. ∠OBC = 30° ⇒ ∠OCB = 30°." },
+                    { text: "<strong>∠OCB = 30°.</strong>" },
+                    { text: "∠BOC = 180° − 2×30° = 120°." },
+                    { text: "<strong>∠BOC = 120°.</strong>" },
+                    { text: "∠AOC = 360° − ∠AOB − ∠BOC = 360° − 110° − 120° = 130°." },
+                    { text: "<strong>∠AOC = 130°.</strong>" },
+                    { text: "OA = OC ⇒ △OAC is isosceles. ∠OCA = ∠OAC = (180° − 130°) / 2 = 25°." },
+                    { text: "<strong>∠OCA = 25°, ∠OAC = 25°.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "In the figure, O is the centre. If ∠PRQ = 40°, what is ∠POQ?",
+                steps: [
+                    { text: "Angle in the arc theorem: angle in the arc = ½ × central angle." },
+                    { text: "∠PRQ is the angle in the arc, ∠POQ is the central angle." },
+                    { text: "∠POQ = 2 × ∠PRQ = 2 × 40° = 80°." },
+                    { text: "<strong>∠POQ = 80°</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Cyclic quadrilateral: If all four vertices of a quadrilateral lie on a circle, the sum of opposite angles is 180°. Prove.",
+                steps: [
+                    { text: "In cyclic quadrilateral ABCD, A, B, C, D lie on the circle." },
+                    { text: "Central angle for ∠A = ∠BOD (central angle of arc BCD)." },
+                    { text: "Central angle for ∠C = central angle of the alternate arc BAD." },
+                    { text: "Sum of the two central angles = 360°." },
+                    { text: "∠A + ∠C = ½ × 360° = 180°." },
+                    { text: "Similarly, ∠B + ∠D = 180°." },
+                    { text: "<strong>Therefore, in a cyclic quadrilateral, the sum of opposite angles is 180°.</strong>" },
+                    { text: "<strong>A quadrilateral whose four vertices lie on a circle is called a cyclic quadrilateral.</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "In the figure, ∠A = 70°, ∠D = 100°. Is it a cyclic quadrilateral? Find ∠B and ∠C.",
+                steps: [
+                    { text: "In a cyclic quadrilateral, the sum of opposite angles must be 180°." },
+                    { text: "∠A + ∠C = 70° + ∠C = 180° ⇒ ∠C = 110°." },
+                    { text: "∠D + ∠B = 100° + ∠B = 180° ⇒ ∠B = 80°." },
+                    { text: "<strong>∠B = 80°, ∠C = 110°.</strong>" },
+                    { text: "∠A + ∠C = 70° + 110° = 180°, ∠B + ∠D = 80° + 100° = 180°. Hence it is a cyclic quadrilateral." }
+                ]
+            },
+            {
+                id: 7,
+                title: "In the figure, chords AB and CD intersect at M. Find ∠ACM, ∠CAM, ∠BMD.",
+                steps: [
+                    { text: "When chords intersect inside the circle, the angle formed at the point of intersection = ½ × (sum of the central angles of the arcs intercepted by the angle and its vertical angle)." },
+                    { text: "∠ACM = ½ × (∠AOM + ∠BOM) (using the arcs intercepted by ∠ACM and its vertical angle)." },
+                    { text: "∠CAM = ½ × ∠COM (angle in the arc theorem)." },
+                    { text: "∠BMD = ∠AMC (vertical angles are equal)." },
+                    { text: "<strong>Exact values require the specific angle measures given in the figure.</strong>", note: "Provide the measures from the figure to compute exact answers." }
+                ]
+            },
+            {
+                id: 8,
+                title: "In the figure, PQ is a diameter of the circle. ∠PTS = 125°. Find ∠SRQ.",
+                steps: [
+                    { text: "PQ is a diameter ⇒ ∠PRQ = 90° (angle in a semicircle)." },
+                    { text: "P, Q, R, S, T lie on the circle. ∠PTS = 125°." },
+                    { text: "In cyclic quadrilateral PQTS, ∠PTS + ∠PQS = 180°." },
+                    { text: "∠SRQ = ∠PQS (angles in the same arc) or use the cyclic quadrilateral property." },
+                    { text: "∠SRQ = 180° − 125° = 55° (opposite angle of cyclic quadrilateral)." },
+                    { text: "<strong>∠SRQ = 55°</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "In the figure, O is the centre. If ∠AOC = 40°, what fraction of the circle is arc ADC? What fraction is the alternate arc?",
+                steps: [
+                    { text: "∠AOC = 40° (central angle of arc ADC)." },
+                    { text: "Fraction of arc ADC = 40° / 360° = 1/9." },
+                    { text: "Central angle of the alternate arc = 360° − 40° = 320°." },
+                    { text: "Fraction of the alternate arc = 320° / 360° = 8/9." },
+                    { text: "<strong>Arc ADC = 1/9, alternate arc = 8/9.</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "In the figure, O is the centre. If the central angle of an arc is 150°, what is the angle at any point on the alternate arc?",
+                steps: [
+                    { text: "Central angle of the arc = 150°." },
+                    { text: "Central angle of the alternate arc = 360° − 150° = 210°." },
+                    { text: "Angle at any point on the alternate arc = ½ × 210° = 105°." },
+                    { text: "<strong>Answer: 105°</strong>", note: "Alternative: angle in the arc = ½ × 150° = 75°; angle in the alternate arc = 180° − 75° = 105°." }
+                ]
+            },
+            {
+                id: 11,
+                title: "Statement 1: ∠PRQ = 40°, therefore ∠POQ = 80°. Statement 2: The angle formed by joining the endpoints of an arc to any point on the alternate arc is half of the central angle. Choose the correct option.",
+                steps: [
+                    { text: "Statement 1: ∠PRQ = 40° (angle in the arc), ∠POQ = 80° (central angle). 2 × 40° = 80°. True." },
+                    { text: "Statement 2: This is a correct statement of the angle in the arc theorem. True." },
+                    { text: "Is Statement 1 caused by Statement 2? Yes — the angle in the arc theorem (Statement 2) is what gives ∠POQ = 80° (Statement 1)." },
+                    { text: "<strong>Answer: C) Both statements are true, and Statement 2 is the reason for Statement 1.</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "In which figures is x + y > 180°? (Figures 1, 2, 3, 4)",
+                steps: [
+                    { text: "Examine the positions of angles x and y in each figure." },
+                    { text: "In a cyclic quadrilateral, the sum of opposite angles = 180°." },
+                    { text: "If x and y are opposite angles, then x + y = 180°." },
+                    { text: "If x and y are not opposite angles, generally x + y > 180° or < 180° depending on the figure." },
+                    { text: "<strong>In figures (2, 3), x + y > 180°.</strong>", note: "The answer may vary depending on the exact placement of angles in the given figures." }
+                ]
+            },
+            {
+                id: 13,
+                title: "In the figure, ∠AOB = 40°, ∠AOC = 40°. Find the fractions of the arcs.",
+                steps: [
+                    { text: "∠AOC = 40° ⇒ central angle of arc ADC = 40°." },
+                    { text: "Fraction of arc ADC = 40/360 = 1/9." },
+                    { text: "Central angle of the alternate arc = 360° − 40° = 320°." },
+                    { text: "Fraction of the alternate arc = 320/360 = 8/9." },
+                    { text: "<strong>Arc ADC = 1/9, alternate arc = 8/9.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "In the figure, ABC is a right triangle. D and E are points on the extensions of AB and AC. Prove that if circles are drawn with the sides of quadrilateral BCDE as diameters, all 4 circles pass through point A.",
+                steps: [
+                    { text: "ABC is a right triangle with ∠A = 90°." },
+                    { text: "The circle with BC as diameter passes through A (angle in a semicircle is 90°)." },
+                    { text: "Similarly, the circles with AB, AC, and BC as diameters all pass through A." },
+                    { text: "The circles with the sides of quadrilateral BCDE as diameters all pass through A." },
+                    { text: "<strong>Therefore, all 4 circles pass through point A.</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "In the figure, ∠B + ∠D = 180°, ∠Q + ∠R = 180°, ∠P + ∠R = 180°, ∠R + ∠S = 180°, ∠Q + ∠S = 180°. What can we conclude?",
+                steps: [
+                    { text: "In a cyclic quadrilateral, the sum of opposite angles is 180°." },
+                    { text: "∠B + ∠D = 180° ⇒ B and D are opposite angles." },
+                    { text: "∠Q + ∠R = 180°, ∠P + ∠R = 180°, ∠R + ∠S = 180°, ∠Q + ∠S = 180° ⇒ these are all properties of cyclic quadrilaterals." },
+                    { text: "<strong>The theorem 'sum of opposite angles of a cyclic quadrilateral is 180°' is being applied here.</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

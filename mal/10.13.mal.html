@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>സ്ഥിതിവിവരക്കണക്ക് · SCERT ഗണിതം 13 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 സ്ഥിതിവിവരക്കണക്ക് <span>SCERT ഗണിതം 13</span></h1>
+        <div class="subhead">മധ്യമം, ആവൃത്തി പട്ടിക, വിഭാഗീയ ആവൃത്തി · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📊 സ്ഥിതിവിവരക്കണക്ക്</span>
+            <span>കേരള SCERT · അധ്യായം 13</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (അധ്യായം 13: സ്ഥിതിവിവരക്കണക്ക്)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "12, 5, 18, 14, 22, 6, 10 എന്നീ സംഖ്യകളുടെ മധ്യമം കണക്കാക്കുക.",
+                steps: [
+                    { text: "സംഖ്യകൾ വലുപ്പക്രമത്തിൽ എഴുതുക: 5, 6, 10, 12, 14, 18, 22." },
+                    { text: "എണ്ണം = 7 (ഒറ്റസംഖ്യ)." },
+                    { text: "മധ്യമം = ((n+1)/2)-ാം പദം = 4-ാം പദം." },
+                    { text: "4-ാം പദം = 12." },
+                    { text: "<strong>മധ്യമം = 12</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "10 കുട്ടികൾക്ക് ലഭിച്ച മാർക്കുകൾ: 32, 41, 20, 15, 42, 50, 36, 40, 45, 38. മധ്യമ മാർക്ക് കണ്ടെത്തുക.",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 15, 20, 32, 36, 38, 40, 41, 42, 45, 50." },
+                    { text: "എണ്ണം = 10 (ഇരട്ടസംഖ്യ)." },
+                    { text: "മധ്യമം = 5-ാം പദത്തിന്റെയും 6-ാം പദത്തിന്റെയും ശരാശരി." },
+                    { text: "5-ാം പദം = 38, 6-ാം പദം = 40." },
+                    { text: "മധ്യമം = (38+40)/2 = 78/2 = 39." },
+                    { text: "<strong>മധ്യമം = 39</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "താഴെയുള്ള സംഖ്യകളുടെ മധ്യമം കണക്കാക്കുക: (i) 5, 10, 18, 9, 16, 25, 22",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 5, 9, 10, 16, 18, 22, 25." },
+                    { text: "എണ്ണം = 7 (ഒറ്റസംഖ്യ)." },
+                    { text: "മധ്യമം = 4-ാം പദം = 16." },
+                    { text: "<strong>മധ്യമം = 16</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "താഴെയുള്ള സംഖ്യകളുടെ മധ്യമം കണക്കാക്കുക: (ii) 42, 38, 36, 50, 40, 32, 43, 29",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 29, 32, 36, 38, 40, 42, 43, 50." },
+                    { text: "എണ്ണം = 8 (ഇരട്ടസംഖ്യ)." },
+                    { text: "മധ്യമം = 4-ാം പദത്തിന്റെയും 5-ാം പദത്തിന്റെയും ശരാശരി = (38+40)/2 = 39." },
+                    { text: "<strong>മധ്യമം = 39</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "താഴെയുള്ള സംഖ്യകളുടെ മധ്യമം കണക്കാക്കുക: (iii) 102, 105, 120, 106, 125, 132, 121, 130, 124, 112",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 102, 105, 106, 112, 120, 121, 124, 125, 130, 132." },
+                    { text: "എണ്ണം = 10 (ഇരട്ടസംഖ്യ)." },
+                    { text: "മധ്യമം = 5-ാം പദത്തിന്റെയും 6-ാം പദത്തിന്റെയും ശരാശരി = (120+121)/2 = 120.5." },
+                    { text: "<strong>മധ്യമം = 120.5</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "താഴെയുള്ള സംഖ്യകളുടെ മധ്യമം കണക്കാക്കുക: (iv) 18, 21, 17, 24, 20",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 17, 18, 20, 21, 24." },
+                    { text: "എണ്ണം = 5 (ഒറ്റസംഖ്യ)." },
+                    { text: "മധ്യമം = 3-ാം പദം = 20." },
+                    { text: "<strong>മധ്യമം = 20</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "7 കുട്ടികളുടെ ഭാരം (കി.ഗ്രാം): 32, 40, 38, 42, 30, 34, 38. മധ്യമ ഭാരം കണക്കാക്കുക.",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 30, 32, 34, 38, 38, 40, 42." },
+                    { text: "എണ്ണം = 7 (ഒറ്റസംഖ്യ)." },
+                    { text: "മധ്യമം = 4-ാം പദം = 38." },
+                    { text: "<strong>മധ്യമ ഭാരം = 38 കി.ഗ്രാം</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "ആദ്യത്തെ 9 ഇരട്ടസംഖ്യകളുടെ മധ്യമം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "ആദ്യത്തെ 9 ഇരട്ടസംഖ്യകൾ: 2, 4, 6, 8, 10, 12, 14, 16, 18." },
+                    { text: "എണ്ണം = 9 (ഒറ്റസംഖ്യ)." },
+                    { text: "മധ്യമം = 5-ാം പദം = 10." },
+                    { text: "<strong>മധ്യമം = 10</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "10 കുട്ടികൾക്ക് ലഭിച്ച മാർക്കുകൾ: 30, 28, 25, 32, 20, 36, 24, 33, 27, 38. മധ്യമം കണക്കാക്കുക.",
+                steps: [
+                    { text: "വലുപ്പക്രമത്തിൽ എഴുതുക: 20, 24, 25, 27, 28, 30, 32, 33, 36, 38." },
+                    { text: "എണ്ണം = 10 (ഇരട്ടസംഖ്യ)." },
+                    { text: "മധ്യമം = 5-ാം പദത്തിന്റെയും 6-ാം പദത്തിന്റെയും ശരാശരി = (28+30)/2 = 29." },
+                    { text: "<strong>മധ്യമം = 29</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ഭാരത്തിന്റെ ആവൃത്തി പട്ടിക: 30→3, 40→6, 50→8, 60→12, 70→9, 80→3. ആകെ = 41. മധ്യമ ഭാരം കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ എണ്ണം n = 41 (ഒറ്റസംഖ്യ). മധ്യമം = ((41+1)/2)-ാം = 21-ാം ആളിന്റെ ഭാരം." },
+                    { text: "സഞ്ചിത ആവൃത്തി: 30 വരെ → 3, 40 വരെ → 9, 50 വരെ → 17, 60 വരെ → 29." },
+                    { text: "21-ാം ആൾ '60 വരെ' ഗ്രൂപ്പിൽ വരുന്നു (17 < 21 ≤ 29)." },
+                    { text: "അതിനാൽ മധ്യമ ഭാരം = 60 കി.ഗ്രാം." },
+                    { text: "<strong>മധ്യമ ഭാരം = 60 കി.ഗ്രാം</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "45 കുടുംബങ്ങളുടെ മാസ വരുമാനം: 5000→4, 5500→6, 6000→8, 6500→10, 7000→9, 7500→7, 8000→1. മധ്യമ വരുമാനം കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 45 (ഒറ്റസംഖ്യ). മധ്യമം = 23-ാം കുടുംബത്തിന്റെ വരുമാനം." },
+                    { text: "സഞ്ചിത ആവൃത്തി: 5000→4, 5500→10, 6000→18, 6500→28, 7000→37, 7500→44, 8000→45." },
+                    { text: "23-ാം കുടുംബം 6500 ഗ്രൂപ്പിൽ വരുന്നു (18 < 23 ≤ 28)." },
+                    { text: "<strong>മധ്യമ വരുമാനം = ₹6500</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "തൊഴിലാളികളുടെ ദിവസവേതനം: 650→5, 750→8, 850→9, 950→11, 1050→7, 1150→6. മധ്യമ വേതനം കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 5+8+9+11+7+6 = 46 (ഇരട്ടസംഖ്യ). മധ്യമം = 23-ാം, 24-ാം തൊഴിലാളികളുടെ വേതനത്തിന്റെ ശരാശരി." },
+                    { text: "സഞ്ചിത ആവൃത്തി: 650→5, 750→13, 850→22, 950→33, 1050→40, 1150→46." },
+                    { text: "23-ാം തൊഴിലാളി 950 ഗ്രൂപ്പിൽ (22 < 23 ≤ 33)." },
+                    { text: "24-ാം തൊഴിലാളിയും 950 ഗ്രൂപ്പിൽ." },
+                    { text: "മധ്യമ വേതനം = (950+950)/2 = 950." },
+                    { text: "<strong>മധ്യമ വേതനം = ₹950</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "ഒരു യൂണിറ്റിലെ അംഗങ്ങളുടെ വയസ്സ്: 20-30→5, 30-40→10, 40-50→5, 50-60→8, 60-70→4, 70-80→3. ആകെ = 35. മധ്യമ വയസ്സ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 35 (ഒറ്റസംഖ്യ). മധ്യമം = 18-ാം അംഗത്തിന്റെ വയസ്സ്." },
+                    { text: "സഞ്ചിത ആവൃത്തി: <30→5, <40→15, <50→20, <60→28, <70→32, <80→35." },
+                    { text: "18-ാം അംഗം 40-50 വിഭാഗത്തിൽ വരുന്നു (15 < 18 ≤ 20)." },
+                    { text: "വിഭാഗ വീതി = 10, മധ്യമ വിഭാഗത്തിന്റെ ആവൃത്തി = 5, മുൻ സഞ്ചിത ആവൃത്തി = 15." },
+                    { text: "മധ്യമം = L + [(n/2 − cf)/f] × h = 40 + [(17.5 − 15)/5] × 10 = 40 + (2.5/5)×10 = 40 + 5 = 45." },
+                    { text: "<strong>മധ്യമ വയസ്സ് = 45 വയസ്സ്</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "തൊഴിലാളികളുടെ വയസ്സ്: 20-30→9, 30-40→10, 40-50→8, 50-60→5, 60-70→1. (i) ഏത് തൊഴിലാളിയുടെ വയസ്സാണ് മധ്യമമായി എടുക്കുക? (ii) മധ്യമ വയസ്സ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 9+10+8+5+1 = 33 (ഒറ്റസംഖ്യ)." },
+                    { text: "<strong>(i)</strong> മധ്യമം = ((33+1)/2)-ാം = 17-ാം തൊഴിലാളിയുടെ വയസ്സ്." },
+                    { text: "<strong>(ii)</strong> സഞ്ചിത ആവൃത്തി: <30→9, <40→19, <50→27, <60→32, <70→33." },
+                    { text: "17-ാം തൊഴിലാളി 30-40 വിഭാഗത്തിൽ (9 < 17 ≤ 19)." },
+                    { text: "മധ്യമം = 30 + [(16.5 − 9)/10] × 10 = 30 + 7.5 = 37.5." },
+                    { text: "<strong>മധ്യമ വയസ്സ് = 37.5 വയസ്സ്</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "ദിവസവേതനം: 800-900→5, 900-1000→7, 1000-1100→6, 1100-1200→10, 1200-1300→15, 1300-1400→2. (i) ഏത് തൊഴിലാളിയുടെ വേതനമാണ് മധ്യമം? (ii) മധ്യമ വേതനം കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 5+7+6+10+15+2 = 45 (ഒറ്റസംഖ്യ)." },
+                    { text: "<strong>(i)</strong> മധ്യമം = ((45+1)/2)-ാം = 23-ാം തൊഴിലാളിയുടെ വേതനം." },
+                    { text: "<strong>(ii)</strong> സഞ്ചിത ആവൃത്തി: <900→5, <1000→12, <1100→18, <1200→28, <1300→43, <1400→45." },
+                    { text: "23-ാം തൊഴിലാളി 1100-1200 വിഭാഗത്തിൽ (18 < 23 ≤ 28)." },
+                    { text: "മധ്യമം = 1100 + [(22.5 − 18)/10] × 100 = 1100 + 4.5 × 10 = 1145." },
+                    { text: "<strong>മധ്യമ വേതനം = ₹1145</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "വൈദ്യുതി ഉപയോഗം: 80-100→8, 100-120→12, 120-140→10, 140-160→9, 160-180→6. (i) ഏത് കുടുംബത്തിന്റെ ഉപയോഗമാണ് മധ്യമം? (ii) മധ്യമ വിഭാഗം ഏത്? (iii) മധ്യമ വൈദ്യുതി ഉപയോഗം കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആകെ n = 8+12+10+9+6 = 45 (ഒറ്റസംഖ്യ)." },
+                    { text: "<strong>(i)</strong> മധ്യമം = ((45+1)/2)-ാം = 23-ാം കുടുംബത്തിന്റെ ഉപയോഗം." },
+                    { text: "സഞ്ചിത ആവൃത്തി: <100→8, <120→20, <140→30, <160→39, <180→45." },
+                    { text: "<strong>(ii)</strong> 23-ാം കുടുംബം 120-140 വിഭാഗത്തിൽ വരുന്നു (20 < 23 ≤ 30). അതിനാൽ മധ്യമ വിഭാഗം 120-140." },
+                    { text: "<strong>(iii)</strong> മധ്യമം = 120 + [(22.5 − 20)/10] × 20 = 120 + (2.5/10)×20 = 120 + 5 = 125." },
+                    { text: "<strong>മധ്യമ ഉപയോഗം = 125 യൂണിറ്റ്</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

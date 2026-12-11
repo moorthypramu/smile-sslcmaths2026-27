@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry and Algebra · SCERT Maths 11 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Geometry and Algebra <span>SCERT Maths 11</span></h1>
+        <div class="subhead">Parallelograms, midpoints, slope, equation of a line, equation of a circle · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 Geometry and Algebra</span>
+            <span>Kerala SCERT · Chapter 11</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Chapter 11: Geometry and Algebra)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "For a parallelogram with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃), (x₄, y₄), prove that x₁ + x₃ = x₂ + x₄ and y₁ + y₃ = y₂ + y₄.",
+                steps: [
+                    { text: "The diagonals of a parallelogram bisect each other." },
+                    { text: "So the midpoint of the diagonals is the same." },
+                    { text: "Midpoint coordinates: ((x₁+x₃)/2, (y₁+y₃)/2) = ((x₂+x₄)/2, (y₂+y₄)/2)." },
+                    { text: "Therefore x₁ + x₃ = x₂ + x₄ and y₁ + y₃ = y₂ + y₄." },
+                    { text: "<strong>Proved.</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Find the midpoint of the line joining each pair of points: (i) (3,1), (11,1) (ii) (2,3), (8,3) (iii) (−1,2), (7,2) (iv) (1,2), (1,6) (v) (−3,−5), (−3,1)",
+                steps: [
+                    { text: "Midpoint formula: ((x₁+x₂)/2, (y₁+y₂)/2)." },
+                    { text: "<strong>(i)</strong> ((3+11)/2, (1+1)/2) = (7, 1)." },
+                    { text: "<strong>(ii)</strong> ((2+8)/2, (3+3)/2) = (5, 3)." },
+                    { text: "<strong>(iii)</strong> ((−1+7)/2, (2+2)/2) = (3, 2)." },
+                    { text: "<strong>(iv)</strong> ((1+1)/2, (2+6)/2) = (1, 4)." },
+                    { text: "<strong>(v)</strong> ((−3−3)/2, (−5+1)/2) = (−3, −2)." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Find the midpoint M of the line joining A(2,3) and B(6,7).",
+                steps: [
+                    { text: "Midpoint formula: ((x₁+x₂)/2, (y₁+y₂)/2)." },
+                    { text: "= ((2+6)/2, (3+7)/2)." },
+                    { text: "= (4, 5)." },
+                    { text: "<strong>M = (4, 5)</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Find the coordinates of point P that divides AB in the ratio 1:2, where A(3,4) and B(9,7).",
+                steps: [
+                    { text: "Change in x = 9 − 3 = 6." },
+                    { text: "Change in y = 7 − 4 = 3." },
+                    { text: "Since the ratio is 1:2, the change from A to P is 1/3 of the total change." },
+                    { text: "Change in x = 6 × (1/3) = 2." },
+                    { text: "Change in y = 3 × (1/3) = 1." },
+                    { text: "P = (3+2, 4+1) = (5, 5)." },
+                    { text: "<strong>P = (5, 5)</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Find two more points on the line joining each pair: (i) (2,0), (3,2) (ii) (3,1), (5,4) (iii) (−2,3), (1,5) (iv) (−1,−2), (3,3) (v) (0,3), (2,7)",
+                steps: [
+                    { text: "The change between consecutive points on a line is constant." },
+                    { text: "<strong>(i)</strong> x-change = 1, y-change = 2. Next points: (3+1, 2+2) = (4,4), (5,6)." },
+                    { text: "<strong>(ii)</strong> x-change = 2, y-change = 3. Next points: (5+2, 4+3) = (7,7), (9,10)." },
+                    { text: "<strong>(iii)</strong> x-change = 3, y-change = 2. Next points: (1+3, 5+2) = (4,7), (7,9)." },
+                    { text: "<strong>(iv)</strong> x-change = 4, y-change = 5. Next points: (3+4, 3+5) = (7,8), (11,13)." },
+                    { text: "<strong>(v)</strong> x-change = 2, y-change = 4. Next points: (2+2, 7+4) = (4,11), (6,15)." }
+                ]
+            },
+            {
+                id: 6,
+                title: "Find the slope of the line through each pair: (i) (0,2), (6,4) (ii) (3,1), (−2,6) (iii) (4,7), (6,10) (iv) (5,−3), (4,−2) (v) (4,6), (6,3)",
+                steps: [
+                    { text: "Slope = (y₂ − y₁) / (x₂ − x₁)." },
+                    { text: "<strong>(i)</strong> (4−2)/(6−0) = 2/6 = 1/3." },
+                    { text: "<strong>(ii)</strong> (6−1)/(−2−3) = 5/(−5) = −1." },
+                    { text: "<strong>(iii)</strong> (10−7)/(6−4) = 3/2." },
+                    { text: "<strong>(iv)</strong> (−2−(−3))/(4−5) = 1/(−1) = −1." },
+                    { text: "<strong>(v)</strong> (3−6)/(6−4) = (−3)/2 = −3/2." }
+                ]
+            },
+            {
+                id: 7,
+                title: "Check whether (1,4), (5,2), (3,6) are collinear.",
+                steps: [
+                    { text: "Slope through (1,4) and (5,2) = (2−4)/(5−1) = −2/4 = −1/2." },
+                    { text: "Slope through (1,4) and (3,6) = (6−4)/(3−1) = 2/2 = 1." },
+                    { text: "The slopes are not equal (−1/2 ≠ 1)." },
+                    { text: "<strong>Therefore the three points are not collinear.</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "A line through (4,3) has slope 1/2. Find two more points on this line.",
+                steps: [
+                    { text: "Slope = 1/2 ⇒ when x changes by 2, y changes by 1." },
+                    { text: "Starting from (4,3)." },
+                    { text: "Next point: (4+2, 3+1) = (6,4)." },
+                    { text: "Next point: (6+2, 4+1) = (8,5)." },
+                    { text: "<strong>Two more points: (6,4), (8,5)</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "A line through (2,5) has slope 1/3. Check whether these points lie on it: i) (5,6) ii) (3,8) iii) (9,−7) iv) (17,10)",
+                steps: [
+                    { text: "Equation of the line: y − 5 = (1/3)(x − 2) ⇒ 3y − 15 = x − 2 ⇒ x − 3y + 13 = 0." },
+                    { text: "<strong>i) (5,6):</strong> 5 − 3(6) + 13 = 5 − 18 + 13 = 0 ⇒ Yes, on the line." },
+                    { text: "<strong>ii) (3,8):</strong> 3 − 3(8) + 13 = 3 − 24 + 13 = −8 ≠ 0 ⇒ No." },
+                    { text: "<strong>iii) (9,−7):</strong> 9 − 3(−7) + 13 = 9 + 21 + 13 = 43 ≠ 0 ⇒ No." },
+                    { text: "<strong>iv) (17,10):</strong> 17 − 3(10) + 13 = 17 − 30 + 13 = 0 ⇒ Yes, on the line." }
+                ]
+            },
+            {
+                id: 10,
+                title: "Write the equation of the line through each pair: i) (3,0), (5,1) ii) (0,2), (1,3) iii) (−1,2), (6,4) iv) (5,3), (8,5) v) (3,5), (7,4)",
+                steps: [
+                    { text: "Find the slope, then use y − y₁ = m(x − x₁)." },
+                    { text: "<strong>i)</strong> m = (1−0)/(5−3) = 1/2. y − 0 = (1/2)(x − 3) ⇒ x − 2y − 3 = 0." },
+                    { text: "<strong>ii)</strong> m = (3−2)/(1−0) = 1. y − 2 = 1(x − 0) ⇒ x − y + 2 = 0." },
+                    { text: "<strong>iii)</strong> m = (4−2)/(6+1) = 2/7. y − 2 = (2/7)(x + 1) ⇒ 2x − 7y + 16 = 0." },
+                    { text: "<strong>iv)</strong> m = (5−3)/(8−5) = 2/3. y − 3 = (2/3)(x − 5) ⇒ 2x − 3y − 1 = 0." },
+                    { text: "<strong>v)</strong> m = (4−5)/(7−3) = −1/4. y − 5 = (−1/4)(x − 3) ⇒ x + 4y − 23 = 0." }
+                ]
+            },
+            {
+                id: 11,
+                title: "i) Find the slope of the line through (2,4) and (5,10). ii) Write the equation of the line.",
+                steps: [
+                    { text: "<strong>i)</strong> Slope = (10−4)/(5−2) = 6/3 = 2." },
+                    { text: "<strong>ii)</strong> y − 4 = 2(x − 2) ⇒ y − 4 = 2x − 4 ⇒ 2x − y = 0." },
+                    { text: "<strong>i) Slope = 2, ii) Equation: 2x − y = 0</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "i) Write the equation of the line through (1,1) and (2,3). ii) If (x, y) is on this line, prove that (x+1, y+2) is also on the line.",
+                steps: [
+                    { text: "<strong>i)</strong> Slope = (3−1)/(2−1) = 2/1 = 2. y − 1 = 2(x − 1) ⇒ 2x − y − 1 = 0." },
+                    { text: "<strong>ii)</strong> If (x, y) is on the line, then 2x − y − 1 = 0." },
+                    { text: "Check (x+1, y+2): 2(x+1) − (y+2) − 1 = 2x + 2 − y − 2 − 1 = 2x − y − 1 = 0." },
+                    { text: "So (x+1, y+2) is also on the line." },
+                    { text: "<strong>i) 2x − y − 1 = 0, ii) Proved.</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Write the equation of the circle with centre (0,0) and radius 3 units.",
+                steps: [
+                    { text: "Circle with centre at origin and radius r: x² + y² = r²." },
+                    { text: "r = 3 ⇒ x² + y² = 9." },
+                    { text: "<strong>Equation: x² + y² = 9</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Write the equation of the circle with centre at origin and radius 4 units. Write the coordinates of 2 points on this circle.",
+                steps: [
+                    { text: "Equation: x² + y² = 16." },
+                    { text: "Some points: (4,0), (0,4), (−4,0), (0,−4)." },
+                    { text: "<strong>Equation: x² + y² = 16, Points: (4,0), (0,4)</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Write the equation of the circle with centre (3,4) and radius 8 units.",
+                steps: [
+                    { text: "Circle with centre (h,k) and radius r: (x−h)² + (y−k)² = r²." },
+                    { text: "(x−3)² + (y−4)² = 64." },
+                    { text: "<strong>Equation: (x−3)² + (y−4)² = 64</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Write the equation of the circle with centre (−2,4) and radius 5 units.",
+                steps: [
+                    { text: "(x−(−2))² + (y−4)² = 5²." },
+                    { text: "(x+2)² + (y−4)² = 25." },
+                    { text: "<strong>Equation: (x+2)² + (y−4)² = 25</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Write the equation of the circle with centre (−1,−3) and radius 7 units.",
+                steps: [
+                    { text: "(x+1)² + (y+3)² = 49." },
+                    { text: "<strong>Equation: (x+1)² + (y+3)² = 49</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "The endpoints of a diameter of a circle are (1,2) and (7,10). i) What is the centre? ii) Write the equation of the circle.",
+                steps: [
+                    { text: "<strong>i)</strong> Centre = midpoint = ((1+7)/2, (2+10)/2) = (4, 6)." },
+                    { text: "Radius = (1/2)√[(7−1)² + (10−2)²] = (1/2)√(36+64) = (1/2)(10) = 5." },
+                    { text: "<strong>ii)</strong> Equation: (x−4)² + (y−6)² = 25." },
+                    { text: "<strong>i) (4,6), ii) (x−4)² + (y−6)² = 25</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "The equation of a circle is (x−1)² + (y−2)² = 16. Find its centre and radius.",
+                steps: [
+                    { text: "Compare with (x−h)² + (y−k)² = r²." },
+                    { text: "h = 1, k = 2, r² = 16 ⇒ r = 4." },
+                    { text: "<strong>Centre = (1, 2), radius = 4</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "The equation of a circle is x² + y² − 4x − 6y − 12 = 0. Find its centre and radius.",
+                steps: [
+                    { text: "x² − 4x + y² − 6y = 12." },
+                    { text: "Complete the square: (x² − 4x + 4) + (y² − 6y + 9) = 12 + 4 + 9." },
+                    { text: "(x−2)² + (y−3)² = 25." },
+                    { text: "Centre = (2, 3), radius = 5." },
+                    { text: "<strong>Centre = (2, 3), radius = 5</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "In the figure, A and B have coordinates (6,0) and (0,8). AB is the diameter of a circle. i) What is the centre? ii) Find the radius. iii) Write the equation.",
+                steps: [
+                    { text: "<strong>i)</strong> Centre = midpoint = ((6+0)/2, (0+8)/2) = (3, 4)." },
+                    { text: "<strong>ii)</strong> Radius = (1/2)√[(6−0)² + (0−8)²] = (1/2)√(36+64) = 5." },
+                    { text: "<strong>iii)</strong> Equation: (x−3)² + (y−4)² = 25." },
+                    { text: "<strong>i) (3,4), ii) radius = 5, iii) (x−3)² + (y−4)² = 25</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ബഹുപദങ്ങളും സമവാക്യങ്ങളും · SCERT ഗണിതം 9 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 ബഹുപദങ്ങളും സമവാക്യങ്ങളും <span>SCERT ഗണിതം 9</span></h1>
+        <div class="subhead">ബഹുപദ ഗുണനം, ഘടകങ്ങൾ, രണ്ടാംകൃതി സമവാക്യങ്ങൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 ബഹുപദങ്ങളും സമവാക്യങ്ങളും</span>
+            <span>കേരള SCERT · അധ്യായം 9</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (അധ്യായം 9: ബഹുപദങ്ങളും സമവാക്യങ്ങളും)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "25 × 29 കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "25 × 29 = (20 + 5) × (20 + 9)." },
+                    { text: "= 20² + (5 + 9) × 20 + 5 × 9." },
+                    { text: "= 400 + 14 × 20 + 45." },
+                    { text: "= 400 + 280 + 45 = 725." },
+                    { text: "<strong>25 × 29 = 725</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "35 × 38 കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "35 × 38 = (30 + 5) × (30 + 8)." },
+                    { text: "= 30² + (5 + 8) × 30 + 5 × 8." },
+                    { text: "= 900 + 13 × 30 + 40." },
+                    { text: "= 900 + 390 + 40 = 1330." },
+                    { text: "<strong>35 × 38 = 1330</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "43 × 49 കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "43 × 49 = (40 + 3) × (40 + 9)." },
+                    { text: "= 40² + (3 + 9) × 40 + 3 × 9." },
+                    { text: "= 1600 + 12 × 40 + 27." },
+                    { text: "= 1600 + 480 + 27 = 2107." },
+                    { text: "<strong>43 × 49 = 2107</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "51 × 56 കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "51 × 56 = (50 + 1) × (50 + 6)." },
+                    { text: "= 50² + (1 + 6) × 50 + 1 × 6." },
+                    { text: "= 2500 + 7 × 50 + 6." },
+                    { text: "= 2500 + 350 + 6 = 2856." },
+                    { text: "<strong>51 × 56 = 2856</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ചുവടെയുള്ള ഗുണനഫലങ്ങൾ കണക്കാക്കുക: (i) (x + 1)(x + 4) (ii) (x + 3)(x − 6) (iii) (x − 1)(x + 4) (iv) (x − 3)(x − 4)",
+                steps: [
+                    { text: "സൂത്രം: (x+a)(x+b) = x² + (a+b)x + ab." },
+                    { text: "<strong>(i)</strong> (x+1)(x+4) = x² + (1+4)x + 1×4 = x² + 5x + 4." },
+                    { text: "<strong>(ii)</strong> (x+3)(x−6) = x² + (3−6)x + 3×(−6) = x² − 3x − 18." },
+                    { text: "<strong>(iii)</strong> (x−1)(x+4) = x² + (−1+4)x + (−1)×4 = x² + 3x − 4." },
+                    { text: "<strong>(iv)</strong> (x−3)(x−4) = x² + (−3−4)x + (−3)×(−4) = x² − 7x + 12." }
+                ]
+            },
+            {
+                id: 6,
+                title: "x² − 9x + 20 എന്ന രണ്ടാംകൃതി ബഹുപദത്തെ രണ്ട് ഒന്നാംകൃതി ബഹുപദങ്ങളുടെ ഗുണനഫലമായി എഴുതുക.",
+                steps: [
+                    { text: "x² − 9x + 20 = (x+a)(x+b) എന്നെടുക്കാം." },
+                    { text: "a + b = −9, ab = 20." },
+                    { text: "20 ന്റെ ഘടകജോടികൾ: (1,20), (−1,−20), (2,10), (−2,−10), (4,5), (−4,−5)." },
+                    { text: "തുക −9 കിട്ടുന്നത് −4, −5 എന്നിവ." },
+                    { text: "അതിനാൽ x² − 9x + 20 = (x−4)(x−5)." },
+                    { text: "<strong>x² − 9x + 20 = (x−4)(x−5)</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "x² + 34x + 280 എന്ന രണ്ടാംകൃതി ബഹുപദത്തെ രണ്ട് ഒന്നാംകൃതി ബഹുപദങ്ങളുടെ ഗുണനഫലമായി എഴുതുക.",
+                steps: [
+                    { text: "a + b = 34, ab = 280." },
+                    { text: "(a−b)² = (a+b)² − 4ab = 34² − 4×280 = 1156 − 1120 = 36." },
+                    { text: "a − b = 6." },
+                    { text: "a = (34+6)/2 = 20, b = (34−6)/2 = 14." },
+                    { text: "അതിനാൽ x² + 34x + 280 = (x+20)(x+14)." },
+                    { text: "<strong>x² + 34x + 280 = (x+20)(x+14)</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "ചുവടെയുള്ള ബഹുപദങ്ങളെ രണ്ട് ഒന്നാംകൃതി ഘടകങ്ങളുടെ ഗുണനഫലമായി എഴുതുക: (i) x² + 25x + 150 (ii) x² + 4x − 192 (iii) x² − x − 210",
+                steps: [
+                    { text: "<strong>(i)</strong> a+b = 25, ab = 150. ഘടകജോടി (10,15). അതിനാൽ x² + 25x + 150 = (x+10)(x+15)." },
+                    { text: "<strong>(ii)</strong> a+b = 4, ab = −192. ഘടകജോടി (16,−12). അതിനാൽ x² + 4x − 192 = (x+16)(x−12)." },
+                    { text: "<strong>(iii)</strong> a+b = −1, ab = −210. ഘടകജോടി (14,−15). അതിനാൽ x² − x − 210 = (x+14)(x−15)." }
+                ]
+            },
+            {
+                id: 9,
+                title: "x² − 7x + 10 = 0 ആകണമെങ്കിൽ x എന്താകണം?",
+                steps: [
+                    { text: "x² − 7x + 10 = (x−5)(x−2)." },
+                    { text: "(x−5)(x−2) = 0." },
+                    { text: "x−5 = 0 അല്ലെങ്കിൽ x−2 = 0." },
+                    { text: "x = 5 അല്ലെങ്കിൽ x = 2." },
+                    { text: "<strong>x = 5 അല്ലെങ്കിൽ x = 2</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ഒരു ചതുരത്തിന്റെ ഒരു വശം മറുവശത്തേക്കാൾ 4 മീറ്റർ കൂടുതലാണ്. അതിന്റെ പരപ്പളവ് 221 ചതുരശ്ര മീറ്ററാണ്. വശങ്ങളുടെ നീളം എത്ര?",
+                steps: [
+                    { text: "വശങ്ങൾ x, x+4 എന്നെടുക്കാം." },
+                    { text: "x(x+4) = 221 ⇒ x² + 4x − 221 = 0." },
+                    { text: "ഘടകങ്ങൾ കണ്ടെത്താൻ: a+b = 4, ab = −221." },
+                    { text: "(a−b)² = 4² + 4×221 = 16 + 884 = 900 ⇒ a−b = 30." },
+                    { text: "a = 17, b = −13." },
+                    { text: "(x+17)(x−13) = 0 ⇒ x = −17 അല്ലെങ്കിൽ x = 13." },
+                    { text: "നീളം ധനസംഖ്യയായതിനാൽ x = 13. വശങ്ങൾ 13 മീ, 17 മീ." },
+                    { text: "<strong>വശങ്ങൾ = 13 മീറ്റർ, 17 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "ഒരു ചതുരത്തിന്റെ ഒരു വശം മറുവശത്തേക്കാൾ 3 മീറ്റർ കൂടുതലാണ്. അതിന്റെ പരപ്പളവ് 154 ചതുരശ്ര മീറ്ററാണ്. വശങ്ങളുടെ നീളം എത്ര?",
+                steps: [
+                    { text: "വശങ്ങൾ x, x+3 എന്നെടുക്കാം." },
+                    { text: "x(x+3) = 154 ⇒ x² + 3x − 154 = 0." },
+                    { text: "a+b = 3, ab = −154. (a−b)² = 9 + 616 = 625 ⇒ a−b = 25." },
+                    { text: "a = 14, b = −11." },
+                    { text: "(x+14)(x−11) = 0 ⇒ x = −14 അല്ലെങ്കിൽ x = 11." },
+                    { text: "x = 11. വശങ്ങൾ 11 മീ, 14 മീ." },
+                    { text: "<strong>വശങ്ങൾ = 11 മീറ്റർ, 14 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "1 മുതൽ ഏത് സംഖ്യ വരെയുള്ള തുടർച്ചയായ എണ്ണൽ സംഖ്യകളുടെ തുകയാണ് 325?",
+                steps: [
+                    { text: "1 മുതൽ n വരെയുള്ള തുക = n(n+1)/2 = 325." },
+                    { text: "n(n+1) = 650." },
+                    { text: "25 × 26 = 650 ആണ്." },
+                    { text: "അതിനാൽ n = 25." },
+                    { text: "<strong>n = 25</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "x² − 4x + 4 എന്ന ബഹുപദത്തിന്റെ ചിത്രം x-അക്ഷത്തെ മുറിച്ചുകടക്കുന്നത് ഏത് ബിന്ദുക്കളിലാണ്?",
+                steps: [
+                    { text: "x² − 4x + 4 = (x−2)²." },
+                    { text: "(x−2)² = 0 ⇒ x = 2 (ഇരട്ട മൂലം)." },
+                    { text: "ചിത്രം x-അക്ഷത്തെ (2, 0) എന്ന ബിന്ദുവിൽ മാത്രം തൊടുന്നു." },
+                    { text: "<strong>(2, 0)</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "2x² + 13x − 15 = 0 എന്ന സമവാക്യത്തിന്റെ പരിഹാരം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "a = 2, b = 13, c = −15." },
+                    { text: "b² − 4ac = 169 − 4(2)(−15) = 169 + 120 = 289." },
+                    { text: "√289 = 17." },
+                    { text: "x = (−13 ± 17) / 4." },
+                    { text: "x = (−13 + 17)/4 = 1, അല്ലെങ്കിൽ x = (−13 − 17)/4 = −30/4 = −15/2." },
+                    { text: "<strong>x = 1 അല്ലെങ്കിൽ x = −15/2</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "തുടർച്ചയായ രണ്ട് എണ്ണൽ സംഖ്യകളുടെ ഗുണനഫലം 240 ആണ്. സംഖ്യകൾ കണ്ടെത്തുക.",
+                steps: [
+                    { text: "സംഖ്യകൾ x, x+1 എന്നെടുക്കാം." },
+                    { text: "x(x+1) = 240 ⇒ x² + x − 240 = 0." },
+                    { text: "a+b = 1, ab = −240. (a−b)² = 1 + 960 = 961 ⇒ a−b = 31." },
+                    { text: "a = 16, b = −15." },
+                    { text: "(x+16)(x−15) = 0 ⇒ x = −16 അല്ലെങ്കിൽ x = 15." },
+                    { text: "എണ്ണൽ സംഖ്യയായതിനാൽ x = 15. സംഖ്യകൾ 15, 16." },
+                    { text: "<strong>സംഖ്യകൾ = 15, 16</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "തുടർച്ചയായ രണ്ട് ഇരട്ട സംഖ്യകളുടെ ഗുണനഫലം 288 ആണ്. സംഖ്യകൾ കണ്ടെത്തുക.",
+                steps: [
+                    { text: "സംഖ്യകൾ x, x+2 എന്നെടുക്കാം." },
+                    { text: "x(x+2) = 288 ⇒ x² + 2x − 288 = 0." },
+                    { text: "a+b = 2, ab = −288. (a−b)² = 4 + 1152 = 1156 ⇒ a−b = 34." },
+                    { text: "a = 18, b = −16." },
+                    { text: "(x+18)(x−16) = 0 ⇒ x = −18 അല്ലെങ്കിൽ x = 16." },
+                    { text: "x = 16. സംഖ്യകൾ 16, 18." },
+                    { text: "<strong>സംഖ്യകൾ = 16, 18</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "സമാന്തര ശ്രേണി 5, 9, 13, ... പരിഗണിക്കുക. ഏത് പദത്തിന്റെ വർഗമാണ് 2025?",
+                steps: [
+                    { text: "ശ്രേണിയുടെ ബീജഗണിതരൂപം: xₙ = 4n + 1." },
+                    { text: "വർഗം: (4n + 1)² = 2025 ⇒ 4n + 1 = 45 (ധനസംഖ്യ)." },
+                    { text: "4n = 44 ⇒ n = 11." },
+                    { text: "11-ാം പദം = 4(11) + 1 = 45. 45² = 2025." },
+                    { text: "<strong>11-ാം പദത്തിന്റെ വർഗമാണ് 2025</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "ഒരു മട്ടത്രികോണത്തിന്റെ ഏറ്റവും ചെറിയ വശം അതിന്റെ കർണ്ണത്തേക്കാൾ 4 കുറവാണ്. മൂന്നാമത്തെ വശം ഏറ്റവും ചെറിയ വശത്തേക്കാൾ 2 കൂടുതലാണ്. a) ഏറ്റവും ചെറിയ വശം x ആണെങ്കിൽ മറ്റ് രണ്ട് വശങ്ങൾ ഏതൊക്കെയാണ്? b) ത്രികോണത്തിന്റെ വശങ്ങളുടെ നീളം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "<strong>(a)</strong> ഏറ്റവും ചെറിയ വശം = x." },
+                    { text: "കർണ്ണം = x + 4. മൂന്നാം വശം = x + 2." },
+                    { text: "<strong>(b)</strong> പൈതഗോറസ് സിദ്ധാന്തം: x² + (x+2)² = (x+4)²." },
+                    { text: "x² + x² + 4x + 4 = x² + 8x + 16." },
+                    { text: "x² − 4x − 12 = 0 ⇒ (x−6)(x+2) = 0 ⇒ x = 6." },
+                    { text: "വശങ്ങൾ: 6, 8, 10." },
+                    { text: "<strong>വശങ്ങൾ = 6, 8, 10</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "ഒരു ചതുരത്തിന്റെ നീളം അതിന്റെ വീതിയേക്കാൾ 3 മടങ്ങ് കൂടുതലാണ്. ചതുരത്തിന്റെ പരപ്പളവ് 418 ചതുരശ്ര സെന്റീമീറ്റർ. നീളവും വീതിയും കണ്ടെത്തുക.",
+                steps: [
+                    { text: "വീതി = x, നീളം = 3x എന്നെടുക്കാം." },
+                    { text: "x × 3x = 418 ⇒ 3x² = 418 ⇒ x² = 418/3 ≈ 139.33 ⇒ x ≈ 11.8." },
+                    { text: "ചോദ്യത്തിലെ സംഖ്യകൾ പരിശോധിക്കുക; കൃത്യമായ പൂർണ്ണസംഖ്യ ലഭിക്കുന്നില്ല." },
+                    { text: "<strong>വീതി ≈ 11.8 സെ.മീ, നീളം ≈ 35.4 സെ.മീ</strong>", note: "ചോദ്യത്തിലെ 418 എന്ന സംഖ്യ തെറ്റായിരിക്കാം; 3x² = 418 എന്നതിന് പൂർണ്ണസംഖ്യ പരിഹാരമില്ല." }
+                ]
+            },
+            {
+                id: 20,
+                title: "ഒരു ചതുരത്തിന്റെ ചുറ്റളവ് 82 സെന്റീമീറ്ററും പരപ്പളവ് 400 ചതുരശ്ര സെന്റീമീറ്ററും ആണ്. ചതുരത്തിന്റെ വശങ്ങൾ കണ്ടെത്തുക.",
+                steps: [
+                    { text: "നീളം = l, വീതി = b." },
+                    { text: "2(l+b) = 82 ⇒ l+b = 41." },
+                    { text: "lb = 400." },
+                    { text: "l(41−l) = 400 ⇒ l² − 41l + 400 = 0." },
+                    { text: "ഘടകങ്ങൾ: a+b = 41, ab = 400. (a−b)² = 1681 − 1600 = 81 ⇒ a−b = 9." },
+                    { text: "a = 25, b = 16." },
+                    { text: "(l−25)(l−16) = 0 ⇒ l = 25 അല്ലെങ്കിൽ l = 16." },
+                    { text: "<strong>വശങ്ങൾ = 25 സെ.മീ, 16 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "5, 9, 13, ... എന്ന സമാന്തര ശ്രേണിയുടെ ആദ്യത്തെ എത്ര പദങ്ങൾ കൂട്ടിയാൽ 152 കിട്ടും?",
+                steps: [
+                    { text: "ശ്രേണിയുടെ ബീജഗണിതരൂപം: xₙ = 4n + 1." },
+                    { text: "ആദ്യ n പദങ്ങളുടെ തുക Sₙ = (n/2)[2×5 + (n−1)×4] = (n/2)(4n + 6) = n(2n + 3)." },
+                    { text: "n(2n+3) = 152 ⇒ 2n² + 3n − 152 = 0." },
+                    { text: "n = [−3 ± √(9 + 1216)]/4 = [−3 ± √1225]/4 = [−3 ± 35]/4." },
+                    { text: "n = 32/4 = 8 (ധനസംഖ്യ)." },
+                    { text: "<strong>8 പദങ്ങൾ</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "ഒരു മട്ടത്രികോണത്തിന്റെ പരപ്പളവ് 375 ചതുരശ്ര സെന്റീമീറ്റർ. ലംബവശങ്ങളിലൊന്ന് മറ്റതിനേക്കാൾ 10 സെന്റീമീറ്റർ കൂടുതലാണ്. വശങ്ങൾ കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "ലംബവശങ്ങൾ x, x+10 എന്നെടുക്കാം." },
+                    { text: "പരപ്പളവ് = ½ × x × (x+10) = 375." },
+                    { text: "x(x+10) = 750 ⇒ x² + 10x − 750 = 0." },
+                    { text: "a+b = 10, ab = −750. (a−b)² = 100 + 3000 = 3100 ⇒ a−b ≈ 55.7." },
+                    { text: "x = (−10 + √3100)/2 ≈ (−10 + 55.68)/2 ≈ 22.84." },
+                    { text: "വശങ്ങൾ ≈ 22.84, 32.84." },
+                    { text: "<strong>ലംബവശങ്ങൾ ≈ 22.84 സെ.മീ, 32.84 സെ.മീ</strong>", note: "ചോദ്യത്തിലെ 375 എന്ന സംഖ്യ പൂർണ്ണസംഖ്യ പരിഹാരം നൽകുന്നില്ല; 750 = 25×30 ആണെങ്കിൽ x = 20, 30 ലഭിക്കും." }
+                ]
+            },
+            {
+                id: 23,
+                title: "1 മുതൽ ഏത് എണ്ണൽ സംഖ്യകളുടെ തുകയാണ് 465?",
+                steps: [
+                    { text: "1 മുതൽ n വരെയുള്ള തുക = n(n+1)/2 = 465." },
+                    { text: "n(n+1) = 930." },
+                    { text: "30 × 31 = 930." },
+                    { text: "അതിനാൽ n = 30." },
+                    { text: "<strong>n = 30</strong>" }
+                ]
+            },
+            {
+                id: 24,
+                title: "x² + 4x + 3 = 0 ആകണമെങ്കിൽ x ഏതൊക്കെ സംഖ്യകളാകാം?",
+                steps: [
+                    { text: "x² + 4x + 3 = (x+1)(x+3)." },
+                    { text: "(x+1)(x+3) = 0." },
+                    { text: "x+1 = 0 അല്ലെങ്കിൽ x+3 = 0." },
+                    { text: "x = −1 അല്ലെങ്കിൽ x = −3." },
+                    { text: "<strong>x = −1 അല്ലെങ്കിൽ x = −3</strong>" }
+                ]
+            },
+            {
+                id: 25,
+                title: "i) x² + 5x നോട് ഏത് സംഖ്യ കൂട്ടിയാലാണ് x² + 2ax + a² എന്ന രൂപത്തിലാകുക? ii) x² + 5x = 24 ആയാൽ x കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "<strong>(i)</strong> x² + 5x = x² + 2(5/2)x. പൂർണ്ണവർഗ്ഗമാക്കാൻ (5/2)² = 25/4 കൂട്ടണം." },
+                    { text: "<strong>(ii)</strong> x² + 5x = 24. ഇരുവശത്തും 25/4 കൂട്ടുക: x² + 5x + 25/4 = 24 + 25/4 = 121/4." },
+                    { text: "(x + 5/2)² = 121/4 ⇒ x + 5/2 = ±11/2." },
+                    { text: "x = (−5 + 11)/2 = 3 അല്ലെങ്കിൽ x = (−5 − 11)/2 = −8." },
+                    { text: "<strong>i) 25/4, ii) x = 3 അല്ലെങ്കിൽ x = −8</strong>" }
+                ]
+            },
+            {
+                id: 26,
+                title: "ഒരു സംഖ്യയുടെ വർഗ്ഗം അതേ സംഖ്യയുടെ 5 മടങ്ങിൽ നിന്ന് 6 കുറച്ചതിന് തുല്യമാണ്. ആ സംഖ്യ ഏതാണ്? (A) 6 അല്ലെങ്കിൽ −1 (B) 3 അല്ലെങ്കിൽ −2 (C) 2 അല്ലെങ്കിൽ 3 (D) 5 അല്ലെങ്കിൽ 1",
+                steps: [
+                    { text: "സമവാക്യം: x² = 5x − 6 ⇒ x² − 5x + 6 = 0." },
+                    { text: "(x−2)(x−3) = 0 ⇒ x = 2 അല്ലെങ്കിൽ x = 3." },
+                    { text: "<strong>ഉത്തരം: C) 2 അല്ലെങ്കിൽ 3</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

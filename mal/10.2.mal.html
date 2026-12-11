@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>വൃത്തങ്ങളും കോണുകളും · SCERT ഗണിതം 2 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 വൃത്തങ്ങളും കോണുകളും <span>SCERT ഗണിതം 2</span></h1>
+        <div class="subhead">ചാപങ്ങൾ, കേന്ദ്രകോണുകൾ, ചക്രീയ ചതുർഭുജങ്ങൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⭕ വൃത്തങ്ങളും കോണുകളും</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 2</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 2: വൃത്തങ്ങളും കോണുകളും)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "ചാപത്തിന്റെ കേന്ദ്രകോണും ചാപത്തിലെ കോണും തമ്മിലുള്ള ബന്ധം എന്താണ്?",
+                steps: [
+                    { text: "<strong>സിദ്ധാന്തം:</strong> വൃത്തത്തിലെ ഒരു ചാപത്തിന്റെ അറ്റങ്ങൾ, ആ ചാപത്തിൽ അല്ലാത്ത വൃത്തത്തിലെ ഒരു ബിന്ദുവുമായി യോജിപ്പിച്ചാൽ ഉണ്ടാകുന്ന കോൺ, ചാപത്തിന്റെ കേന്ദ്രകോണിന്റെ പകുതിയാണ്." },
+                    { text: "അതായത്, ∠PRQ = ½ × ∠POQ (ഇവിടെ O കേന്ദ്രം, PQ ചാപം, R ചാപത്തിൽ അല്ലാത്ത ബിന്ദു)." },
+                    { text: "<strong>ഉദാഹരണം:</strong> ∠PRQ = 40° ആയാൽ, ∠POQ = 2 × 40° = 80°." },
+                    { text: "<strong>അർധവൃത്തത്തിലെ കോൺ:</strong> വ്യാസം രണ്ട് അറ്റങ്ങളിലും ബന്ധിപ്പിക്കുമ്പോൾ ഉണ്ടാകുന്ന കോൺ എപ്പോഴും 90° (മട്ടകോൺ) ആണ്." }
+                ]
+            },
+            {
+                id: 2,
+                title: "ഒരു ചാപത്തിന്റെയും അതിന്റെ മറുചാപത്തിന്റെയും കേന്ദ്രകോണുകളുടെ തുക എത്ര?",
+                steps: [
+                    { text: "ഒരു ചാപത്തിന്റെ കേന്ദ്രകോൺ + അതിന്റെ മറുചാപത്തിന്റെ കേന്ദ്രകോൺ = 360°" },
+                    { text: "കാരണം: രണ്ട് ചാപങ്ങളും ചേർന്ന് പൂർണ്ണവൃത്തം (360°) ഉണ്ടാക്കുന്നു." },
+                    { text: "<strong>ഉദാഹരണം:</strong> ഒരു ചാപത്തിന്റെ കേന്ദ്രകോൺ 150° ആയാൽ, മറുചാപത്തിന്റെ കേന്ദ്രകോൺ = 360° − 150° = 210°." },
+                    { text: "<strong>ഉദാഹരണം:</strong> ഒരു ചാപത്തിന്റെ കേന്ദ്രകോൺ 160° ആയാൽ, മറുചാപത്തിലെ ഏതൊരു ബിന്ദുവിലും ഉണ്ടാകുന്ന കോൺ = 160° ÷ 2 = 80°." }
+                ]
+            },
+            {
+                id: 3,
+                title: "ചിത്രത്തിൽ O വൃത്തകേന്ദ്രമാണ്. ∠AOB = 110°, ∠OBC = 30°. ∠OAB, ∠OBA, ∠ACB, ∠AQB, ∠OCB, ∠BOC, ∠OCA, ∠OAC, ∠AOC കണക്കാക്കുക.",
+                steps: [
+                    { text: "∠AOB = 110°, ∠OBC = 30°." },
+                    { text: "OA = OB (ഒരേ വൃത്തത്തിന്റെ ആരങ്ങൾ). അതിനാൽ △OAB സമപാർശ്വ ത്രികോണം." },
+                    { text: "∠OAB = ∠OBA = (180° − 110°) / 2 = 70° / 2 = 35°." },
+                    { text: "<strong>∠OAB = 35°, ∠OBA = 35°.</strong>" },
+                    { text: "∠ACB = ½ × ∠AOB = ½ × 110° = 55° (ചാപകോൺ സിദ്ധാന്തം)." },
+                    { text: "<strong>∠ACB = 55°.</strong>" },
+                    { text: "∠AQB = ½ × ∠AOB = 55° (ഒരേ ചാപത്തിലെ കോണുകൾ തുല്യം)." },
+                    { text: "<strong>∠AQB = 55°.</strong>" },
+                    { text: "OB = OC (ആരങ്ങൾ). △OBC സമപാർശ്വം. ∠OBC = 30° ⇒ ∠OCB = 30°." },
+                    { text: "<strong>∠OCB = 30°.</strong>" },
+                    { text: "∠BOC = 180° − 2×30° = 120°." },
+                    { text: "<strong>∠BOC = 120°.</strong>" },
+                    { text: "∠AOC = 360° − ∠AOB − ∠BOC = 360° − 110° − 120° = 130°." },
+                    { text: "<strong>∠AOC = 130°.</strong>" },
+                    { text: "OA = OC ⇒ △OAC സമപാർശ്വം. ∠OCA = ∠OAC = (180° − 130°) / 2 = 25°." },
+                    { text: "<strong>∠OCA = 25°, ∠OAC = 25°.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "ചിത്രത്തിൽ O വൃത്തകേന്ദ്രമാണ്. ∠PRQ = 40° എന്നാൽ ∠POQ എത്ര?",
+                steps: [
+                    { text: "ചാപകോൺ സിദ്ധാന്തം: ചാപത്തിലെ കോൺ = ½ × കേന്ദ്രകോൺ." },
+                    { text: "∠PRQ ചാപത്തിലെ കോൺ, ∠POQ കേന്ദ്രകോൺ." },
+                    { text: "∠POQ = 2 × ∠PRQ = 2 × 40° = 80°." },
+                    { text: "<strong>∠POQ = 80°</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ചക്രീയ ചതുർഭുജം: ചതുർഭുജത്തിന്റെ എല്ലാ മൂലകളും ഒരു വൃത്തത്തിൽ ആണെങ്കിൽ എതിർ കോണുകളുടെ തുക 180° ആണ്. തെളിയിക്കുക.",
+                steps: [
+                    { text: "ABCD എന്ന ചക്രീയ ചതുർഭുജത്തിൽ A, B, C, D എന്നിവ വൃത്തത്തിൽ." },
+                    { text: "∠A യുടെ കേന്ദ്രകോൺ = ∠BOD (ചാപ BCD-യുടെ കേന്ദ്രകോൺ)." },
+                    { text: "∠C യുടെ കേന്ദ്രകോൺ = മറുചാപം BAD-യുടെ കേന്ദ്രകോൺ." },
+                    { text: "രണ്ട് കേന്ദ്രകോണുകളുടെയും തുക = 360°." },
+                    { text: "∠A + ∠C = ½ × 360° = 180°." },
+                    { text: "അതുപോലെ, ∠B + ∠D = 180°." },
+                    { text: "<strong>അതിനാൽ ചക്രീയ ചതുർഭുജത്തിൽ എതിർ കോണുകളുടെ തുക 180° ആണ്.</strong>" },
+                    { text: "<strong>നാല് മൂലകളിലൂടെയും കടന്നുപോകുന്ന വൃത്തം വരയ്ക്കാൻ കഴിയുന്ന ചതുർഭുജമാണ് ചക്രീയ ചതുർഭുജം.</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "ചിത്രത്തിൽ ∠A = 70°, ∠D = 100°. ചക്രീയ ചതുർഭുജമാണോ? ∠B, ∠C കണക്കാക്കുക.",
+                steps: [
+                    { text: "ചക്രീയ ചതുർഭുജത്തിൽ എതിർ കോണുകളുടെ തുക 180° ആയിരിക്കണം." },
+                    { text: "∠A + ∠C = 70° + ∠C = 180° ⇒ ∠C = 110°." },
+                    { text: "∠D + ∠B = 100° + ∠B = 180° ⇒ ∠B = 80°." },
+                    { text: "<strong>∠B = 80°, ∠C = 110°.</strong>" },
+                    { text: "∠A + ∠C = 70° + 110° = 180°, ∠B + ∠D = 80° + 100° = 180°. അതിനാൽ ഇത് ചക്രീയ ചതുർഭുജമാണ്." }
+                ]
+            },
+            {
+                id: 7,
+                title: "ചിത്രത്തിൽ AB, CD എന്നീ ഞാണുകൾ M ൽ ഖണ്ഡിക്കുന്നു. ∠ACM, ∠CAM, ∠BMD കണക്കാക്കുക.",
+                steps: [
+                    { text: "ഞാണുകൾ വൃത്തത്തിനുള്ളിൽ ഖണ്ഡിക്കുമ്പോൾ, ഖണ്ഡന ബിന്ദുവിൽ ഉണ്ടാകുന്ന കോൺ = ½ × (ചാപങ്ങളുടെ കേന്ദ്രകോണുകളുടെ തുക)." },
+                    { text: "∠ACM = ½ × (∠AOM + ∠BOM) എന്ന രീതിയിൽ കണക്കാക്കാം." },
+                    { text: "∠CAM = ½ × ∠COM (ചാപകോൺ സിദ്ധാന്തം)." },
+                    { text: "∠BMD = ∠AMC (ശീർഷകോണുകൾ തുല്യം)." },
+                    { text: "<strong>കൃത്യമായ അളവുകൾക്ക് ചിത്രത്തിലെ കോണുകളുടെ മൂല്യങ്ങൾ ആവശ്യമാണ്.</strong>", note: "ചിത്രത്തിലെ അളവുകൾ നൽകിയാൽ കൃത്യമായ ഉത്തരം കണക്കാക്കാം." }
+                ]
+            },
+            {
+                id: 8,
+                title: "ചിത്രത്തിൽ PQ വൃത്തത്തിന്റെ വ്യാസം ആണ്. ∠PTS = 125°. ∠SRQ കണക്കാക്കുക.",
+                steps: [
+                    { text: "PQ വ്യാസം ആണ് ⇒ ∠PRQ = 90° (അർധവൃത്തത്തിലെ കോൺ)." },
+                    { text: "P, Q, R, S, T എന്നിവ വൃത്തത്തിൽ. ∠PTS = 125°." },
+                    { text: "ചക്രീയ ചതുർഭുജം PQTS-ൽ ∠PTS + ∠PQS = 180°." },
+                    { text: "∠SRQ = ∠PQS (ഒരേ ചാപത്തിലെ കോണുകൾ) അല്ലെങ്കിൽ ചക്രീയ ചതുർഭുജം ഉപയോഗിക്കുക." },
+                    { text: "∠SRQ = 180° − 125° = 55° (ചക്രീയ ചതുർഭുജത്തിന്റെ എതിർ കോൺ)." },
+                    { text: "<strong>∠SRQ = 55°</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "ചിത്രത്തിൽ O വൃത്തകേന്ദ്രമാണ്. ∠AOC = 40° ആയാൽ ADC ചാപഭാഗം എത്ര? മറുചാപഭാഗം എത്ര?",
+                steps: [
+                    { text: "∠AOC = 40° (ചാപ ADC-യുടെ കേന്ദ്രകോൺ)." },
+                    { text: "ചാപ ADC-യുടെ ഭാഗം = 40° / 360° = 1/9." },
+                    { text: "മറുചാപത്തിന്റെ കേന്ദ്രകോൺ = 360° − 40° = 320°." },
+                    { text: "മറുചാപഭാഗം = 320° / 360° = 8/9." },
+                    { text: "<strong>ചാപ ADC = 1/9, മറുചാപം = 8/9.</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ചിത്രത്തിൽ O വൃത്തകേന്ദ്രമാണ്. ചാപത്തിന്റെ കേന്ദ്രകോൺ 150° ആയാൽ മറുചാപത്തിലെ ഒരു ബിന്ദുവിൽ ഉണ്ടാകുന്ന കോൺ എത്ര?",
+                steps: [
+                    { text: "ചാപത്തിന്റെ കേന്ദ്രകോൺ = 150°." },
+                    { text: "മറുചാപത്തിന്റെ കേന്ദ്രകോൺ = 360° − 150° = 210°." },
+                    { text: "മറുചാപത്തിലെ ഒരു ബിന്ദുവിൽ ഉണ്ടാകുന്ന കോൺ = ½ × 210° = 105°." },
+                    { text: "<strong>ഉത്തരം: 105°</strong>", note: "അല്ലെങ്കിൽ: ചാപത്തിലെ കോൺ = ½ × 150° = 75°; മറുചാപത്തിലെ കോൺ = 180° − 75° = 105°." }
+                ]
+            },
+            {
+                id: 11,
+                title: "പ്രസ്താവന 1: ∠PRQ = 40°, അതുകൊണ്ട് ∠POQ = 80°. പ്രസ്താവന 2: വൃത്തത്തിലെ ഒരു ചാപത്തിന്റെ അറ്റങ്ങൾ മറുചാപത്തിലെ ഏത് ബിന്ദുവുമായും യോജിപ്പിച്ചാൽ ഉണ്ടാകുന്ന കേന്ദ്രകോണിന്റെ പകുതിയാണ് ചാപകോൺ. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "പ്രസ്താവന 1: ∠PRQ = 40° (ചാപകോൺ), ∠POQ = 80° (കേന്ദ്രകോൺ). 2 × 40° = 80°. ശരിയാണ്." },
+                    { text: "പ്രസ്താവന 2: ചാപകോൺ സിദ്ധാന്തത്തിന്റെ ശരിയായ പ്രസ്താവനയാണ്. ശരിയാണ്." },
+                    { text: "പ്രസ്താവന 1 പ്രസ്താവന 2-ന്റെ കാരണമാണോ? അതെ — ചാപകോൺ സിദ്ധാന്തം ഉപയോഗിച്ചാണ് ∠POQ = 80° കണ്ടെത്തിയത്." },
+                    { text: "<strong>ഉത്തരം: C) രണ്ട് പ്രസ്താവനകളും ശരിയാണ്, പ്രസ്താവന 1-ന്റെ കാരണമാണ് പ്രസ്താവന 2.</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "ചിത്രത്തിൽ x + y > 180° ആയവ ഏതെല്ലാം? (ചിത്രം 1, 2, 3, 4)",
+                steps: [
+                    { text: "ഓരോ ചിത്രത്തിലെയും x, y കോണുകളുടെ സ്ഥാനം പരിശോധിക്കുക." },
+                    { text: "ചക്രീയ ചതുർഭുജത്തിൽ എതിർ കോണുകളുടെ തുക = 180°." },
+                    { text: "x, y എതിർ കോണുകളാണെങ്കിൽ x + y = 180°." },
+                    { text: "x, y എതിർ കോണുകളല്ലെങ്കിൽ, സാധാരണയായി x + y > 180° അല്ലെങ്കിൽ < 180° ആകാം." },
+                    { text: "<strong>ചിത്രം (2, 3) എന്നിവയിൽ x + y > 180° ആണ്.</strong>", note: "ചിത്രത്തിലെ കോണുകളുടെ സ്ഥാനം അനുസരിച്ച് ഉത്തരം മാറാം." }
+                ]
+            },
+            {
+                id: 13,
+                title: "ചിത്രത്തിൽ ∠AOB = 40°, ∠AOC = 40° ആയാൽ ചാപങ്ങളുടെ ഭാഗങ്ങൾ കണക്കാക്കുക.",
+                steps: [
+                    { text: "∠AOC = 40° ⇒ ചാപ ADC-യുടെ കേന്ദ്രകോൺ = 40°." },
+                    { text: "ചാപ ADC-യുടെ ഭാഗം = 40/360 = 1/9." },
+                    { text: "മറുചാപത്തിന്റെ കേന്ദ്രകോൺ = 360° − 40° = 320°." },
+                    { text: "മറുചാപഭാഗം = 320/360 = 8/9." },
+                    { text: "<strong>ചാപ ADC = 1/9, മറുചാപം = 8/9.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "ചിത്രത്തിൽ ABC മട്ടത്രികോണത്തിന്റെ AB, AC വരകളുടെ നീളം കൂട്ടി D, E ബിന്ദുക്കൾ അടയാളപ്പെടുത്തി. ചതുർഭുജം BCDE-യുടെ വശങ്ങൾ വ്യാസമായ വൃത്തം വരച്ചാൽ 4 വൃത്തങ്ങളും A എന്ന ബിന്ദുവിൽ കൂടി കടന്നുപോകും എന്ന് തെളിയിക്കുക.",
+                steps: [
+                    { text: "ABC മട്ടത്രികോണം, ∠A = 90°." },
+                    { text: "BC വ്യാസമായ വൃത്തം A-യിലൂടെ കടന്നുപോകും (അർധവൃത്തത്തിലെ കോൺ 90°)." },
+                    { text: "അതുപോലെ, AB, AC, BC എന്നിവ വ്യാസമായ വൃത്തങ്ങൾ A-യിലൂടെ കടന്നുപോകും." },
+                    { text: "BCD E ചതുർഭുജത്തിന്റെ വശങ്ങൾ വ്യാസമായ വൃത്തങ്ങൾ A-യിലൂടെ കടന്നുപോകുന്നു." },
+                    { text: "<strong>അതിനാൽ 4 വൃത്തങ്ങളും A എന്ന ബിന്ദുവിൽ കൂടി കടന്നുപോകും.</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "ചിത്രത്തിൽ ∠B + ∠D = 180°, ∠Q + ∠R = 180°, ∠P + ∠R = 180°, ∠R + ∠S = 180°, ∠Q + ∠S = 180°. ഇതിൽ നിന്ന് എന്ത് മനസ്സിലാക്കാം?",
+                steps: [
+                    { text: "ചക്രീയ ചതുർഭുജത്തിൽ എതിർ കോണുകളുടെ തുക 180°." },
+                    { text: "∠B + ∠D = 180° ⇒ B, D എതിർ കോണുകൾ." },
+                    { text: "∠Q + ∠R = 180°, ∠P + ∠R = 180°, ∠R + ∠S = 180°, ∠Q + ∠S = 180° ⇒ ഇവയെല്ലാം ചക്രീയ ചതുർഭുജങ്ങളുടെ ഗുണങ്ങൾ." },
+                    { text: "<strong>ചക്രീയ ചതുർഭുജത്തിൽ എതിർ കോണുകളുടെ തുക 180° എന്ന സിദ്ധാന്തം ഇവിടെ പ്രയോഗിക്കുന്നു.</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

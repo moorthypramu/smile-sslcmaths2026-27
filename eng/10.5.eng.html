@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Equations · SCERT Maths 4 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Quadratic Equations <span>SCERT Maths 4</span></h1>
+        <div class="subhead">Square roots, completing the square, and quadratic equations · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 Quadratic Equations</span>
+            <span>Kerala SCERT · Unit 4</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Unit 4: Quadratic Equations)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "If x² = 36, what is x?",
+                steps: [
+                    { text: "From x² = 36, x = √36." },
+                    { text: "√36 = 6 or −6 (since 6×6 = 36 and (−6)×(−6) = 36)." },
+                    { text: "<strong>Answer: x = 6 or x = −6</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "If x² = 100, what is x?",
+                steps: [
+                    { text: "x² = 100 ⇒ x = ±√100." },
+                    { text: "√100 = 10." },
+                    { text: "<strong>Answer: x = 10 or x = −10</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "If x² = 225, what is x?",
+                steps: [
+                    { text: "x² = 225 ⇒ x = ±√225." },
+                    { text: "15 × 15 = 225 ⇒ √225 = 15." },
+                    { text: "<strong>Answer: x = 15 or x = −15</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "If 4x² = 64, what is x?",
+                steps: [
+                    { text: "4x² = 64 ⇒ x² = 64/4 = 16." },
+                    { text: "x = ±√16 = ±4." },
+                    { text: "<strong>Answer: x = 4 or x = −4</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "If 2x² = 72, what is x?",
+                steps: [
+                    { text: "2x² = 72 ⇒ x² = 72/2 = 36." },
+                    { text: "x = ±√36 = ±6." },
+                    { text: "<strong>Answer: x = 6 or x = −6</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "If (x−2)² = 625, what is x?",
+                steps: [
+                    { text: "(x−2)² = 625 ⇒ x−2 = ±√625 = ±25." },
+                    { text: "x − 2 = 25 ⇒ x = 27." },
+                    { text: "x − 2 = −25 ⇒ x = −23." },
+                    { text: "<strong>Answer: x = 27 or x = −23</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "If (x+3)² = 676, what is x?",
+                steps: [
+                    { text: "(x+3)² = 676 ⇒ x+3 = ±√676 = ±26 (since 26² = 676)." },
+                    { text: "x + 3 = 26 ⇒ x = 23." },
+                    { text: "x + 3 = −26 ⇒ x = −29." },
+                    { text: "<strong>Answer: x = 23 or x = −29</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "If (2x+3)² = 225, what is x?",
+                steps: [
+                    { text: "(2x+3)² = 225 ⇒ 2x+3 = ±√225 = ±15." },
+                    { text: "2x + 3 = 15 ⇒ 2x = 12 ⇒ x = 6." },
+                    { text: "2x + 3 = −15 ⇒ 2x = −18 ⇒ x = −9." },
+                    { text: "<strong>Answer: x = 6 or x = −9</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "If (x−5)² = 400, what is x?",
+                steps: [
+                    { text: "(x−5)² = 400 ⇒ x−5 = ±√400 = ±20." },
+                    { text: "x − 5 = 20 ⇒ x = 25." },
+                    { text: "x − 5 = −20 ⇒ x = −15." },
+                    { text: "<strong>Answer: x = 25 or x = −15</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "All sides of a square were increased by 1 metre, and its area became 36 m². What was the side length of the original square?",
+                steps: [
+                    { text: "Let the side of the original square = x metres." },
+                    { text: "After increasing by 1, the new side = (x+1) metres." },
+                    { text: "Area = (x+1)² = 36." },
+                    { text: "x+1 = ±6. Since length is positive, x+1 = 6 ⇒ x = 5." },
+                    { text: "<strong>Answer: Side of the original square = 5 metres</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "The square of a natural number is 256. (i) What is the number? (ii) Taking the number as x, form a quadratic equation.",
+                steps: [
+                    { text: "<strong>(i)</strong> x² = 256 ⇒ x = ±√256 = ±16. Since it is a natural number, x = 16." },
+                    { text: "<strong>(ii)</strong> Taking the number as x, the equation is: <code>x² = 256</code> or <code>x² − 256 = 0</code>." }
+                ]
+            },
+            {
+                id: 12,
+                title: "When the side of a square is decreased by 1 cm, the area of the resulting square is 144 cm². (i) Write the equation taking the side as x. (ii) What is the side of the square? (iii) What change occurs in the perimeter when the side is decreased by 1?",
+                steps: [
+                    { text: "<strong>(i)</strong> Side = x. After decreasing by 1, the new side = (x−1). Area = (x−1)² = 144." },
+                    { text: "<strong>(ii)</strong> (x−1)² = 144 ⇒ x−1 = ±12. x−1 = 12 ⇒ x = 13 (positive length). So the side of the square = 13 cm." },
+                    { text: "<strong>(iii)</strong> Original perimeter = 4x = 4×13 = 52 cm. New perimeter = 4(x−1) = 4×12 = 48 cm. Change = 52 − 48 = 4 cm decrease." }
+                ]
+            },
+            {
+                id: 13,
+                title: "When the square of a natural number is added to 8 times the number and 16, the result is 49. What is the number?",
+                steps: [
+                    { text: "Let the number = x." },
+                    { text: "Equation: x² + 8x + 16 = 49." },
+                    { text: "The left side is a perfect square: (x+4)² = 49." },
+                    { text: "x+4 = ±7. x+4 = 7 ⇒ x = 3. x+4 = −7 ⇒ x = −11." },
+                    { text: "Since it is a natural number, x = 3." },
+                    { text: "<strong>Answer: The number = 3</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "One of two consecutive multiples of 3 is x. The next multiple of 3 is ______. One of two consecutive multiples of 6 is x. What is the next multiple of 6? ______",
+                steps: [
+                    { text: "Multiples of 3: x, x+3, x+6, … So the next multiple of 3 after x is <strong>x + 3</strong>." },
+                    { text: "Multiples of 6: x, x+6, x+12, … So the next multiple of 6 after x is <strong>x + 6</strong>." }
+                ]
+            },
+            {
+                id: 15,
+                title: "When 16 is added to the product of two consecutive factors of 8, the result is 768. What are the factors?",
+                steps: [
+                    { text: "Factors of 8: 8, 16, 24, 32, … Let two consecutive factors be x and x+8." },
+                    { text: "Equation: x(x+8) + 16 = 768 ⇒ x² + 8x + 16 = 768." },
+                    { text: "(x+4)² = 768 ⇒ x+4 = ±√768. √768 = √(256×3) = 16√3 (not a perfect square)." },
+                    { text: "But the factors must be integers. 768 − 16 = 752. x(x+8) = 752. x² + 8x − 752 = 0." },
+                    { text: "Completing the square: (x+4)² = 752 + 16 = 768. √768 ≈ 27.71. x ≈ 23.71 (not an integer)." },
+                    { text: "Check: consecutive factors of 8 are 8, 16, 24, 32, … Consecutive pairs: 8×16=128, 16×24=384, 24×32=768. So 24×32 = 768 already! No need to add 16." },
+                    { text: "According to the question, 24×32 = 768. If 16 was added to get 768, the base product = 752. But the product of consecutive factors 24 and 32 is 768. The question likely contains a slight mismatch." },
+                    { text: "<strong>Factors: 24 and 32 (approximately)</strong>", note: "Verify the numbers in the question for an exact answer." }
+                ]
+            },
+            {
+                id: 16,
+                title: "When 9 is added to the sum of some terms of the arithmetic sequence 6, 8, 10, ..., the result is 1225. How many terms were added?",
+                steps: [
+                    { text: "Sequence: 6, 8, 10, … First term f = 6, common difference d = 2." },
+                    { text: "Sum of n terms Sₙ = (n/2)[2f + (n−1)d] = (n/2)[12 + (n−1)2] = n(n+5)." },
+                    { text: "Sₙ + 9 = 1225 ⇒ n(n+5) + 9 = 1225 ⇒ n² + 5n − 1216 = 0." },
+                    { text: "Completing the square: (n + 2.5)² = 1216 + 6.25 = 1222.25 ⇒ n + 2.5 = 34.96 ⇒ n ≈ 32.46." },
+                    { text: "Check: n = 32 ⇒ S₃₂ = 32×37 = 1184; 1184 + 9 = 1193 ≠ 1225. n = 33 ⇒ S₃₃ = 33×38 = 1254; 1254 + 9 = 1263 ≠ 1225." },
+                    { text: "From the question, 1225 − 9 = 1216 = n(n+5). n(n+5) = 1216 ⇒ n² + 5n − 1216 = 0. n = (−5 ± √(25 + 4864))/2 = (−5 ± √4889)/2. √4889 ≈ 69.9. n ≈ 32.45 (not an integer)." },
+                    { text: "<strong>Approximately 32 terms</strong>", note: "Verify the numbers in the question; for an exact answer use the equation 1225 − 9 = 1216." }
+                ]
+            },
+            {
+                id: 17,
+                title: "x is a natural number. (i) What number should be added to x² + 8x to get a perfect square? (ii) If x² + 8x = 20, what natural number does x represent?",
+                steps: [
+                    { text: "<strong>(i)</strong> x² + 8x = x² + 2×4x. To make it a perfect square, add 4² = 16. Then x² + 8x + 16 = (x+4)²." },
+                    { text: "<strong>(ii)</strong> x² + 8x = 20. Add 16 to both sides: x² + 8x + 16 = 36 ⇒ (x+4)² = 36." },
+                    { text: "x+4 = ±6 ⇒ x = 2 or x = −10." },
+                    { text: "Since it is a natural number, x = 2." },
+                    { text: "<strong>Answer: (i) 16, (ii) x = 2</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "If the number of children in a class is x, and each child is given x+6 rupees, the total expense is 720 rupees. How many children are in the class?",
+                steps: [
+                    { text: "Equation: x(x+6) = 720." },
+                    { text: "x² + 6x − 720 = 0." },
+                    { text: "Completing the square: (x+3)² = 720 + 9 = 729." },
+                    { text: "x+3 = ±27 ⇒ x = 24 or x = −30." },
+                    { text: "Since the number is positive, x = 24." },
+                    { text: "<strong>Answer: Number of children = 24</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "The length of a rectangle is 4 cm more than its width. If the area of the rectangle is 140 cm², what are its length and width?",
+                steps: [
+                    { text: "Width = x cm, length = (x+4) cm." },
+                    { text: "Area = x(x+4) = 140." },
+                    { text: "x² + 4x − 140 = 0." },
+                    { text: "Completing the square: (x+2)² = 140 + 4 = 144." },
+                    { text: "x+2 = ±12 ⇒ x = 10 or x = −14." },
+                    { text: "Since width is positive, x = 10." },
+                    { text: "<strong>Answer: Width = 10 cm, length = 14 cm</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "The product of two consecutive odd numbers is 255. What are the numbers?",
+                steps: [
+                    { text: "Let one odd number = x, the next odd number = x+2." },
+                    { text: "Equation: x(x+2) = 255." },
+                    { text: "x² + 2x − 255 = 0." },
+                    { text: "Completing the square: (x+1)² = 255 + 1 = 256." },
+                    { text: "x+1 = ±16 ⇒ x = 15 or x = −17." },
+                    { text: "Odd numbers: 15, 17 or −17, −15." },
+                    { text: "<strong>Answer: 15, 17 (or −17, −15)</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "The product of two consecutive even numbers is 360. (i) Taking one even number as x, form the equation. (ii) Find the numbers.",
+                steps: [
+                    { text: "<strong>(i)</strong> One even number = x, the next even number = x+2. Equation: x(x+2) = 360." },
+                    { text: "<strong>(ii)</strong> x² + 2x − 360 = 0." },
+                    { text: "Completing the square: (x+1)² = 360 + 1 = 361." },
+                    { text: "x+1 = ±19 ⇒ x = 18 or x = −20." },
+                    { text: "Numbers: 18, 20 or −20, −18." },
+                    { text: "<strong>Answer: 18, 20 (or −20, −18)</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "Find the side lengths of a rectangle whose perimeter is 80 cm and area is 351 cm².",
+                steps: [
+                    { text: "Length = l, width = b. Perimeter = 2(l+b) = 80 ⇒ l+b = 40." },
+                    { text: "Area = lb = 351." },
+                    { text: "Taking b = 40 − l: l(40−l) = 351 ⇒ 40l − l² = 351 ⇒ l² − 40l + 351 = 0." },
+                    { text: "Completing the square: (l−20)² = 400 − 351 = 49." },
+                    { text: "l−20 = ±7 ⇒ l = 27 or l = 13." },
+                    { text: "So the sides are: 27 cm, 13 cm." },
+                    { text: "<strong>Answer: Length = 27 cm, width = 13 cm</strong>" }
+                ]
+            },
+            {
+                id: 23,
+                title: "One leg of a right triangle is 4 cm less than the other. If the area of the right triangle is 30 cm², find the legs.",
+                steps: [
+                    { text: "Let one leg = x, the other = x−4." },
+                    { text: "Area of right triangle = ½ × x × (x−4) = 30." },
+                    { text: "x(x−4) = 60 ⇒ x² − 4x − 60 = 0." },
+                    { text: "Completing the square: (x−2)² = 60 + 4 = 64." },
+                    { text: "x−2 = ±8 ⇒ x = 10 or x = −6." },
+                    { text: "Legs: 10 cm, 6 cm." },
+                    { text: "<strong>Answer: Legs = 10 cm, 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 24,
+                title: "A rectangle has perimeter 80 cm and area 384 cm². Find its side lengths.",
+                steps: [
+                    { text: "Length = l, width = b. 2(l+b) = 80 ⇒ l+b = 40." },
+                    { text: "lb = 384." },
+                    { text: "l(40−l) = 384 ⇒ l² − 40l + 384 = 0." },
+                    { text: "Completing the square: (l−20)² = 400 − 384 = 16." },
+                    { text: "l−20 = ±4 ⇒ l = 24 or l = 16." },
+                    { text: "Sides: 24 cm, 16 cm." },
+                    { text: "<strong>Answer: Length = 24 cm, width = 16 cm</strong>" }
+                ]
+            },
+            {
+                id: 25,
+                title: "The sum of two numbers is 27 and their product is 182. What are the numbers? (A. 10, 17 B. 11, 16 C. 12, 15 D. 13, 14)",
+                steps: [
+                    { text: "Let the numbers be x and 27−x." },
+                    { text: "x(27−x) = 182 ⇒ 27x − x² = 182 ⇒ x² − 27x + 182 = 0." },
+                    { text: "Completing the square: (x − 13.5)² = 182.25 − 182 = 0.25 ⇒ x − 13.5 = ±0.5." },
+                    { text: "x = 14 or x = 13." },
+                    { text: "Numbers: 13, 14." },
+                    { text: "<strong>Answer: D. 13, 14</strong>" }
+                ]
+            },
+            {
+                id: 26,
+                title: "The legs of a triangle are x metres and x+7 metres. If the hypotenuse is 13 metres, what are the lengths of the legs? (A. 8, 15 B. 5, 12 C. 6, 13 D. 3, 10)",
+                steps: [
+                    { text: "Pythagoras theorem: x² + (x+7)² = 13²." },
+                    { text: "x² + x² + 14x + 49 = 169 ⇒ 2x² + 14x − 120 = 0 ⇒ x² + 7x − 60 = 0." },
+                    { text: "Completing the square: (x + 3.5)² = 60 + 12.25 = 72.25 ⇒ x + 3.5 = ±8.5." },
+                    { text: "x = 5 or x = −12. Legs: 5, 12." },
+                    { text: "<strong>Answer: B. 5 metres and 12 metres</strong>" }
+                ]
+            },
+            {
+                id: 27,
+                title: "When 5 is subtracted from the square of a number, it equals 4 times the number. What is the number? (A. 5 or −1 B. 3 or −2 C. 2 or 3 D. 1 or −5)",
+                steps: [
+                    { text: "Equation: x² − 5 = 4x." },
+                    { text: "x² − 4x − 5 = 0." },
+                    { text: "Factors: (x−5)(x+1) = 0 ⇒ x = 5 or x = −1." },
+                    { text: "<strong>Answer: A. 5 or −1</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ത്രികോണമിതി · SCERT ഗണിതം 5 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 ത്രികോണമിതി <span>SCERT ഗണിതം 5</span></h1>
+        <div class="subhead">45°-45°-90°, 30°-60°-90° ത്രികോണങ്ങൾ, sin/cos/tan, ഉയരങ്ങളും അകലങ്ങളും · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 ത്രികോണമിതി</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 5</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 5: ത്രികോണമിതി)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "45°-45°-90° ത്രികോണത്തിൽ, ചെറിയ വശങ്ങളുടെ നീളം 1 സെ.മീ ആയാൽ വലിയ വശത്തിന്റെ നീളം എത്ര?",
+                steps: [
+                    { text: "45°-45°-90° ത്രികോണത്തിൽ ചെറിയ രണ്ട് വശങ്ങളും തുല്യമാണ്." },
+                    { text: "വലിയ വശം (കർണ്ണം) = ചെറിയ വശം × √2." },
+                    { text: "ചെറിയ വശം = 1 സെ.മീ ⇒ കർണ്ണം = 1 × √2 = √2 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: √2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "45°-45°-90° ത്രികോണത്തിൽ ചെറിയ വശങ്ങളുടെ നീളം 5 സെ.മീ ആയാൽ വലിയ വശത്തിന്റെ നീളം എത്ര?",
+                steps: [
+                    { text: "കർണ്ണം = ചെറിയ വശം × √2." },
+                    { text: "= 5 × √2 = 5√2 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: 5√2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "45°-45°-90° ത്രികോണത്തിൽ ഒരു ചെറിയ വശം 7 സെ.മീ ആയാൽ മറ്റേ ചെറിയ വശവും വലിയ വശവും എത്ര?",
+                steps: [
+                    { text: "45°-45°-90° ത്രികോണത്തിൽ ചെറിയ വശങ്ങൾ തുല്യമാണ്. അതിനാൽ മറ്റേ ചെറിയ വശം = 7 സെ.മീ." },
+                    { text: "വലിയ വശം = 7 × √2 = 7√2 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: ചെറിയ വശം = 7 സെ.മീ, വലിയ വശം = 7√2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "45°-45°-90° ത്രികോണത്തിൽ കർണ്ണം 4√2 സെ.മീ ആയാൽ ചെറിയ വശങ്ങളുടെ നീളം എത്ര?",
+                steps: [
+                    { text: "കർണ്ണം = ചെറിയ വശം × √2." },
+                    { text: "4√2 = ചെറിയ വശം × √2 ⇒ ചെറിയ വശം = 4 സെ.മീ." },
+                    { text: "രണ്ട് ചെറിയ വശങ്ങളും തുല്യമാണ്." },
+                    { text: "<strong>ഉത്തരം: ചെറിയ വശങ്ങൾ = 4 സെ.മീ, 4 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ചിത്രത്തിൽ ABCD സമചതുരമാണ്. AC = 10 സെ.മീ. (i) ∠BAC = ? (ii) സമചതുരത്തിന്റെ ഒരു വശത്തിന്റെ നീളം എത്ര? (iii) സമചതുരത്തിന്റെ പരപ്പളവ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "സമചതുരത്തിന്റെ വികർണ്ണം കോണിനെ സമഭാഗം ചെയ്യുന്നു. അതിനാൽ ∠BAC = 45°." },
+                    { text: "മട്ടത്രികോണം ABC യിലെ കോണുകൾ 45°, 45°, 90° ആണ്." },
+                    { text: "AC കർണ്ണം = 10 സെ.മീ. അതിനാൽ AB = 10/√2 = 5√2 സെ.മീ." },
+                    { text: "സമചതുരത്തിന്റെ ഒരു വശം = 5√2 സെ.മീ." },
+                    { text: "പരപ്പളവ് = (5√2)² = 25 × 2 = 50 ചതുരശ്ര സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: (i) 45°, (ii) 5√2 സെ.മീ, (iii) 50 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "30°-60°-90° ത്രികോണത്തിൽ ഏറ്റവും ചെറിയ വശം 1 സെ.മീ ആയാൽ ഇടത്തരം വശവും വലിയ വശവും എത്ര?",
+                steps: [
+                    { text: "30°-60°-90° ത്രികോണത്തിൽ വശങ്ങളുടെ അനുപാതം 1 : √3 : 2 ആണ്." },
+                    { text: "ഏറ്റവും ചെറിയ വശം (30°-ന് എതിർവശം) = 1 സെ.മീ." },
+                    { text: "ഇടത്തരം വശം (60°-ന് എതിർവശം) = 1 × √3 = √3 സെ.മീ." },
+                    { text: "വലിയ വശം (കർണ്ണം) = 1 × 2 = 2 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: ഇടത്തരം വശം = √3 സെ.മീ, വലിയ വശം = 2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "30°-60°-90° ത്രികോണത്തിൽ ഏറ്റവും ചെറിയ വശം 5 സെ.മീ ആയാൽ ഇടത്തരം വശവും വലിയ വശവും എത്ര?",
+                steps: [
+                    { text: "വശങ്ങളുടെ അനുപാതം 1 : √3 : 2." },
+                    { text: "ചെറിയ വശം = 5 സെ.മീ ⇒ ഇടത്തരം വശം = 5√3 സെ.മീ, വലിയ വശം = 10 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: ഇടത്തരം വശം = 5√3 സെ.മീ, വലിയ വശം = 10 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "30°-60°-90° ത്രികോണത്തിൽ കർണ്ണം 8 സെ.മീ ആയാൽ ചെറിയ വശവും ഇടത്തരം വശവും എത്ര?",
+                steps: [
+                    { text: "വശങ്ങളുടെ അനുപാതം 1 : √3 : 2. കർണ്ണം = 2 ഭാഗം." },
+                    { text: "2 ഭാഗം = 8 സെ.മീ ⇒ 1 ഭാഗം = 4 സെ.മീ (ചെറിയ വശം)." },
+                    { text: "ഇടത്തരം വശം = 4√3 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: ചെറിയ വശം = 4 സെ.മീ, ഇടത്തരം വശം = 4√3 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "ഒരു ചതുരത്തിന്റെ വികർണ്ണത്തിന്റെ നീളം 10 സെ.മീ. (i) ചതുരത്തിന്റെ നീളവും വീതിയും കണക്കാക്കുക. (ii) ചതുരത്തിന്റെ പരപ്പളവ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "ചിത്രത്തിലെ മട്ടത്രികോണത്തിന്റെ കോണുകൾ 30°, 60°, 90° ആണ്." },
+                    { text: "കർണ്ണം = 10 സെ.മീ. 30°-ന് എതിർവശം = വീതി = 10/2 = 5 സെ.മീ." },
+                    { text: "60°-ന് എതിർവശം = നീളം = 5√3 സെ.മീ." },
+                    { text: "പരപ്പളവ് = നീളം × വീതി = 5√3 × 5 = 25√3 ച.സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: (i) നീളം = 5√3 സെ.മീ, വീതി = 5 സെ.മീ (ii) പരപ്പളവ് = 25√3 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "sin, cos, tan എന്നിവയുടെ നിർവചനം എഴുതുക.",
+                steps: [
+                    { text: "ഒരു മട്ടത്രികോണത്തിൽ, ഒരു കോണിന്റെ (a°) എതിർവശം p, സമീപവശം q, കർണ്ണം d എന്നെടുക്കാം." },
+                    { text: "<strong>sin a°</strong> = എതിർവശം / കർണ്ണം = p/d." },
+                    { text: "<strong>cos a°</strong> = സമീപവശം / കർണ്ണം = q/d." },
+                    { text: "<strong>tan a°</strong> = എതിർവശം / സമീപവശം = p/q." }
+                ]
+            },
+            {
+                id: 11,
+                title: "30°, 45°, 60° കോണുകളുടെ sin, cos, tan മൂല്യങ്ങൾ എഴുതുക.",
+                steps: [
+                    { text: "<strong>30°:</strong> sin 30° = 1/2, cos 30° = √3/2, tan 30° = 1/√3." },
+                    { text: "<strong>45°:</strong> sin 45° = 1/√2, cos 45° = 1/√2, tan 45° = 1." },
+                    { text: "<strong>60°:</strong> sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3." }
+                ]
+            },
+            {
+                id: 12,
+                title: "ഒരു ത്രികോണത്തിന്റെ രണ്ട് വശങ്ങളുടെ നീളം 8 സെ.മീ, 6 സെ.മീ. അവയ്ക്കിടയിലെ കോൺ 140°. പരപ്പളവ് കണക്കാക്കുക.",
+                steps: [
+                    { text: "പരപ്പളവ് = ½ × a × b × sin C (ഇവിടെ C = 140°)." },
+                    { text: "sin 140° = sin (180° − 40°) = sin 40° ≈ 0.6428." },
+                    { text: "പരപ്പളവ് = ½ × 8 × 6 × 0.6428 = 24 × 0.6428 ≈ 15.43 ച.സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: ഏകദേശം 15.43 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "ഒരു ത്രികോണത്തിന്റെ രണ്ട് വശങ്ങൾ 8 സെ.മീ, 10 സെ.മീ. അവയ്ക്കിടയിലെ കോൺ 50°. പരപ്പളവ് കണക്കാക്കുക. (sin 50° = 0.7660)",
+                steps: [
+                    { text: "പരപ്പളവ് = ½ × a × b × sin C = ½ × 10 × 8 × sin 50°." },
+                    { text: "= 40 × 0.7660 = 30.64 ച.സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: 30.64 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "tan x° എന്നത് ഏതിന് തുല്യമാണ്? (a/c, b/c, a/b, b/a)",
+                steps: [
+                    { text: "ഒരു മട്ടത്രികോണത്തിൽ, x° കോണിന്റെ എതിർവശം a, സമീപവശം b, കർണ്ണം c എന്നെടുക്കാം." },
+                    { text: "tan x° = എതിർവശം / സമീപവശം = a/b." },
+                    { text: "<strong>ഉത്തരം: a/b</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "ത്രികോണം PQR ൽ, ∠Q = 90°, ∠R = 45°, QR = 5 സെ.മീ. PR ന്റെ നീളം എത്ര? (5, 5√2, 10, 5/√2)",
+                steps: [
+                    { text: "∠Q = 90°, ∠R = 45° ⇒ ∠P = 45°. അതിനാൽ ത്രികോണം 45°-45°-90° ആണ്." },
+                    { text: "QR = 5 സെ.മീ (ഒരു ചെറിയ വശം)." },
+                    { text: "PR കർണ്ണം = 5 × √2 = 5√2 സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: 5√2 സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "ത്രികോണം ABC യിൽ, ∠B = 90°, AB = 3 സെ.മീ, cos A = 3/5. (i) AC = ? (ii) sin A കണക്കാക്കുക.",
+                steps: [
+                    { text: "cos A = സമീപവശം / കർണ്ണം = AB / AC = 3/5." },
+                    { text: "AB = 3 സെ.മീ ⇒ AC = 5 സെ.മീ." },
+                    { text: "<strong>(i) AC = 5 സെ.മീ</strong>" },
+                    { text: "BC = √(AC² − AB²) = √(25 − 9) = √16 = 4 സെ.മീ." },
+                    { text: "sin A = എതിർവശം / കർണ്ണം = BC / AC = 4/5." },
+                    { text: "<strong>(ii) sin A = 4/5</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "പ്രസ്താവന 1: 45°-45°-90° ത്രികോണത്തിൽ രണ്ട് ചെറിയ വശങ്ങൾക്കും ഒരേ നീളമാണ്, ഈ നീളത്തിന്റെ √2 മടങ്ങാണ് വലിയ വശത്തിന്റെ നീളം. പ്രസ്താവന 2: ഒരു സമചതുരത്തിന്റെ പരപ്പളവിന്റെ ഇരട്ടിയാണ് അതിന്റെ വികർണ്ണം വശമായി വരയ്ക്കുന്ന സമചതുരത്തിന്റെ പരപ്പളവ്. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "പ്രസ്താവന 1: 45°-45°-90° ത്രികോണത്തിൽ ചെറിയ വശങ്ങൾ തുല്യം, കർണ്ണം = √2 × ചെറിയ വശം. ശരി." },
+                    { text: "പ്രസ്താവന 2: സമചതുരത്തിന്റെ വശം a ആയാൽ വികർണ്ണം = a√2. വികർണ്ണം വശമായ സമചതുരത്തിന്റെ പരപ്പളവ് = (a√2)² = 2a² = 2 × (ആദ്യ സമചതുരത്തിന്റെ പരപ്പളവ്). ശരി." },
+                    { text: "രണ്ടും ശരിയാണ്. എന്നാൽ പ്രസ്താവന 1 പ്രസ്താവന 2-ന്റെ കാരണമല്ല." },
+                    { text: "<strong>ഉത്തരം: D) രണ്ട് പ്രസ്താവനകളും ശരിയാണ്, 1 ന്റെ കാരണമല്ല 2.</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "ത്രികോണം ABC യിൽ, AB = 12 സെ.മീ, AC = 8 സെ.മീ, ∠BAC = 70°. a) CD യുടെ നീളം എത്ര? b) ത്രികോണം ABC യുടെ പരപ്പളവ് കണ്ടുപിടിക്കുക. (sin 70° = 0.94, cos 70° = 0.34, tan 70° = 2.75)",
+                steps: [
+                    { text: "C യിൽ നിന്ന് AB-യിലേക്ക് ലംബം CD വരയ്ക്കുക." },
+                    { text: "മട്ടത്രികോണം ACD യിൽ, sin 70° = CD / AC ⇒ CD = 8 × 0.94 = 7.52 സെ.മീ." },
+                    { text: "<strong>a) CD = 7.52 സെ.മീ</strong>" },
+                    { text: "പരപ്പളവ് = ½ × AB × CD = ½ × 12 × 7.52 = 6 × 7.52 = 45.12 ച.സെ.മീ." },
+                    { text: "<strong>b) പരപ്പളവ് = 45.12 ച.സെ.മീ</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "ഒരു സാമാന്തരികത്തിന്റെ വികർണ്ണങ്ങളുടെ നീളം 8 സെ.മീ, 10 സെ.മീ. അവയ്ക്കിടയിലെ കോൺ 40°. പരപ്പളവ് കണക്കാക്കുക. (sin 40° = 0.6428)",
+                steps: [
+                    { text: "സാമാന്തരികത്തിന്റെ പരപ്പളവ് = ½ × d₁ × d₂ × sin θ (ഇവിടെ θ = വികർണ്ണങ്ങൾക്കിടയിലെ കോൺ)." },
+                    { text: "= ½ × 8 × 10 × sin 40° = 40 × 0.6428 = 25.712 ച.സെ.മീ." },
+                    { text: "<strong>ഉത്തരം: 25.712 ച.സെ.മീ (ഏകദേശം 25.71)</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "സൂര്യൻ 38° മേൽക്കോണിൽ കാണപ്പെടുമ്പോൾ ഒരു മരത്തിന്റെ നിഴലിന്റെ നീളം 24 മീറ്റർ ആണ്. മരത്തിന്റെ ഉയരം എത്ര? (tan 38° = 0.7813)",
+                steps: [
+                    { text: "മട്ടത്രികോണം ABC യിൽ AB = മരത്തിന്റെ ഉയരം, BC = നിഴലിന്റെ നീളം = 24 മീ." },
+                    { text: "tan 38° = AB / BC ⇒ AB = BC × tan 38°." },
+                    { text: "AB = 24 × 0.7813 = 18.7512 മീ." },
+                    { text: "<strong>ഉത്തരം: മരത്തിന്റെ ഉയരം ≈ 18.75 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "റോഡിന്റെ ഒരു വശം നിൽക്കുന്ന കുട്ടി മറുവശത്തുള്ള മരത്തിന്റെ മുകളറ്റം 60° മേൽക്കോണിൽ കാണുന്നു. 20 മീറ്റർ പുറകോട്ട് മാറി നോക്കിയപ്പോൾ അത് 30° മേൽക്കോണിലാണ് കണ്ടത്. കുട്ടിയുടെ ഉയരം 1.5 മീറ്റർ. (i) ഏകദേശ ചിത്രം വരയ്ക്കുക. (ii) മരത്തിന്റെ ഉയരം കണക്കാക്കുക. (√3 = 1.73)",
+                steps: [
+                    { text: "ആദ്യ സ്ഥാനത്ത് നിന്ന് മരത്തിന്റെ മുകളറ്റം 60° മേൽക്കോണിൽ. 20 മീ. പുറകോട്ട് മാറിയപ്പോൾ 30°." },
+                    { text: "ത്രികോണം AEF ൽ, ∠AFE = 120°, ∠AEF = ∠EAF = 30° ⇒ EF = AF = 20 മീ." },
+                    { text: "മട്ടത്രികോണം ABF ലെ കോണുകൾ 30°, 60°, 90° ⇒ BF = 10 മീ, AB = 10√3 മീ." },
+                    { text: "മരത്തിന്റെ ഉയരം = AB + കുട്ടിയുടെ ഉയരം = 10√3 + 1.5 ≈ 17.3 + 1.5 = 18.8 മീ." },
+                    { text: "<strong>(ii) മരത്തിന്റെ ഉയരം ≈ 18.8 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "പുഴയുടെ കരയിൽ നിൽക്കുന്ന ഒരു കുട്ടി മറുകരയിലുള്ള മരത്തിന്റെ മുകളറ്റം 70° മേൽക്കോണിൽ കാണുന്നു. 10 മീറ്റർ പിറകോട്ട് മാറി നോക്കിയപ്പോൾ അത് 50° മേൽക്കോണിലാണ് കണ്ടത്. (a) ഏകദേശ ചിത്രം വരയ്ക്കുക. (b) പുഴയുടെ വീതി കണ്ടുപിടിക്കുക. (c) മരത്തിന്റെ ഉയരം എത്ര? (tan 50° = 1.19, tan 70° = 2.75)",
+                steps: [
+                    { text: "മരത്തിന്റെ ഉയരം = h, പുഴയുടെ വീതി = x എന്നെടുക്കാം." },
+                    { text: "ആദ്യ സ്ഥാനത്ത്: tan 70° = h/x ⇒ h = 2.75x." },
+                    { text: "10 മീ. പിറകോട്ട്: tan 50° = h/(x+10) ⇒ h = 1.19(x+10)." },
+                    { text: "2.75x = 1.19x + 11.9 ⇒ 1.56x = 11.9 ⇒ x ≈ 7.63 മീ." },
+                    { text: "h = 2.75 × 7.63 ≈ 20.98 മീ." },
+                    { text: "<strong>(b) പുഴയുടെ വീതി ≈ 7.63 മീറ്റർ, (c) മരത്തിന്റെ ഉയരം ≈ 20.98 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 23,
+                title: "ഒരു കെട്ടിടത്തിന്റെ മുകളറ്റം കുറച്ചകലെ നിൽക്കുന്ന ഒരാൾ 50° മേൽക്കോണിൽ കാണുന്നു. 12 മീറ്റർ പുറകോട്ട് മാറി നോക്കിയപ്പോൾ അത് 25° മേൽക്കോണിൽ ആണ് കണ്ടത്. (tan 50° = 1.19, tan 25° = 0.47) (a) ഏകദേശ ചിത്രം വരയ്ക്കുക. (b) കെട്ടിടത്തിന്റെ ഉയരം കണക്കാക്കുക. (c) കെട്ടിടത്തിന്റെ ചുവട്ടിൽ നിന്നും അയാൾ ഇപ്പോഴുള്ള സ്ഥലത്തേക്കുള്ള അകലം എത്ര?",
+                steps: [
+                    { text: "കെട്ടിടത്തിന്റെ ഉയരം = h, ആദ്യ അകലം = x എന്നെടുക്കാം." },
+                    { text: "tan 50° = h/x ⇒ h = 1.19x." },
+                    { text: "12 മീ. പുറകോട്ട്: tan 25° = h/(x+12) ⇒ h = 0.47(x+12)." },
+                    { text: "1.19x = 0.47x + 5.64 ⇒ 0.72x = 5.64 ⇒ x ≈ 7.83 മീ." },
+                    { text: "h = 1.19 × 7.83 ≈ 9.32 മീ." },
+                    { text: "<strong>(b) കെട്ടിടത്തിന്റെ ഉയരം ≈ 9.32 മീറ്റർ</strong>" },
+                    { text: "<strong>(c) അകലം = x + 12 ≈ 19.83 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 24,
+                title: "ഒരു കെട്ടിടത്തിന്റെ മുകളിൽ നിന്ന് നോക്കുമ്പോൾ 50 മീറ്റർ അകലെയുള്ള ഒരു ടവറിന്റെ മുകളറ്റം 30° കീഴ്ക്കോണിലും, ചുവട് 60° കീഴ്ക്കോണിലും കാണുന്നു. (a) ഏകദേശ ചിത്രം വരയ്ക്കുക. (b) ടവറിന്റെ ഉയരം എത്ര? (c) കെട്ടിടത്തിന്റെ ഉയരം കണക്കാക്കുക.",
+                steps: [
+                    { text: "കെട്ടിടത്തിന്റെ ഉയരം = H, ടവറിന്റെ ഉയരം = h എന്നെടുക്കാം. അകലം = 50 മീ." },
+                    { text: "ടവറിന്റെ ചുവട് 60° കീഴ്ക്കോണിൽ: tan 60° = H/50 ⇒ H = 50√3 ≈ 86.6 മീ." },
+                    { text: "ടവറിന്റെ മുകളറ്റം 30° കീഴ്ക്കോണിൽ: tan 30° = (H−h)/50 ⇒ H−h = 50/√3 ≈ 28.87 മീ." },
+                    { text: "h = H − 28.87 ≈ 86.6 − 28.87 = 57.73 മീ." },
+                    { text: "<strong>(b) ടവറിന്റെ ഉയരം ≈ 57.73 മീറ്റർ, (c) കെട്ടിടത്തിന്റെ ഉയരം ≈ 86.6 മീറ്റർ</strong>" }
+                ]
+            },
+            {
+                id: 25,
+                title: "ചിത്രത്തിൽ ∠A = 55°, ∠C = 50°, AC = 6 സെ.മീ. a) പരിവൃത്ത വ്യാസം എത്ര? b) AB, BC എന്നിവയുടെ നീളം കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "ത്രികോണം ABC യിൽ ∠B = 180° − 55° − 50° = 75°." },
+                    { text: "പരിവൃത്ത വ്യാസം D = AC / sin B = 6 / sin 75° ≈ 6 / 0.966 ≈ 6.21 സെ.മീ." },
+                    { text: "<strong>a) പരിവൃത്ത വ്യാസം ≈ 6.21 സെ.മീ</strong>" },
+                    { text: "AB = D × sin C = 6.21 × sin 50° ≈ 6.21 × 0.766 ≈ 4.76 സെ.മീ." },
+                    { text: "BC = D × sin A = 6.21 × sin 55° ≈ 6.21 × 0.819 ≈ 5.09 സെ.മീ." },
+                    { text: "<strong>b) AB ≈ 4.76 സെ.മീ, BC ≈ 5.09 സെ.മീ</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

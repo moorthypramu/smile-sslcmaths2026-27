@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>സമാന്തരശ്രേണിയും ബീജഗണിതവും · SCERT ഗണിതം 3 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 സമാന്തരശ്രേണിയും ബീജഗണിതവും <span>SCERT ഗണിതം 3</span></h1>
+        <div class="subhead">ബീജഗണിതരൂപം, തുകകൾ, ശ്രേണി പ്രശ്നങ്ങൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 സമാന്തരശ്രേണിയും ബീജഗണിതവും</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 3</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 3: സമാന്തരശ്രേണിയും ബീജഗണിതവും)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "5, 8, 11, ... എന്ന സമാന്തരശ്രേണിയുടെ 10-ാം പദം എത്ര?",
+                steps: [
+                    { text: "ആദ്യപദം f = 5, പൊതുവ്യത്യാസം d = 8 − 5 = 3." },
+                    { text: "n-ാം പദ സൂത്രം: xₙ = f + (n − 1)d." },
+                    { text: "x₁₀ = 5 + (10 − 1) × 3 = 5 + 27 = 32." },
+                    { text: "<strong>ഉത്തരം: 10-ാം പദം = 32</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "2, 7, 12, ... എന്ന സമാന്തരശ്രേണിയുടെ ബീജഗണിതരൂപം എഴുതുക.",
+                steps: [
+                    { text: "ആദ്യപദം f = 2, പൊതുവ്യത്യാസം d = 7 − 2 = 5." },
+                    { text: "xₙ = f + (n − 1)d = 2 + (n − 1) × 5 = 2 + 5n − 5 = 5n − 3." },
+                    { text: "<strong>ബീജഗണിതരൂപം: xₙ = 5n − 3</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "ഒരു സമാന്തരശ്രേണിയുടെ 7-ാം പദം 30 ഉം 13-ാം പദം 54 ഉം ആണ്. ബീജഗണിതരൂപം എഴുതുക.",
+                steps: [
+                    { text: "ആദ്യപദം = f, പൊതുവ്യത്യാസം = d എന്നെടുക്കാം." },
+                    { text: "7-ാം പദം: f + 6d = 30 …(1)" },
+                    { text: "13-ാം പദം: f + 12d = 54 …(2)" },
+                    { text: "(2) − (1): 6d = 24 ⇒ d = 4." },
+                    { text: "(1)-ൽ നിന്ന്: f + 24 = 30 ⇒ f = 6." },
+                    { text: "xₙ = f + (n − 1)d = 6 + (n − 1) × 4 = 4n + 2." },
+                    { text: "<strong>ബീജഗണിതരൂപം: xₙ = 4n + 2</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "8, 11, 14, ... എന്ന സമാന്തരശ്രേണിയിൽ ഒരു പദത്തിന്റെയും വർഗം ഈ ശ്രേണിയിൽ ഉണ്ടാവില്ല എന്ന് തെളിയിക്കുക.",
+                steps: [
+                    { text: "ശ്രേണി 8, 11, 14, … ആണ്. f = 8, d = 3." },
+                    { text: "xₙ = 8 + (n − 1) × 3 = 3n + 5." },
+                    { text: "ഏതൊരു പദവും 3n + 5 രൂപത്തിലാണ്; 3 കൊണ്ട് ഹരിച്ചാൽ ശിഷ്ടം 2 വരും." },
+                    { text: "ഏതൊരു പദത്തിന്റെയും വർഗം: (3k + 5)² = 9k² + 30k + 25 = 3(3k² + 10k + 8) + 1." },
+                    { text: "അതായത് വർഗത്തെ 3 കൊണ്ട് ഹരിച്ചാൽ ശിഷ്ടം 1 വരും. എന്നാൽ ശ്രേണിയിലെ എല്ലാ പദങ്ങളുടെയും ശിഷ്ടം 2 ആണ്." },
+                    { text: "<strong>അതിനാൽ ഒരു പദത്തിന്റെയും വർഗം ഈ ശ്രേണിയിൽ ഉണ്ടാവില്ല.</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ഒരു സമാന്തരശ്രേണിയുടെ ആദ്യത്തെ n പദങ്ങളുടെ തുക 3n² − 5n ആണെങ്കിൽ ആദ്യത്തെ 10 പദങ്ങളുടെ തുക കണക്കാക്കുക.",
+                steps: [
+                    { text: "ആദ്യത്തെ n പദങ്ങളുടെ തുക: Sₙ = 3n² − 5n." },
+                    { text: "S₁₀ = 3(10)² − 5(10) = 300 − 50 = 250." },
+                    { text: "<strong>ആദ്യത്തെ 10 പദങ്ങളുടെ തുക = 250</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "6 ന്റെ ഗുണിതങ്ങളായ എല്ലാ രണ്ടക്ക സംഖ്യകളുടെയും തുക കണക്കാക്കുക. രണ്ടക്ക സംഖ്യകളെ 3 കൊണ്ട് ഹരിക്കുമ്പോൾ 1 ശിഷ്ടം വരുന്ന എത്ര സംഖ്യകൾ ഉണ്ട്? ഈ സംഖ്യകളുടെ തുക കണക്കാക്കുക.",
+                steps: [
+                    { text: "<strong>ഭാഗം 1: 6 ന്റെ ഗുണിതങ്ങളായ രണ്ടക്ക സംഖ്യകൾ</strong>" },
+                    { text: "ശ്രേണി: 12, 18, 24, …, 96. ഇത് ഒരു സമാന്തരശ്രേണിയാണ്; f = 12, d = 6, അവസാന പദം = 96." },
+                    { text: "പദങ്ങളുടെ എണ്ണം: 96 = 12 + (n − 1) × 6 ⇒ 6(n − 1) = 84 ⇒ n − 1 = 14 ⇒ n = 15." },
+                    { text: "തുക = (n/2)(ആദ്യപദം + അവസാനപദം) = (15/2)(12 + 96) = (15/2)(108) = 15 × 54 = 810." },
+                    { text: "<strong>6 ന്റെ ഗുണിതങ്ങളായ രണ്ടക്ക സംഖ്യകളുടെ തുക = 810</strong>" },
+                    { text: "<strong>ഭാഗം 2: 3 കൊണ്ട് ഹരിക്കുമ്പോൾ 1 ശിഷ്ടം വരുന്ന രണ്ടക്ക സംഖ്യകൾ</strong>" },
+                    { text: "സംഖ്യകൾ: 10, 13, 16, …, 97. f = 10, d = 3, അവസാന പദം = 97." },
+                    { text: "97 = 10 + (n − 1) × 3 ⇒ 3(n − 1) = 87 ⇒ n − 1 = 29 ⇒ n = 30." },
+                    { text: "തുക = (30/2)(10 + 97) = 15 × 107 = 1605." },
+                    { text: "<strong>എണ്ണം = 30 സംഖ്യകൾ, തുക = 1605</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "ഒരു സമാന്തരശ്രേണിയുടെ ബീജഗണിതരൂപം 5n − 3 ആണ്. ഈ ശ്രേണിയുടെ പൊതുവ്യത്യാസം എത്രയാണ്? (3, 5, 6, 8)",
+                steps: [
+                    { text: "xₙ = 5n − 3." },
+                    { text: "ആദ്യപദം x₁ = 5(1) − 3 = 2." },
+                    { text: "രണ്ടാം പദം x₂ = 5(2) − 3 = 7." },
+                    { text: "പൊതുവ്യത്യാസം d = x₂ − x₁ = 7 − 2 = 5." },
+                    { text: "<strong>ഉത്തരം: 5 (രണ്ടാമത്തെ ഓപ്ഷൻ)</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "6, 9, 12, ... എന്ന സമാന്തരശ്രേണിയുടെ ബീജഗണിതരൂപം എഴുതുക. ഈ ശ്രേണിയിലെ പദങ്ങളുടെയെല്ലാം വർഗങ്ങൾ ഈ ശ്രേണിയിൽ തന്നെ ഉണ്ട് എന്ന് തെളിയിക്കുക.",
+                steps: [
+                    { text: "f = 6, d = 3. xₙ = 6 + (n − 1) × 3 = 3n + 3 = 3(n + 1)." },
+                    { text: "<strong>ബീജഗണിതരൂപം: xₙ = 3n + 3</strong>" },
+                    { text: "ഏതൊരു പദവും 3 ന്റെ ഗുണിതമാണ്: xₖ = 3(k + 1)." },
+                    { text: "ഒരു പദത്തിന്റെ വർഗം: (3(k+1))² = 9(k+1)² = 3 × 3(k+1)²." },
+                    { text: "ഇത് 3 ന്റെ ഗുണിതമാണ്, അതായത് 3m രൂപത്തിലാണ്. 3 ന്റെ എല്ലാ ഗുണിതങ്ങളും (6 മുതൽ) ഈ ശ്രേണിയിൽ ഉള്ളതിനാൽ, വർഗവും ശ്രേണിയിൽ ഉണ്ടാകും." },
+                    { text: "<strong>അതിനാൽ എല്ലാ പദങ്ങളുടെയും വർഗങ്ങൾ ഈ ശ്രേണിയിൽ തന്നെ ഉണ്ട്.</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "ഒരു സമാന്തരശ്രേണിയുടെ ആദ്യത്തെ n പദങ്ങളുടെ തുക n² + 2n ആണ്. (i) ആദ്യപദം കണക്കാക്കുക. (ii) ആദ്യത്തെ 30 പദങ്ങളുടെ തുക എത്ര? (iii) ബീജഗണിതരൂപം എഴുതുക.",
+                steps: [
+                    { text: "Sₙ = n² + 2n." },
+                    { text: "<strong>(i)</strong> S₁ = 1² + 2(1) = 3. അതിനാൽ ആദ്യപദം = 3." },
+                    { text: "<strong>(ii)</strong> S₃₀ = 30² + 2(30) = 900 + 60 = 960." },
+                    { text: "<strong>(iii)</strong> xₙ = Sₙ − Sₙ₋₁ = (n² + 2n) − ((n−1)² + 2(n−1))" },
+                    { text: "= n² + 2n − (n² − 2n + 1 + 2n − 2) = n² + 2n − (n² − 1) = 2n + 1." },
+                    { text: "<strong>ബീജഗണിതരൂപം: xₙ = 2n + 1</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "താഴെയുള്ള തുക കാണുക: (i) 1+2+3+...+100 (ii) 3+6+9+...+300 (iii) 1+3+5+...+199 (iv) 2+5+8+...+299",
+                steps: [
+                    { text: "<strong>(i) 1+2+3+…+100</strong> = n(n+1)/2 = 100 × 101 / 2 = 5050." },
+                    { text: "<strong>(ii) 3+6+9+…+300</strong> = 3(1+2+…+100) = 3 × 5050 = 15150." },
+                    { text: "<strong>(iii) 1+3+5+…+199</strong> = ആദ്യത്തെ 100 ഒറ്റസംഖ്യകളുടെ തുക = 100² = 10000." },
+                    { text: "<strong>(iv) 2+5+8+…+299</strong>: f = 2, d = 3, അവസാന പദം = 299. 299 = 2 + (n−1)×3 ⇒ 3(n−1) = 297 ⇒ n = 100." },
+                    { text: "തുക = (100/2)(2 + 299) = 50 × 301 = 15050." },
+                    { text: "<strong>ഉത്തരങ്ങൾ: (i) 5050, (ii) 15150, (iii) 10000, (iv) 15050</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "എട്ടിന്റെ ഗുണിതങ്ങളായ എല്ലാ മൂന്നക്കസംഖ്യകളുടെയും ശ്രേണി പരിഗണിക്കുക. (i) ആദ്യപദവും അവസാന പദവും കണ്ടുപിടിക്കുക. (ii) ആകെ എത്ര പദങ്ങൾ ഉണ്ട്? (iii) എല്ലാ പദങ്ങളുടെയും തുക കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "<strong>(i)</strong> എട്ടിന്റെ ആദ്യ മൂന്നക്ക ഗുണിതം: 104. അവസാന മൂന്നക്ക ഗുണിതം: 992." },
+                    { text: "പരിശോധന: 104 = 8 × 13, 992 = 8 × 124. ശരി." },
+                    { text: "<strong>(ii)</strong> ശ്രേണി: 104, 112, …, 992; d = 8." },
+                    { text: "992 = 104 + (n − 1) × 8 ⇒ 8(n − 1) = 888 ⇒ n − 1 = 111 ⇒ n = 112." },
+                    { text: "<strong>പദങ്ങളുടെ എണ്ണം = 112</strong>" },
+                    { text: "<strong>(iii)</strong> തുക = (112/2)(104 + 992) = 56 × 1096 = 61376." },
+                    { text: "<strong>തുക = 61376</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "100-നും 400-നും ഇടയിൽ 7 കൊണ്ട് ഹരിച്ചാൽ ശിഷ്ടം 3 വരുന്ന സംഖ്യകളിൽ, (i) ഏറ്റവും ചെറിയ സംഖ്യ ഏത്? (ii) ഏറ്റവും വലിയ സംഖ്യ ഏത്? (iii) എത്ര പദങ്ങൾ ഉണ്ട്? (iv) എല്ലാ പദങ്ങളുടെയും തുക കണക്കാക്കുക.",
+                steps: [
+                    { text: "<strong>(i)</strong> 100-ന് മുകളിലുള്ള, 7 കൊണ്ട് ഹരിച്ചാൽ ശിഷ്ടം 3 വരുന്ന ഏറ്റവും ചെറിയ സംഖ്യ: 100 ÷ 7 = 14 ശിഷ്ടം 2, അതിനാൽ അടുത്തത് 14×7 + 3 = 101. പരിശോധന: 101 = 7×14 + 3. ശരി." },
+                    { text: "<strong>(ii)</strong> 400-ന് താഴെയുള്ള, ശിഷ്ടം 3 വരുന്ന ഏറ്റവും വലിയ സംഖ്യ: 399 ÷ 7 = 57, 57×7 + 3 = 402 > 400. 56×7 + 3 = 395." },
+                    { text: "<strong>(iii)</strong> ശ്രേണി: 101, 108, …, 395; d = 7. 395 = 101 + (n−1)×7 ⇒ 7(n−1) = 294 ⇒ n − 1 = 42 ⇒ n = 43." },
+                    { text: "<strong>പദങ്ങളുടെ എണ്ണം = 43</strong>" },
+                    { text: "<strong>(iv)</strong> തുക = (43/2)(101 + 395) = (43/2)(496) = 43 × 248 = 10664." },
+                    { text: "<strong>ഉത്തരങ്ങൾ: (i) 101, (ii) 395, (iii) 43 പദങ്ങൾ, (iv) തുക = 10664</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "ഒരു സമാന്തരശ്രേണിയുടെ ആദ്യത്തെ n പദങ്ങളുടെ തുക 2n² + 5n ആണ്. (i) ആദ്യപദം എത്ര? (ii) ആദ്യത്തെ 10 പദങ്ങളുടെ തുക കണക്കാക്കുക. (iii) ബീജഗണിതരൂപം എഴുതുക.",
+                steps: [
+                    { text: "Sₙ = 2n² + 5n." },
+                    { text: "<strong>(i)</strong> S₁ = 2(1)² + 5(1) = 2 + 5 = 7. ആദ്യപദം = 7." },
+                    { text: "<strong>(ii)</strong> S₁₀ = 2(10)² + 5(10) = 200 + 50 = 250." },
+                    { text: "<strong>(iii)</strong> xₙ = Sₙ − Sₙ₋₁ = (2n² + 5n) − (2(n−1)² + 5(n−1))" },
+                    { text: "= 2n² + 5n − (2(n² − 2n + 1) + 5n − 5) = 2n² + 5n − (2n² − 4n + 2 + 5n − 5)" },
+                    { text: "= 2n² + 5n − (2n² + n − 3) = 4n + 3." },
+                    { text: "<strong>ബീജഗണിതരൂപം: xₙ = 4n + 3</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circles and Lines · SCERT Maths 10 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Circles and Lines <span>SCERT Maths 10</span></h1>
+        <div class="subhead">Intersecting chords, perpendicular chords, and tangent–secant theorems · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⭕ Circles and Lines</span>
+            <span>Kerala SCERT · Chapter 10</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Chapter 10: Circles and Lines)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "Two chords of a circle intersect inside the circle. If the segments of one chord are 3 cm and 8 cm, and one segment of the other chord is 4 cm, find the other segment.",
+                steps: [
+                    { text: "Intersecting chords theorem: AP × PB = CP × PD." },
+                    { text: "Given: one chord segments 3 and 8 ⇒ product = 3 × 8 = 24." },
+                    { text: "Other chord: one segment 4, let the other be x ⇒ 4x = 24." },
+                    { text: "x = 6 cm." },
+                    { text: "<strong>The other segment = 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "A diameter of a circle is cut by a perpendicular chord. The segments of the diameter are 4 cm and 9 cm. Find the length of half the chord.",
+                steps: [
+                    { text: "For a chord perpendicular to a diameter: ab = c², where a and b are the segments of the diameter and c is half the chord." },
+                    { text: "a = 4, b = 9 ⇒ c² = 36 ⇒ c = 6 cm." },
+                    { text: "Half the chord = 6 cm, so the full chord = 12 cm." },
+                    { text: "<strong>Half the chord = 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Draw a line segment of length √6 cm using the intersecting chords idea.",
+                steps: [
+                    { text: "Write 6 as a product of two numbers: 6 = 3 × 2." },
+                    { text: "Draw a circle of diameter 3 + 2 = 5 cm." },
+                    { text: "Mark a point on the diameter that divides it into 3 cm and 2 cm segments." },
+                    { text: "Draw a perpendicular chord through that point." },
+                    { text: "Half the chord = √(3 × 2) = √6 cm." },
+                    { text: "<strong>Half the chord gives a segment of length √6 cm.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Draw a rectangle of sides 6 cm and 4 cm. (i) Draw a rectangle of the same area with one side 7 cm. (ii) Draw a square of the same area.",
+                steps: [
+                    { text: "Area of the rectangle = 6 × 4 = 24 cm²." },
+                    { text: "<strong>(i)</strong> New rectangle: one side = 7 cm ⇒ other side = 24/7 ≈ 3.43 cm." },
+                    { text: "<strong>(ii)</strong> Square of the same area: side = √24 = 2√6 ≈ 4.90 cm." },
+                    { text: "<strong>(i) Sides 7 cm and 24/7 cm, (ii) Square of side 2√6 cm</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "A point P is at distance d from the centre of a circle of radius r. A line through P cuts the circle at X and Y. If r = 6 cm and d = 4 cm, find PX × PY.",
+                steps: [
+                    { text: "The tangent–secant theorem states: PX × PY = |r² − d²|." },
+                    { text: "= |6² − 4²| = |36 − 16| = 20." },
+                    { text: "<strong>PX × PY = 20 cm²</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "From a point P outside a circle, a tangent PT and a secant PXY are drawn. If PT = 6 cm and PX = 4 cm, find PY.",
+                steps: [
+                    { text: "Tangent–secant theorem: PX × PY = PT²." },
+                    { text: "4 × PY = 6² = 36." },
+                    { text: "PY = 9 cm." },
+                    { text: "<strong>PY = 9 cm</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "In the figure, a line from the centre of a circle cuts a chord into two parts. The radius of the circle is 10 cm and the distance from the centre to the chord is 6 cm. Find half the chord.",
+                steps: [
+                    { text: "A perpendicular from the centre to a chord bisects the chord." },
+                    { text: "In the right triangle formed: r² = d² + (half chord)²." },
+                    { text: "100 = 36 + (half chord)² ⇒ (half chord)² = 64." },
+                    { text: "Half chord = 8 cm." },
+                    { text: "<strong>Half the chord = 8 cm</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "In the figure, O is the centre of a circle of radius 6 cm. OP = 4 cm, PB = 5 cm. Find the length of the chord AB.",
+                steps: [
+                    { text: "The line through O and P meets the circle at A and B, so AB is a chord through P." },
+                    { text: "Using PX × PY = |r² − d²| with the chord through P: PA × PB = r² − OP² = 36 − 16 = 20." },
+                    { text: "But PB = 5 cm is given (P is inside the circle), so PA × 5 = 20 ⇒ PA = 4 cm." },
+                    { text: "The chord AB = PA + PB = 4 + 5 = 9 cm." },
+                    { text: "<strong>Chord AB = 9 cm</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "In the figure, two circles touch at A and B. From point P on the line AB, tangents PX and PY are drawn. PA = 9 cm, PB = 4 cm. Find the length of the tangents.",
+                steps: [
+                    { text: "From an external point, the square of the tangent equals the product of the secant segments." },
+                    { text: "PX² = PA × PB = 9 × 4 = 36." },
+                    { text: "PX = 6 cm. Since tangents from the same point are equal, PY = 6 cm too." },
+                    { text: "<strong>Length of each tangent = 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "In the figure, AB is a diameter of the circle. PA = 16 cm, PQ = 8 cm. Find PB.",
+                steps: [
+                    { text: "PQ is a tangent at Q, and PAB is a secant through the diameter." },
+                    { text: "Tangent–secant theorem: PQ² = PA × PB." },
+                    { text: "8² = 16 × PB ⇒ 64 = 16 × PB ⇒ PB = 4 cm." },
+                    { text: "<strong>PB = 4 cm</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "In the figure, O is the centre. PX = 5 cm, OX = 7 cm, OP = 3 cm. Find the length of PY.",
+                steps: [
+                    { text: "X and Y lie on the circle, so OX = OY = radius = 7 cm." },
+                    { text: "P is inside the circle (OP = 3 < 7). Using PX × PY = r² − OP²: 5 × PY = 49 − 9 = 40." },
+                    { text: "PY = 8 cm." },
+                    { text: "<strong>PY = 8 cm</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Two chords AB and CD intersect at P inside a circle. AP = 4 cm, PB = 9 cm, CP = 6 cm. Find PD.",
+                steps: [
+                    { text: "Intersecting chords theorem: AP × PB = CP × PD." },
+                    { text: "4 × 9 = 6 × PD ⇒ 36 = 6 × PD." },
+                    { text: "PD = 6 cm." },
+                    { text: "<strong>PD = 6 cm</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "A chord of length 24 cm is at a distance of 5 cm from the centre of a circle. Find the radius of the circle.",
+                steps: [
+                    { text: "The perpendicular from the centre bisects the chord ⇒ half chord = 12 cm." },
+                    { text: "Right triangle: r² = d² + (half chord)² = 5² + 12²." },
+                    { text: "r² = 25 + 144 = 169 ⇒ r = 13 cm." },
+                    { text: "<strong>Radius = 13 cm</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "From an external point P, a tangent PT = 12 cm is drawn. A secant through P cuts the circle at X and Y with PX = 8 cm. Find XY.",
+                steps: [
+                    { text: "Tangent–secant theorem: PT² = PX × PY." },
+                    { text: "12² = 8 × PY ⇒ 144 = 8 × PY ⇒ PY = 18 cm." },
+                    { text: "XY = PY − PX = 18 − 8 = 10 cm." },
+                    { text: "<strong>XY = 10 cm</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "A point P is 10 cm from the centre of a circle of radius 6 cm. Find the length of the tangent from P to the circle.",
+                steps: [
+                    { text: "Tangent length: PT² = d² − r²." },
+                    { text: "PT² = 10² − 6² = 100 − 36 = 64." },
+                    { text: "PT = 8 cm." },
+                    { text: "<strong>Tangent length = 8 cm</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

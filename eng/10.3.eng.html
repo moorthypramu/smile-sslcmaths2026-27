@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Sequences and Algebra · SCERT Maths 3 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Arithmetic Sequences and Algebra <span>SCERT Maths 3</span></h1>
+        <div class="subhead">Algebraic form, sum formulas, and sequence problems · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 Arithmetic Sequences & Algebra</span>
+            <span>Kerala SCERT · Unit 3</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Unit 3: Arithmetic Sequences and Algebra)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "Find the 10th term of the arithmetic sequence 5, 8, 11, ...",
+                steps: [
+                    { text: "First term f = 5, common difference d = 8 − 5 = 3." },
+                    { text: "nth term formula: xₙ = f + (n − 1)d." },
+                    { text: "x₁₀ = 5 + (10 − 1) × 3 = 5 + 27 = 32." },
+                    { text: "<strong>Answer: 10th term = 32</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Write the algebraic form of the arithmetic sequence 2, 7, 12, ...",
+                steps: [
+                    { text: "First term f = 2, common difference d = 7 − 2 = 5." },
+                    { text: "xₙ = f + (n − 1)d = 2 + (n − 1) × 5 = 2 + 5n − 5 = 5n − 3." },
+                    { text: "<strong>Algebraic form: xₙ = 5n − 3</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "The 7th term of an arithmetic sequence is 30 and the 13th term is 54. Write its algebraic form.",
+                steps: [
+                    { text: "Let first term = f, common difference = d." },
+                    { text: "7th term: f + 6d = 30 …(1)" },
+                    { text: "13th term: f + 12d = 54 …(2)" },
+                    { text: "(2) − (1): 6d = 24 ⇒ d = 4." },
+                    { text: "From (1): f + 24 = 30 ⇒ f = 6." },
+                    { text: "xₙ = f + (n − 1)d = 6 + (n − 1) × 4 = 4n + 2." },
+                    { text: "<strong>Algebraic form: xₙ = 4n + 2</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "In the arithmetic sequence 8, 11, 14, ..., prove that the square of any term will not appear in the sequence.",
+                steps: [
+                    { text: "The sequence is 8, 11, 14, … with f = 8, d = 3." },
+                    { text: "xₙ = 8 + (n − 1) × 3 = 3n + 5." },
+                    { text: "A term is of the form 3n + 5, which leaves remainder 2 when divided by 3." },
+                    { text: "Square of any term: (3k + 5)² = 9k² + 30k + 25 = 3(3k² + 10k + 8) + 1." },
+                    { text: "So the square leaves remainder 1 when divided by 3, but every term of the sequence leaves remainder 2." },
+                    { text: "<strong>Hence the square of any term cannot appear in the sequence.</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "If the sum of the first n terms of an arithmetic sequence is 3n² − 5n, find the sum of the first 10 terms.",
+                steps: [
+                    { text: "Sum of first n terms: Sₙ = 3n² − 5n." },
+                    { text: "S₁₀ = 3(10)² − 5(10) = 300 − 50 = 250." },
+                    { text: "<strong>Sum of the first 10 terms = 250</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Find the sum of all two-digit multiples of 6. Also, how many two-digit numbers leave remainder 1 when divided by 3? Find their sum.",
+                steps: [
+                    { text: "<strong>Part 1: Two-digit multiples of 6</strong>" },
+                    { text: "Sequence: 12, 18, 24, …, 96. This is an AP with f = 12, d = 6, last term = 96." },
+                    { text: "Number of terms: 96 = 12 + (n − 1) × 6 ⇒ 6(n − 1) = 84 ⇒ n − 1 = 14 ⇒ n = 15." },
+                    { text: "Sum = (n/2)(first + last) = (15/2)(12 + 96) = (15/2)(108) = 15 × 54 = 810." },
+                    { text: "<strong>Sum of two-digit multiples of 6 = 810</strong>" },
+                    { text: "<strong>Part 2: Two-digit numbers leaving remainder 1 when divided by 3</strong>" },
+                    { text: "Numbers: 10, 13, 16, …, 97. AP with f = 10, d = 3, last term = 97." },
+                    { text: "97 = 10 + (n − 1) × 3 ⇒ 3(n − 1) = 87 ⇒ n − 1 = 29 ⇒ n = 30." },
+                    { text: "Sum = (30/2)(10 + 97) = 15 × 107 = 1605." },
+                    { text: "<strong>Count = 30 numbers, Sum = 1605</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "The algebraic form of an arithmetic sequence is 5n − 3. What is its common difference? (Options: 3, 5, 6, 8)",
+                steps: [
+                    { text: "xₙ = 5n − 3." },
+                    { text: "First term x₁ = 5(1) − 3 = 2." },
+                    { text: "Second term x₂ = 5(2) − 3 = 7." },
+                    { text: "Common difference d = x₂ − x₁ = 7 − 2 = 5." },
+                    { text: "<strong>Answer: 5 (option 2)</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Write the algebraic form of the arithmetic sequence 6, 9, 12, ... Prove that the squares of all terms of this sequence also appear in the same sequence.",
+                steps: [
+                    { text: "f = 6, d = 3. xₙ = 6 + (n − 1) × 3 = 3n + 3 = 3(n + 1)." },
+                    { text: "<strong>Algebraic form: xₙ = 3n + 3</strong>" },
+                    { text: "Any term is a multiple of 3: xₖ = 3(k + 1)." },
+                    { text: "Square of a term: (3(k+1))² = 9(k+1)² = 3 × 3(k+1)²." },
+                    { text: "This is a multiple of 3, so it is of the form 3m. Since every multiple of 3 appears in the sequence (xₙ = 3n + 3 generates all multiples of 3 from 6 onwards), the square also appears in the sequence." },
+                    { text: "<strong>Hence the squares of all terms appear in the same sequence.</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "The sum of the first n terms of an arithmetic sequence is n² + 2n. (i) Find the first term. (ii) Find the sum of the first 30 terms. (iii) Write the algebraic form.",
+                steps: [
+                    { text: "Sₙ = n² + 2n." },
+                    { text: "<strong>(i)</strong> S₁ = 1² + 2(1) = 3. So the first term = 3." },
+                    { text: "<strong>(ii)</strong> S₃₀ = 30² + 2(30) = 900 + 60 = 960." },
+                    { text: "<strong>(iii)</strong> xₙ = Sₙ − Sₙ₋₁ = (n² + 2n) − ((n−1)² + 2(n−1))" },
+                    { text: "= n² + 2n − (n² − 2n + 1 + 2n − 2) = n² + 2n − (n² − 1) = 2n + 1." },
+                    { text: "<strong>Algebraic form: xₙ = 2n + 1</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Find the following sums: (i) 1+2+3+...+100 (ii) 3+6+9+...+300 (iii) 1+3+5+...+199 (iv) 2+5+8+...+299",
+                steps: [
+                    { text: "<strong>(i) 1+2+3+…+100</strong> = n(n+1)/2 = 100 × 101 / 2 = 5050." },
+                    { text: "<strong>(ii) 3+6+9+…+300</strong> = 3(1+2+…+100) = 3 × 5050 = 15150." },
+                    { text: "<strong>(iii) 1+3+5+…+199</strong> = sum of first 100 odd numbers = 100² = 10000." },
+                    { text: "<strong>(iv) 2+5+8+…+299</strong>: AP with f = 2, d = 3, last term = 299. 299 = 2 + (n−1)×3 ⇒ 3(n−1) = 297 ⇒ n = 100." },
+                    { text: "Sum = (100/2)(2 + 299) = 50 × 301 = 15050." },
+                    { text: "<strong>Answers: (i) 5050, (ii) 15150, (iii) 10000, (iv) 15050</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Consider the sequence of all three-digit multiples of 8. (i) Find the first and last terms. (ii) How many terms are there? (iii) Find the sum of all terms.",
+                steps: [
+                    { text: "<strong>(i)</strong> First three-digit multiple of 8: 104. Last three-digit multiple: 992." },
+                    { text: "Check: 104 = 8 × 13, 992 = 8 × 124. Yes." },
+                    { text: "<strong>(ii)</strong> AP: 104, 112, …, 992 with d = 8." },
+                    { text: "992 = 104 + (n − 1) × 8 ⇒ 8(n − 1) = 888 ⇒ n − 1 = 111 ⇒ n = 112." },
+                    { text: "<strong>Number of terms = 112</strong>" },
+                    { text: "<strong>(iii)</strong> Sum = (112/2)(104 + 992) = 56 × 1096 = 61376." },
+                    { text: "<strong>Sum = 61376</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Among numbers between 100 and 400 that leave remainder 3 when divided by 7: (i) smallest number (ii) largest number (iii) how many terms (iv) sum of all terms.",
+                steps: [
+                    { text: "<strong>(i)</strong> Smallest number > 100 with remainder 3 mod 7: 100 ÷ 7 = 14 remainder 2, so next is 14×7 + 3 = 101. Check: 101 = 7×14 + 3. Yes." },
+                    { text: "<strong>(ii)</strong> Largest number < 400 with remainder 3 mod 7: 399 ÷ 7 = 57, 57×7 + 3 = 402 > 400. 56×7 + 3 = 395." },
+                    { text: "<strong>(iii)</strong> AP: 101, 108, …, 395 with d = 7. 395 = 101 + (n−1)×7 ⇒ 7(n−1) = 294 ⇒ n − 1 = 42 ⇒ n = 43." },
+                    { text: "<strong>Number of terms = 43</strong>" },
+                    { text: "<strong>(iv)</strong> Sum = (43/2)(101 + 395) = (43/2)(496) = 43 × 248 = 10664." },
+                    { text: "<strong>Answers: (i) 101, (ii) 395, (iii) 43 terms, (iv) sum = 10664</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "The sum of the first n terms of an arithmetic sequence is 2n² + 5n. (i) Find the first term. (ii) Find the sum of the first 10 terms. (iii) Write the algebraic form.",
+                steps: [
+                    { text: "Sₙ = 2n² + 5n." },
+                    { text: "<strong>(i)</strong> S₁ = 2(1)² + 5(1) = 2 + 5 = 7. First term = 7." },
+                    { text: "<strong>(ii)</strong> S₁₀ = 2(10)² + 5(10) = 200 + 50 = 250." },
+                    { text: "<strong>(iii)</strong> xₙ = Sₙ − Sₙ₋₁ = (2n² + 5n) − (2(n−1)² + 5(n−1))" },
+                    { text: "= 2n² + 5n − (2(n² − 2n + 1) + 5n − 5) = 2n² + 5n − (2n² − 4n + 2 + 5n − 5)" },
+                    { text: "= 2n² + 5n − (2n² + n − 3) = 4n + 3." },
+                    { text: "<strong>Algebraic form: xₙ = 4n + 3</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

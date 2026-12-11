@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>സമാന്തരശ്രേണികൾ · SCERT ഗണിതം 1 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 സമാന്തരശ്രേണികൾ <span>SCERT ഗണിതം 1</span></h1>
+        <div class="subhead">അവസാന രണ്ട് പേജുകളിലെ പരിശീലന ചോദ്യങ്ങൾ · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 സമാന്തരശ്രേണികൾ</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 1</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (PDF-ന്റെ അവസാന പേജുകളിൽ നിന്ന്, Q1 – Q13)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "താഴെ തന്നിട്ടുള്ള സമാന്തരശ്രേണികളുടെ ആദ്യത്തെ അഞ്ച് പദങ്ങൾ എഴുതുക",
+                steps: [
+                    { text: "<strong>i) 2-ാം പദം = 18, 6-ാം പദം = 30</strong><br>ആദ്യപദം = a, പൊതുവ്യത്യാസം = d എന്നെടുക്കാം.<br>a + d = 18 … (1)<br>a + 5d = 30 … (2)<br>(1) (2)-ൽ നിന്ന് കുറയ്ക്കുക: 4d = 12 ⇒ d = 3. അപ്പോൾ a = 15.<br>ആദ്യത്തെ അഞ്ച് പദങ്ങൾ: <code>15, 18, 21, 24, 27</code>" },
+                    { text: "<strong>ii) 3-ാം പദം = 32, 6-ാം പദം = 41</strong><br>a + 2d = 32 … (1)<br>a + 5d = 41 … (2)<br>(2)−(1): 3d = 9 ⇒ d = 3. a = 26.<br>പദങ്ങൾ: <code>26, 29, 32, 35, 38</code>" },
+                    { text: "<strong>iii) 5-ാം പദം = 5, 10-ാം പദം = 0</strong><br>a + 4d = 5 … (1)<br>a + 9d = 0 … (2)<br>(2)−(1): 5d = –5 ⇒ d = –1. a = 9.<br>പദങ്ങൾ: <code>9, 8, 7, 6, 5</code>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "5-ാം പദം = 17, 9-ാം പദം = 27. ആദ്യപദം എത്ര? 17-ാം പദം എത്ര?",
+                steps: [
+                    { text: "ആദ്യപദം = a, പൊതുവ്യത്യാസം = d എന്നെടുക്കാം." },
+                    { text: "<strong>5-ാം പദം:</strong> a + 4d = 17 …(1)" },
+                    { text: "<strong>9-ാം പദം:</strong> a + 8d = 27 …(2)" },
+                    { text: "(1) (2)-ൽ നിന്ന് കുറയ്ക്കുക: 4d = 10 ⇒ d = 2.5" },
+                    { text: "(1)-ൽ നിന്ന്: a + 4×2.5 = 17 ⇒ a + 10 = 17 ⇒ a = 7" },
+                    { text: "<strong>ആദ്യപദം = 7</strong>" },
+                    { text: "<strong>17-ാം പദം = a + 16d = 7 + 16×2.5 = 7 + 40 = 47</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "8-ാം പദം = 39, 13-ാം പദം = 74. 3-ാം പദം എത്ര? ശ്രേണി എഴുതുക.",
+                steps: [
+                    { text: "a + 7d = 39 …(1)" },
+                    { text: "a + 12d = 74 …(2)" },
+                    { text: "(2)−(1): 5d = 35 ⇒ d = 7" },
+                    { text: "(1)-ൽ നിന്ന്: a + 49 = 39 ⇒ a = –10" },
+                    { text: "<strong>3-ാം പദം = a + 2d = –10 + 14 = 4</strong>" },
+                    { text: "ശ്രേണി: <code>–10, –3, 4, 11, 18, …</code>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "4-ാം പദം = 13, 10-ാം പദം = 37. 7-ാം പദം എത്ര? ആദ്യപദം എത്ര?",
+                steps: [
+                    { text: "a + 3d = 13 …(1)" },
+                    { text: "a + 9d = 37 …(2)" },
+                    { text: "(2)−(1): 6d = 24 ⇒ d = 4" },
+                    { text: "a + 12 = 13 ⇒ a = 1" },
+                    { text: "<strong>7-ാം പദം = a + 6d = 1 + 24 = 25</strong>" },
+                    { text: "<strong>ആദ്യപദം = 1</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "ആദ്യത്തെ 20 പദങ്ങളുടെ തുക = 250. (i) 3-ാം പദം + 18-ാം പദം എത്ര? (ii) 5-ാം പദം = 45 ആയാൽ 16-ാം പദം എത്ര?",
+                steps: [
+                    { text: "ആദ്യത്തെ 20 പദങ്ങളുടെ തുക = (20/2)[2a + 19d] = 250 ⇒ 10[2a + 19d] = 250 ⇒ 2a + 19d = 25 …(1)" },
+                    { text: "<strong>(i)</strong> 3-ാം പദം + 18-ാം പദം = (a+2d)+(a+17d) = 2a + 19d = 25" },
+                    { text: "<strong>(ii)</strong> 5-ാം പദം = a + 4d = 45 …(2)" },
+                    { text: "(1)-ൽ നിന്ന്: 2a + 19d = 25. (2)-നെ 2 കൊണ്ട് ഗുണിക്കുക: 2a + 8d = 90. കുറയ്ക്കുക: 11d = –65 ⇒ d = –65/11" },
+                    { text: "അപ്പോൾ a = 45 – 4(–65/11) = 45 + 260/11 = (495+260)/11 = 755/11" },
+                    { text: "16-ാം പദം = a + 15d = (755/11) + 15(–65/11) = (755 – 975)/11 = –220/11 = –20" },
+                    { text: "<strong>16-ാം പദം = –20</strong>", note: "വേഗത്തിലുള്ള വഴി: 3-ാം പദം + 18-ാം പദം = 5-ാം പദം + 16-ാം പദം = 25 ⇒ 45 + 16-ാം പദം = 25 ⇒ 16-ാം പദം = –20" }
+                ]
+            },
+            {
+                id: 6,
+                title: "ആദ്യത്തെ 7 പദങ്ങളുടെ തുക = 133, ആദ്യത്തെ 15 പദങ്ങളുടെ തുക = 525. (i) 4-ാം പദം എത്ര? (ii) 8-ാം പദം എത്ര?",
+                steps: [
+                    { text: "S₇ = (7/2)[2a + 6d] = 133 ⇒ 7(a + 3d) = 133 ⇒ a + 3d = 19 …(1)" },
+                    { text: "S₁₅ = (15/2)[2a + 14d] = 525 ⇒ 15(a + 7d) = 525 ⇒ a + 7d = 35 …(2)" },
+                    { text: "(2)−(1): 4d = 16 ⇒ d = 4. a = 19 – 12 = 7." },
+                    { text: "<strong>(i) 4-ാം പദം = a + 3d = 7 + 12 = 19</strong>" },
+                    { text: "<strong>(ii) 8-ാം പദം = a + 7d = 7 + 28 = 35</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "ആദ്യത്തെ 5 പദങ്ങളുടെ തുക = 65, ആദ്യത്തെ 9 പദങ്ങളുടെ തുക = 189. (i) 3-ാം പദം (ii) 5-ാം പദം (iii) ആദ്യത്തെ 13 പദങ്ങളുടെ തുക.",
+                steps: [
+                    { text: "S₅ = (5/2)[2a + 4d] = 65 ⇒ 5(a+2d) = 65 ⇒ a + 2d = 13 …(1)" },
+                    { text: "S₉ = (9/2)[2a + 8d] = 189 ⇒ 9(a+4d) = 189 ⇒ a + 4d = 21 …(2)" },
+                    { text: "(2)−(1): 2d = 8 ⇒ d = 4. a = 13 – 8 = 5." },
+                    { text: "<strong>(i) 3-ാം പദം = a + 2d = 5 + 8 = 13</strong>" },
+                    { text: "<strong>(ii) 5-ാം പദം = a + 4d = 5 + 16 = 21</strong>" },
+                    { text: "<strong>(iii) S₁₃ = (13/2)[2a + 12d] = (13/2)[10 + 48] = (13/2)(58) = 13 × 29 = 377</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "ശ്രേണി: 14, 19, 24, … (i) ഏതെങ്കിലും രണ്ട് പദങ്ങൾ തമ്മിലുള്ള വ്യത്യാസം 120 ആകുമോ? (ii) 25-ാം പദം കണ്ടെത്തുക.",
+                steps: [
+                    { text: "ആദ്യപദം a = 14, പൊതുവ്യത്യാസം d = 5." },
+                    { text: "<strong>(i)</strong> ഏതെങ്കിലും രണ്ട് പദങ്ങൾ തമ്മിലുള്ള വ്യത്യാസം = (p – q)d = 5 × പൂർണ്ണസംഖ്യ. 120 = 5 × 24, അതിനാൽ സാധ്യമാണ് (ഉദാ: 25-ാം പദം – 1-ാം പദം = 120)." },
+                    { text: "<strong>(ii) 25-ാം പദം = a + 24d = 14 + 24×5 = 14 + 120 = 134</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "6-ാം പദം = 31, 11-ാം പദം = 44. (i) ആദ്യപദം എത്ര? (ii) 16-ാം പദം എത്ര? (iii) ആദ്യത്തെ 26 പദങ്ങളുടെ തുക കണ്ടെത്തുക.",
+                steps: [
+                    { text: "a + 5d = 31 …(1)" },
+                    { text: "a + 10d = 44 …(2)" },
+                    { text: "(2)−(1): 5d = 13 ⇒ d = 13/5 = 2.6" },
+                    { text: "a = 31 – 5×2.6 = 31 – 13 = 18" },
+                    { text: "<strong>(i) ആദ്യപദം = 18</strong>" },
+                    { text: "<strong>(ii) 16-ാം പദം = a + 15d = 18 + 15×2.6 = 18 + 39 = 57</strong>" },
+                    { text: "<strong>(iii) S₂₆ = (26/2)[2a + 25d] = 13[36 + 65] = 13 × 101 = 1313</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "4 കൊണ്ട് ഹരിച്ചാൽ 1 ശിഷ്ടം വരുന്ന സംഖ്യകളുടെ ശ്രേണി എഴുതുക. ഇത് സമാന്തരശ്രേണിയാണോ? എന്തുകൊണ്ട്?",
+                steps: [
+                    { text: "സംഖ്യകൾ: 1, 5, 9, 13, 17, … (1 ഒഴിവാക്കിയാൽ 5, 9, 13, …)" },
+                    { text: "തുടർച്ചയായ പദങ്ങൾ തമ്മിലുള്ള വ്യത്യാസം = 4, ഇത് സ്ഥിരമാണ്." },
+                    { text: "<strong>അതെ, ഇത് പൊതുവ്യത്യാസം 4 ഉള്ള ഒരു സമാന്തരശ്രേണിയാണ്.</strong>" },
+                    { text: "കാരണം: ഓരോ പദവും കൃത്യം 4 വീതം കൂടുന്നു, അതിനാൽ വ്യത്യാസം സ്ഥിരമാണ്." }
+                ]
+            },
+            {
+                id: 11,
+                title: "2, 3, 5, 7, … എന്ന സംഖ്യാശ്രേണിയിലെ അടുത്ത അഭാജ്യസംഖ്യ ഏതാണ്?",
+                steps: [
+                    { text: "തന്നിരിക്കുന്ന ശ്രേണി അഭാജ്യസംഖ്യകളുടെ പട്ടികയാണ്: 2, 3, 5, 7, …" },
+                    { text: "7-ന് ശേഷമുള്ള അടുത്ത അഭാജ്യസംഖ്യ 11 ആണ്. (9, 15 എന്നിവ അഭാജ്യസംഖ്യകളല്ല; 11 ആണ് 13-ന് മുമ്പ് വരുന്നത്.)" },
+                    { text: "<strong>ഉത്തരം: 11</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "പ്രസ്താവന 1: ഒരു സമാന്തരശ്രേണിയുടെ 4-ാം പദത്തിന്റെയും 7-ാം പദത്തിന്റെയും തുക 80 ആണ്. 6-ാം പദം 40 ആണ്. പ്രസ്താവന 2: ഒരു സമാന്തരശ്രേണിയിലെ ഒരു പദത്തിന്റെ മുൻപിലും പിൻപിലും ഒരേ അകലത്തിലുള്ള രണ്ട് പദങ്ങളുടെ തുക നടുവിലെ പദത്തിന്റെ 2 മടങ്ങാണ്. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "പ്രസ്താവന 1 പരിശോധിക്കുക: 6-ാം പദം = a+5d = 40. അപ്പോൾ 2×(a+5d)=80. ഇപ്പോൾ 4-ാം പദം + 7-ാം പദം = (a+3d)+(a+6d)=2a+9d = (2a+10d) – d = 80 – d. ഇത് 80 ആകണമെങ്കിൽ d = 0 ആയിരിക്കണം. അത് സാധ്യമാണ് (സ്ഥിരമായ ഒരു ശ്രേണി). അതിനാൽ പ്രസ്താവന 1 ശരിയാണ്." },
+                    { text: "പ്രസ്താവന 2 ഒരു സമാന്തരശ്രേണിയുടെ അടിസ്ഥാന ഗുണമാണ്: ഒരു പദത്തിൽ നിന്ന് തുല്യ അകലത്തിലുള്ള രണ്ട് പദങ്ങളുടെ തുക ആ പദത്തിന്റെ ഇരട്ടിയാണ്. ഇത് ശരിയാണ്." },
+                    { text: "പ്രസ്താവന 1 ശരിയാണ് (d = 0 ആകുമ്പോൾ), പ്രസ്താവന 2-ഉം ശരിയാണ്. എന്നാൽ പ്രസ്താവന 1 പ്രസ്താവന 2-ന്റെ കാരണമല്ല — അവ സ്വതന്ത്രമാണ്." },
+                    { text: "<strong>ഉത്തരം: D) രണ്ട് പ്രസ്താവനകളും ശരിയാണ്, പ്രസ്താവന 1 പ്രസ്താവന 2-ന്റെ കാരണമല്ല.</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "പ്രസ്താവന 1: ഒരു സമാന്തരശ്രേണിയുടെ 9-ാം പദത്തിന്റെയും 11-ാം പദത്തിന്റെയും തുക 50 ആണ്. 8-ാം പദത്തിന്റെയും 12-ാം പദത്തിന്റെയും തുക 50 ആണ്. പ്രസ്താവന 2: ഒരു പദം കൂട്ടുകയും മറ്റൊരു പദം അതേ അളവിൽ കുറയ്ക്കുകയും ചെയ്താൽ ആ പദങ്ങളുടെ തുക മാറും. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.",
+                steps: [
+                    { text: "പ്രസ്താവന 1 പരിശോധിക്കുക: 9-ാം പദം + 11-ാം പദം = (a+8d)+(a+10d) = 2a+18d = 50. 8-ാം പദം + 12-ാം പദം = (a+7d)+(a+11d) = 2a+18d = 50. രണ്ട് തുകകളും തുല്യമാണ്. അതിനാൽ പ്രസ്താവന 1 ശരിയാണ്." },
+                    { text: "പ്രസ്താവന 2: ഒരു പദം കൂട്ടുകയും മറ്റൊരു പദം അതേ അളവിൽ കുറയ്ക്കുകയും ചെയ്താൽ ആ രണ്ട് പദങ്ങളുടെ തുക അതേപടി നിലനിൽക്കും. എന്നാൽ പ്രസ്താവന പറയുന്നത് തുക മാറും എന്നാണ് — അത് തെറ്റാണ്." },
+                    { text: "<strong>ഉത്തരം: A) പ്രസ്താവന 1 ശരിയാണ്, പ്രസ്താവന 2 തെറ്റാണ്.</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            // ഡ്രോപ്പ്ഡൗൺ അപ്ഡേറ്റ് ചെയ്യുക
+            selectEl.value = index;
+
+            // ക്വിക്ക് ബട്ടണുകളുടെ ആക്ടീവ് അവസ്ഥ അപ്ഡേറ്റ് ചെയ്യുക
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            // ഉത്തര പാനൽ റെൻഡർ ചെയ്യുക
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            // ചെറിയ സ്ക്രീനുകളിൽ ഉത്തര പാനലിലേക്ക് സ്ക്രോൾ ചെയ്യുക
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // ===================================================================
+        //  ഇവന്റ്: ഡ്രോപ്പ്ഡൗൺ മാറ്റം
+        // ===================================================================
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        // ===================================================================
+        //  പ്രാരംഭ തിരഞ്ഞെടുപ്പ്: Q1
+        // ===================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

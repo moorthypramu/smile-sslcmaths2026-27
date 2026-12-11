@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics of Chance · SCERT Maths · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Mathematics of Chance <span>SCERT Maths</span></h1>
+        <div class="subhead">Probability, pairs, and geometric probability · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">🎲 Mathematics of Chance</span>
+            <span>Kerala SCERT · Unit 4</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Unit 4: Mathematics of Chance)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "One box has 2 black beads and 4 white beads, and another box has 3 black beads and 9 white beads. From which box is the probability of drawing a black bead greater?",
+                steps: [
+                    { text: "First box: probability of black = 2/6 = 1/3." },
+                    { text: "Second box: probability of black = 3/12 = 1/4." },
+                    { text: "Since 1/3 > 1/4, the first box has a greater probability." },
+                    { text: "<strong>Answer: From the first box.</strong>", note: "Even though the second box has more black beads, it also has more total beads. Probability depends on the total number of outcomes." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Complete the table: (white 8, black 5), (white 7, black 8), (white 6, black 10), (white 9, black 11) – total beads, probability of white, probability of black",
+                steps: [
+                    { text: "<strong>White 8, Black 5:</strong> Total = 13. P(white) = 8/13, P(black) = 5/13." },
+                    { text: "<strong>White 7, Black 8:</strong> Total = 15. P(white) = 7/15, P(black) = 8/15." },
+                    { text: "<strong>White 6, Black 10:</strong> Total = 16. P(white) = 6/16 = 3/8, P(black) = 10/16 = 5/8." },
+                    { text: "<strong>White 9, Black 11:</strong> Total = 20. P(white) = 9/20, P(black) = 11/20." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Numbers from 1 to 10 are written on separate slips of paper and placed in a box. How many even numbers are in the box? If one slip is drawn at random, (a) write the probability of getting an even number as a fraction. (b) write the probability of getting an odd number in decimal form.",
+                steps: [
+                    { text: "Even numbers from 1 to 10: 2, 4, 6, 8, 10 → 5 numbers." },
+                    { text: "<strong>(a)</strong> P(even) = 5/10 = 1/2." },
+                    { text: "Odd numbers: 1, 3, 5, 7, 9 → 5 numbers." },
+                    { text: "<strong>(b)</strong> P(odd) = 5/10 = 0.5." }
+                ]
+            },
+            {
+                id: 4,
+                title: "A person is asked to say a two-digit number less than thirty. What is the probability that the number is a prime number? Write the answer as a percentage.",
+                steps: [
+                    { text: "Two-digit numbers less than thirty: 10 to 29 → 20 numbers." },
+                    { text: "Prime numbers among them: 11, 13, 17, 19, 23, 29 → 6 numbers." },
+                    { text: "Probability = 6/20 = 3/10 = 0.3 = 30%." },
+                    { text: "<strong>Answer: 30%</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Two dice are thrown together. i) How many total pairs? ii) Probability that the sum is 9? iii) Probability that the product is 12? iv) Probability that the difference is 2?",
+                steps: [
+                    { text: "<strong>i)</strong> Total pairs = 6 × 6 = 36." },
+                    { text: "<strong>ii)</strong> Pairs with sum 9: (3,6), (4,5), (5,4), (6,3) → 4. Probability = 4/36 = 1/9." },
+                    { text: "<strong>iii)</strong> Pairs with product 12: (2,6), (3,4), (4,3), (6,2) → 4. Probability = 4/36 = 1/9." },
+                    { text: "<strong>iv)</strong> Pairs with difference 2: (1,3), (2,4), (3,5), (4,6), (3,1), (4,2), (5,3), (6,4) → 8. Probability = 8/36 = 2/9." }
+                ]
+            },
+            {
+                id: 6,
+                title: "A point is placed at random in the figures shown. What is the probability that the point falls in the shaded region? (Geometric probability)",
+                steps: [
+                    { text: "Compare the area of the shaded region to the total area for each figure." },
+                    { text: "Geometric probability = Area of shaded region / Total area." },
+                    { text: "Calculate the probability for each figure using its measurements." },
+                    { text: "<strong>Example:</strong> If half of a square is shaded, probability = 1/2." }
+                ]
+            },
+            {
+                id: 7,
+                title: "How many ways can you wear one blue earring and one bangle from red, green, and blue bangles?",
+                steps: [
+                    { text: "Earrings: 1 (blue). Bangles: 3 (red, green, blue)." },
+                    { text: "Total ways = 1 × 3 = 3." },
+                    { text: "They are: (blue-red), (blue-green), (blue-blue)." },
+                    { text: "<strong>Answer: 3 ways</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "How many ways can you wear one earring from blue and green earrings and one bangle from red, green, and blue bangles?",
+                steps: [
+                    { text: "Earrings: 2 (blue, green). Bangles: 3 (red, green, blue)." },
+                    { text: "Total ways = 2 × 3 = 6." },
+                    { text: "<strong>Answer: 6 ways</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "How many ways can you wear one earring from blue, green, and red earrings and one bangle from red, green, and blue bangles?",
+                steps: [
+                    { text: "Earrings: 3 (blue, green, red). Bangles: 3 (red, green, blue)." },
+                    { text: "Total ways = 3 × 3 = 9." },
+                    { text: "<strong>Answer: 9 ways</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "One box has four slips numbered 1, 2, 3, 4, and another box has two slips numbered 1, 2. How many possible pairs are there?",
+                steps: [
+                    { text: "First box has 4 numbers, second box has 2 numbers." },
+                    { text: "Possible pairs = 4 × 2 = 8." },
+                    { text: "Pairs: (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1), (4,2)." },
+                    { text: "<strong>Answer: 8 pairs</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "One box contains slips numbered 1 to 10 and another contains slips numbered 1 to 5. If one slip is drawn from each box, in how many ways can both be odd numbers?",
+                steps: [
+                    { text: "Odd numbers in the first box: 1, 3, 5, 7, 9 → 5 numbers." },
+                    { text: "Odd numbers in the second box: 1, 3, 5 → 3 numbers." },
+                    { text: "Total ways = 5 × 3 = 15." },
+                    { text: "<strong>Answer: 15 ways</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Class 10A has 20 boys and 30 girls. Class 10B has 25 boys and 20 girls. One student is selected from each class. i) Total pairs? ii) Probability both are boys? iii) Probability both are girls? iv) Probability at least one is a boy?",
+                steps: [
+                    { text: "<strong>i)</strong> Total pairs = 50 × 45 = 2250." },
+                    { text: "<strong>ii)</strong> Both boys = 20 × 25 = 500. Probability = 500/2250 = 2/9." },
+                    { text: "<strong>iii)</strong> Both girls = 30 × 20 = 600. Probability = 600/2250 = 4/15." },
+                    { text: "<strong>iv)</strong> At least one boy = 1 − P(both girls) = 1 − 4/15 = 11/15." }
+                ]
+            },
+            {
+                id: 13,
+                title: "A bag contains some red balls and 6 black balls. If the probability of drawing a black ball is 2/5, how many balls are in the bag? What is the probability of drawing a red ball?",
+                steps: [
+                    { text: "Black balls = 6. Let total balls = x." },
+                    { text: "6/x = 2/5 ⇒ 2x = 30 ⇒ x = 15." },
+                    { text: "Total balls = 15. Red balls = 15 − 6 = 9." },
+                    { text: "P(red) = 9/15 = 3/5." },
+                    { text: "<strong>Answer: Total balls = 15, P(red) = 3/5</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "In a class of 30 students, if the probability of selecting a girl at random is 1/3, how many boys are in the class? Some more boys join the class. Now, if the probability of selecting a boy is 7/5, how many boys joined?",
+                steps: [
+                    { text: "Number of girls = 30 × 1/3 = 10. Boys = 20." },
+                    { text: "Let x boys join. Now total = 30 + x, boys = 20 + x." },
+                    { text: "(20 + x)/(30 + x) = 7/5 ⇒ 5(20+x) = 7(30+x) ⇒ 100 + 5x = 210 + 7x ⇒ 2x = −110 (impossible)." },
+                    { text: "The probability 7/5 in the question is incorrect; probability cannot exceed 1. It is likely 7/10." },
+                    { text: "If 7/10: (20+x)/(30+x) = 7/10 ⇒ 200 + 10x = 210 + 7x ⇒ 3x = 10 ⇒ x = 10/3 (not an integer)." },
+                    { text: "<strong>Check the numbers in the question.</strong>", note: "Probability must be between 0 and 1. Please verify the value." }
+                ]
+            },
+            {
+                id: 15,
+                title: "Each letter of the word MALAYALAM is written on separate slips and placed in a box. A child draws one slip without looking. What is the probability of drawing the letter A? What is the probability of drawing M?",
+                steps: [
+                    { text: "The word MALAYALAM has 9 letters: M, A, L, A, Y, A, L, A, M." },
+                    { text: "Count of A = 4, count of M = 2, count of L = 2, count of Y = 1." },
+                    { text: "P(A) = 4/9." },
+                    { text: "P(M) = 2/9." },
+                    { text: "<strong>Answer: P(A) = 4/9, P(M) = 2/9</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "What is the probability that February 5, 2024 is a Sunday? (1/7, 2/7, 3/7, 4/7)",
+                steps: [
+                    { text: "February 5, 2024 is a fixed date. It was actually a Monday." },
+                    { text: "Since the date is already fixed, the probability of it being a Sunday is 0." },
+                    { text: "However, if the question means 'a random day in February 2024 is a Sunday', February 2024 has 29 days and 4 Sundays." },
+                    { text: "Then P(Sunday) = 4/29 (not among the options)." },
+                    { text: "<strong>Check the question context.</strong> If it asks about a randomly chosen day being Sunday, the answer depends on the month's calendar." }
+                ]
+            },
+            {
+                id: 17,
+                title: "In the figure, the perimeter of the large square is 32 units and the perimeter of the small square is 20 units. If a point is placed at random in the figure, what is the probability that it falls in the unshaded region?",
+                steps: [
+                    { text: "Large square perimeter = 32 ⇒ side = 8, area = 64." },
+                    { text: "Small square perimeter = 20 ⇒ side = 5, area = 25." },
+                    { text: "Unshaded area = 64 − 25 = 39." },
+                    { text: "P(unshaded) = 39/64." },
+                    { text: "<strong>Answer: 39/64</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "A bag contains 15 white beads and 25 green beads. One bead is drawn. (i) Probability it is green? (ii) Probability it is white? (iii) How many more green beads should be added so that the probability of drawing a white bead becomes 1/3?",
+                steps: [
+                    { text: "Total beads = 15 + 25 = 40." },
+                    { text: "<strong>(i)</strong> P(green) = 25/40 = 5/8." },
+                    { text: "<strong>(ii)</strong> P(white) = 15/40 = 3/8." },
+                    { text: "<strong>(iii)</strong> Let x green beads be added. Total = 40 + x, white = 15." },
+                    { text: "15/(40+x) = 1/3 ⇒ 45 = 40 + x ⇒ x = 5." },
+                    { text: "<strong>Answer: (i) 5/8, (ii) 3/8, (iii) 5 more green beads</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "A class has 30 boys and 20 girls. Another class has 25 boys and 20 girls. One student is selected from each class. (i) Total possible pairs? (ii) Probability both are boys? (iii) Probability at least one is a girl? (iv) Probability one boy and one girl?",
+                steps: [
+                    { text: "<strong>(i)</strong> Total pairs = 50 × 45 = 2250." },
+                    { text: "<strong>(ii)</strong> Both boys = 30 × 25 = 750. Probability = 750/2250 = 1/3." },
+                    { text: "<strong>(iii)</strong> At least one girl = 1 − P(both boys) = 1 − 1/3 = 2/3." },
+                    { text: "<strong>(iv)</strong> One boy and one girl = (30×20 + 20×25)/2250 = (600 + 500)/2250 = 1100/2250 = 22/45." },
+                    { text: "<strong>Answer: (i) 2250, (ii) 1/3, (iii) 2/3, (iv) 22/45</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "All two-digit numbers are written on slips and placed in a box. One slip is drawn. (i) Probability that both digits are different? (ii) Probability that the number is a perfect square? (iii) Probability that the number is even?",
+                steps: [
+                    { text: "Two-digit numbers: 10 to 99 → 90 numbers." },
+                    { text: "<strong>(i)</strong> Numbers with both digits different: total − numbers with same digits (11, 22, …, 99 = 9) = 90 − 9 = 81. Probability = 81/90 = 9/10." },
+                    { text: "<strong>(ii)</strong> Perfect squares between 10 and 99: 16, 25, 36, 49, 64, 81 → 6. Probability = 6/90 = 1/15." },
+                    { text: "<strong>(iii)</strong> Even two-digit numbers: 10, 12, …, 98 → 45 numbers. Probability = 45/90 = 1/2." },
+                    { text: "<strong>Answer: (i) 9/10, (ii) 1/15, (iii) 1/2</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

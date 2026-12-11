@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCERT Maths Practice · Select Language & Chapter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #e9f0f5 0%, #d4e0eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+        .card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 42px;
+            box-shadow: 0 30px 60px -15px rgba(0, 30, 50, 0.3), 0 15px 30px -10px rgba(0,0,0,0.1);
+            padding: 40px 48px 48px;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #12324b;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 4px 18px;
+            border-radius: 60px;
+            letter-spacing: 0.3px;
+        }
+        .subhead {
+            color: #3b6080;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            border-left: 5px solid #2d7fa8;
+            padding-left: 20px;
+            font-weight: 400;
+        }
+
+        /* Language selector */
+        .lang-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .lang-btn {
+            background: #fff;
+            border: 3px solid #b8d0e2;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3b5c;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            flex: 0 0 auto;
+        }
+        .lang-btn:hover {
+            background: #e3effa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px rgba(30,59,92,0.3);
+        }
+        .lang-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: #fff;
+            box-shadow: 0 12px 22px -8px #1e3b5c;
+        }
+        .lang-btn .flag {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        /* Random paper action strip */
+        .action-strip {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e1effa 100%);
+            border: 2px dashed #b0cde3;
+            border-radius: 28px;
+            padding: 20px 28px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .action-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .action-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0e2a40;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-sub {
+            font-size: 0.9rem;
+            color: #4f6b82;
+        }
+        .random-btn {
+            background: linear-gradient(135deg, #2d7fa8 0%, #1e3b5c 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 10px 20px -8px #1e3b5c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .random-btn:hover {
+            background: linear-gradient(135deg, #3a92bd 0%, #2d5f8a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 26px -10px #1e3b5c;
+        }
+
+        /* Chapter grid */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 8px;
+        }
+        .chapter-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 22px 22px 18px;
+            text-decoration: none;
+            color: #11324b;
+            box-shadow: 0 6px 16px -6px rgba(0,0,0,0.06);
+            border: 2px solid #dbe8f2;
+            transition: all 0.18s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .chapter-card:hover {
+            transform: translateY(-4px);
+            border-color: #4f8bb9;
+            box-shadow: 0 20px 30px -12px rgba(30,59,92,0.25);
+            background: #f7fcff;
+        }
+        .chapter-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e3b5c;
+            background: #e3eef8;
+            display: inline-block;
+            width: fit-content;
+            padding: 4px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.4px;
+        }
+        .chapter-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-top: 4px;
+            color: #0e2a40;
+        }
+        .chapter-desc {
+            font-size: 0.85rem;
+            color: #5e7f9a;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 700px) {
+            .card {
+                padding: 28px 20px 32px;
+                border-radius: 32px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .lang-btn {
+                padding: 12px 26px;
+                font-size: 1rem;
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .action-strip {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 18px 20px;
+                text-align: center;
+            }
+            .action-title {
+                justify-content: center;
+            }
+            .random-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .chapter-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .chapter-title {
+                font-size: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            📘 SCERT Maths Practice
+            <span>Kerala · Units 1–13</span>
+        </h1>
+        <div class="subhead">Choose a language, then pick a chapter to start practising.</div>
+
+        <!-- Language selector -->
+        <div class="lang-row">
+            <button class="lang-btn active" data-lang="mal" onclick="selectLang('mal')">
+                <span class="flag">🇮🇳</span> മലയാളം
+            </button>
+            <button class="lang-btn" data-lang="eng" onclick="selectLang('eng')">
+                <span class="flag">🌐</span> English
+            </button>
+        </div>
+
+        <!-- Random question paper action strip -->
+        <div class="action-strip">
+            <div class="action-text">
+                <div class="action-title">🎲 Random Question Paper</div>
+                <div class="action-sub" id="actionSub">Generate a new 13-question paper (one from each chapter).</div>
+            </div>
+            <a class="random-btn" id="randomBtn" href="random-paper-mal.html" target="_blank">Generate Paper →</a>
+        </div>
+
+        <!-- Chapter grid -->
+        <div class="chapter-grid" id="chapterGrid">
+            <!-- filled by JS -->
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  CHAPTER DATA
+        // ================================================================
+        const chapters = [
+            { num: '1',  file: '10.1',  mal: 'സമാന്തരശ്രേണികൾ',              eng: 'Arithmetic Sequences',              descMal: 'പദങ്ങൾ, പൊതുവ്യത്യാസം, തുകകൾ',                 descEng: 'Terms, common difference, sums' },
+            { num: '2',  file: '10.2',  mal: 'വൃത്തങ്ങളും കോണുകളും',            eng: 'Circles and Angles',                descMal: 'ചാപങ്ങൾ, കേന്ദ്രകോണുകൾ, ചക്രീയ ചതുർഭുജങ്ങൾ', descEng: 'Arcs, central angles, cyclic quadrilaterals' },
+            { num: '3',  file: '10.3',  mal: 'സമാന്തരശ്രേണിയും ബീജഗണിതവും',    eng: 'Arithmetic Sequences and Algebra',  descMal: 'ബീജഗണിതരൂപം, തുകകൾ',                         descEng: 'Algebraic form, sums' },
+            { num: '4',  file: '10.4',  mal: 'രണ്ടാംകൃതി സമവാക്യങ്ങൾ',          eng: 'Quadratic Equations',               descMal: 'വർഗമൂലം, പൂർണ്ണവർഗ്ഗം',                       descEng: 'Square roots, completing the square' },
+            { num: '5',  file: '10.5',  mal: 'ത്രികോണമിതി',                    eng: 'Trigonometry',                      descMal: 'sin, cos, tan, ഉയരങ്ങളും അകലങ്ങളും',            descEng: 'sin, cos, tan, heights and distances' },
+            { num: '6',  file: '10.6',  mal: 'സ്ഥിതിവിവരക്കണക്ക്',              eng: 'Statistics',                        descMal: 'മാധ്യം, മധ്യമം, ബഹുലകം',                        descEng: 'Mean, median, mode' },
+            { num: '7',  file: '10.7',  mal: 'സൂചകസംഖ്യകൾ',                    eng: 'Coordinate Geometry',               descMal: 'ബിന്ദുക്കൾ, ദൂരസൂത്രം',                         descEng: 'Points, distance formula' },
+            { num: '8',  file: '10.8',  mal: 'തൊടുവരകൾ',                        eng: 'Tangents',                          descMal: 'തൊടുവര ഗുണങ്ങൾ, നിർമ്മിതികൾ',                descEng: 'Tangent properties, constructions' },
+            { num: '9',  file: '10.9',  mal: 'ബഹുപദങ്ങളും സമവാക്യങ്ങളും',        eng: 'Polynomials and Equations',         descMal: 'ഗുണനം, ഘടകങ്ങൾ, സമവാക്യങ്ങൾ',                  descEng: 'Multiplication, factors, equations' },
+            { num: '10', file: '10.10', mal: 'വൃത്തങ്ങളും വരകളും',               eng: 'Circles and Lines',                 descMal: 'ഞാണുകൾ, തൊടുവര–ഛേദരേഖ',                      descEng: 'Chords, tangent–secant theorems' },
+            { num: '11', file: '10.11', mal: 'ജ്യാമിതിയും ബീജഗണിതവും',          eng: 'Geometry and Algebra',              descMal: 'സാമാന്തരികങ്ങൾ, മധ്യബിന്ദു, ചരിവ്',             descEng: 'Parallelograms, midpoint, slope' },
+            { num: '12', file: '10.12', mal: 'ഘനരൂപങ്ങൾ',                       eng: 'Solids',                            descMal: 'സ്തൂപിക, വൃത്തസ്തൂപിക, ഗോളം',                   descEng: 'Pyramids, cones, spheres' },
+            { num: '13', file: '10.13', mal: 'സ്ഥിതിവിവരക്കണക്ക് (മധ്യമം)',      eng: 'Statistics (Median)',               descMal: 'മധ്യമം, ആവൃത്തി പട്ടിക',                       descEng: 'Median, frequency tables' }
+        ];
+
+        // ================================================================
+        //  STATE
+        // ================================================================
+        let currentLang = 'mal';
+
+        // ================================================================
+        //  RENDER CHAPTER CARDS
+        // ================================================================
+        function renderChapters(lang) {
+            const grid = document.getElementById('chapterGrid');
+            grid.innerHTML = '';
+
+            chapters.forEach(ch => {
+                const title = lang === 'mal' ? ch.mal : ch.eng;
+                const desc  = lang === 'mal' ? ch.descMal : ch.descEng;
+                const href  = `${lang}/${ch.file}.${lang}.html`;
+
+                const a = document.createElement('a');
+                a.className = 'chapter-card';
+                a.href = href;
+                a.innerHTML = `
+                    <div class="chapter-num">Unit ${ch.num}</div>
+                    <div class="chapter-title">${title}</div>
+                    <div class="chapter-desc">${desc}</div>
+                `;
+                grid.appendChild(a);
+            });
+        }
+
+        // ================================================================
+        //  UPDATE RANDOM PAPER LINK
+        // ================================================================
+        function updateRandomLink(lang) {
+            const btn = document.getElementById('randomBtn');
+            const sub = document.getElementById('actionSub');
+            if (lang === 'mal') {
+                btn.href = 'random-paper-mal.html';
+                btn.textContent = 'പേപ്പർ ജനറേറ്റ് ചെയ്യുക →';
+                sub.textContent = 'ഓരോ ചാപ്റ്ററിൽ നിന്നും ഓരോ ചോദ്യം · ആകെ 13 ചോദ്യങ്ങൾ';
+            } else {
+                btn.href = 'random-paper-eng.html';
+                btn.textContent = 'Generate Paper →';
+                sub.textContent = 'One question from each chapter · 13 questions total';
+            }
+        }
+
+        // ================================================================
+        //  SELECT LANGUAGE
+        // ================================================================
+        function selectLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            renderChapters(lang);
+            updateRandomLink(lang);
+        }
+
+        // ================================================================
+        //  INITIAL RENDER
+        // ================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderChapters('mal');
+            updateRandomLink('mal');
+        });
+    </script>
+</body>
+</html>

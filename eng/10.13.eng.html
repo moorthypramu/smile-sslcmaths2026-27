@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics · SCERT Maths 13 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Statistics <span>SCERT Maths 13</span></h1>
+        <div class="subhead">Median of raw data, frequency tables, and grouped data · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📊 Statistics</span>
+            <span>Kerala SCERT · Chapter 13</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Chapter 13: Statistics)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "Find the median of the numbers: 12, 5, 18, 14, 22, 6, 10.",
+                steps: [
+                    { text: "Arrange the numbers in ascending order: 5, 6, 10, 12, 14, 18, 22." },
+                    { text: "Number of values = 7 (odd)." },
+                    { text: "Median = ((n+1)/2)th term = 4th term." },
+                    { text: "4th term = 12." },
+                    { text: "<strong>Median = 12</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "The marks obtained by 10 students are: 32, 41, 20, 15, 42, 50, 36, 40, 45, 38. Find the median mark.",
+                steps: [
+                    { text: "Arrange in ascending order: 15, 20, 32, 36, 38, 40, 41, 42, 45, 50." },
+                    { text: "Number of values = 10 (even)." },
+                    { text: "Median = average of 5th and 6th terms." },
+                    { text: "5th term = 38, 6th term = 40." },
+                    { text: "Median = (38+40)/2 = 78/2 = 39." },
+                    { text: "<strong>Median = 39</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Find the median of: (i) 5, 10, 18, 9, 16, 25, 22",
+                steps: [
+                    { text: "Arrange in ascending order: 5, 9, 10, 16, 18, 22, 25." },
+                    { text: "Number of values = 7 (odd)." },
+                    { text: "Median = 4th term = 16." },
+                    { text: "<strong>Median = 16</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Find the median of: (ii) 42, 38, 36, 50, 40, 32, 43, 29",
+                steps: [
+                    { text: "Arrange in ascending order: 29, 32, 36, 38, 40, 42, 43, 50." },
+                    { text: "Number of values = 8 (even)." },
+                    { text: "Median = average of 4th and 5th terms = (38+40)/2 = 39." },
+                    { text: "<strong>Median = 39</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Find the median of: (iii) 102, 105, 120, 106, 125, 132, 121, 130, 124, 112",
+                steps: [
+                    { text: "Arrange in ascending order: 102, 105, 106, 112, 120, 121, 124, 125, 130, 132." },
+                    { text: "Number of values = 10 (even)." },
+                    { text: "Median = average of 5th and 6th terms = (120+121)/2 = 120.5." },
+                    { text: "<strong>Median = 120.5</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Find the median of: (iv) 18, 21, 17, 24, 20",
+                steps: [
+                    { text: "Arrange in ascending order: 17, 18, 20, 21, 24." },
+                    { text: "Number of values = 5 (odd)." },
+                    { text: "Median = 3rd term = 20." },
+                    { text: "<strong>Median = 20</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "The weights (in kg) of 7 students are: 32, 40, 38, 42, 30, 34, 38. Find the median weight.",
+                steps: [
+                    { text: "Arrange in ascending order: 30, 32, 34, 38, 38, 40, 42." },
+                    { text: "Number of values = 7 (odd)." },
+                    { text: "Median = 4th term = 38." },
+                    { text: "<strong>Median weight = 38 kg</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Find the median of the first 9 even numbers.",
+                steps: [
+                    { text: "First 9 even numbers: 2, 4, 6, 8, 10, 12, 14, 16, 18." },
+                    { text: "Number of values = 9 (odd)." },
+                    { text: "Median = 5th term = 10." },
+                    { text: "<strong>Median = 10</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "The marks obtained by 10 students are: 30, 28, 25, 32, 20, 36, 24, 33, 27, 38. Find the median.",
+                steps: [
+                    { text: "Arrange in ascending order: 20, 24, 25, 27, 28, 30, 32, 33, 36, 38." },
+                    { text: "Number of values = 10 (even)." },
+                    { text: "Median = average of 5th and 6th terms = (28+30)/2 = 29." },
+                    { text: "<strong>Median = 29</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "The frequency distribution of weights is: 30→3, 40→6, 50→8, 60→12, 70→9, 80→3. Total = 41. Find the median weight.",
+                steps: [
+                    { text: "Total frequency n = 41 (odd). Median is the weight of the ((41+1)/2)th = 21st person." },
+                    { text: "Cumulative frequencies: up to 30 → 3, up to 40 → 9, up to 50 → 17, up to 60 → 29." },
+                    { text: "The 21st person falls in the 'up to 60' group (since 17 < 21 ≤ 29)." },
+                    { text: "So the median weight = 60 kg." },
+                    { text: "<strong>Median weight = 60 kg</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Monthly income of 45 families: 5000→4, 5500→6, 6000→8, 6500→10, 7000→9, 7500→7, 8000→1. Find the median income.",
+                steps: [
+                    { text: "Total n = 45 (odd). Median is the ((45+1)/2)th = 23rd family's income." },
+                    { text: "Cumulative frequencies: 5000→4, 5500→10, 6000→18, 6500→28, 7000→37, 7500→44, 8000→45." },
+                    { text: "The 23rd family falls in the 6500 group (since 18 < 23 ≤ 28)." },
+                    { text: "<strong>Median income = ₹6500</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Daily wages of workers: 650→5, 750→8, 850→9, 950→11, 1050→7, 1150→6. Find the median wage.",
+                steps: [
+                    { text: "Total n = 5+8+9+11+7+6 = 46 (even). Median is the average of 23rd and 24th workers' wages." },
+                    { text: "Cumulative frequencies: 650→5, 750→13, 850→22, 950→33, 1050→40, 1150→46." },
+                    { text: "23rd worker falls in the 950 group (since 22 < 23 ≤ 33)." },
+                    { text: "24th worker also falls in the 950 group." },
+                    { text: "Median wage = (950+950)/2 = 950." },
+                    { text: "<strong>Median wage = ₹950</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Ages of members in a unit: 20-30→5, 30-40→10, 40-50→5, 50-60→8, 60-70→4, 70-80→3. Total = 35. Find the median age.",
+                steps: [
+                    { text: "Total n = 35 (odd). Median is the ((35+1)/2)th = 18th member's age." },
+                    { text: "Cumulative frequencies: <30→5, <40→15, <50→20, <60→28, <70→32, <80→35." },
+                    { text: "The 18th member falls in the 40-50 class (since 15 < 18 ≤ 20)." },
+                    { text: "Class width = 10, frequency of median class = 5, cumulative frequency before = 15." },
+                    { text: "Median = L + [(n/2 − cf)/f] × h = 40 + [(17.5 − 15)/5] × 10 = 40 + (2.5/5)×10 = 40 + 5 = 45." },
+                    { text: "<strong>Median age = 45 years</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Ages of workers: 20-30→9, 30-40→10, 40-50→8, 50-60→5, 60-70→1. (i) Which worker's age is taken as median? (ii) Find the median age.",
+                steps: [
+                    { text: "Total n = 9+10+8+5+1 = 33 (odd)." },
+                    { text: "<strong>(i)</strong> Median is the ((33+1)/2)th = 17th worker's age." },
+                    { text: "<strong>(ii)</strong> Cumulative frequencies: <30→9, <40→19, <50→27, <60→32, <70→33." },
+                    { text: "17th worker falls in the 30-40 class (since 9 < 17 ≤ 19)." },
+                    { text: "Median = 30 + [(16.5 − 9)/10] × 10 = 30 + 7.5 = 37.5." },
+                    { text: "<strong>Median age = 37.5 years</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Daily wages: 800-900→5, 900-1000→7, 1000-1100→6, 1100-1200→10, 1200-1300→15, 1300-1400→2. (i) Which worker's wage is the median? (ii) Find the median wage.",
+                steps: [
+                    { text: "Total n = 5+7+6+10+15+2 = 45 (odd)." },
+                    { text: "<strong>(i)</strong> Median is the ((45+1)/2)th = 23rd worker's wage." },
+                    { text: "<strong>(ii)</strong> Cumulative frequencies: <900→5, <1000→12, <1100→18, <1200→28, <1300→43, <1400→45." },
+                    { text: "23rd worker falls in the 1100-1200 class (since 18 < 23 ≤ 28)." },
+                    { text: "Median = 1100 + [(22.5 − 18)/10] × 100 = 1100 + 4.5 × 10 = 1145." },
+                    { text: "<strong>Median wage = ₹1145</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Electricity usage of families: 80-100→8, 100-120→12, 120-140→10, 140-160→9, 160-180→6. (i) Which family's usage is the median? (ii) Which is the median class? (iii) Find the median usage.",
+                steps: [
+                    { text: "Total n = 8+12+10+9+6 = 45 (odd)." },
+                    { text: "<strong>(i)</strong> Median is the ((45+1)/2)th = 23rd family's usage." },
+                    { text: "Cumulative frequencies: <100→8, <120→20, <140→30, <160→39, <180→45." },
+                    { text: "<strong>(ii)</strong> The 23rd family falls in the 120-140 class (since 20 < 23 ≤ 30). So the median class is 120-140." },
+                    { text: "<strong>(iii)</strong> Median = 120 + [(22.5 − 20)/10] × 20 = 120 + (2.5/10)×20 = 120 + 5 = 125." },
+                    { text: "<strong>Median usage = 125 units</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

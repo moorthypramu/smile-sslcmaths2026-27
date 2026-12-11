@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ജ്യാമിതിയും ബീജഗണിതവും · SCERT ഗണിതം 11 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 ജ്യാമിതിയും ബീജഗണിതവും <span>SCERT ഗണിതം 11</span></h1>
+        <div class="subhead">സാമാന്തരികങ്ങൾ, മധ്യബിന്ദു, ചരിവ്, വരയുടെ സമവാക്യം, വൃത്തത്തിന്റെ സമവാക്യം · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">📐 ജ്യാമിതിയും ബീജഗണിതവും</span>
+            <span>കേരള SCERT · അധ്യായം 11</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (അധ്യായം 11: ജ്യാമിതിയും ബീജഗണിതവും)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "ഒരു സാമാന്തരികത്തിന്റെ എതിർമൂലകളുടെ സൂചകസംഖ്യകളുടെ തുക തുല്യമാണ്. (x₁, y₁), (x₂, y₂), (x₃, y₃), (x₄, y₄) എന്നിവ സാമാന്തരികത്തിന്റെ മൂലകളാണെങ്കിൽ x₁ + x₃ = x₂ + x₄ എന്നും y₁ + y₃ = y₂ + y₄ എന്നും തെളിയിക്കുക.",
+                steps: [
+                    { text: "സാമാന്തരികത്തിന്റെ വികർണ്ണങ്ങൾ പരസ്പരം സമഭാഗം ചെയ്യുന്നു." },
+                    { text: "അതിനാൽ വികർണ്ണങ്ങളുടെ മധ്യബിന്ദു ഒന്നുതന്നെയാണ്." },
+                    { text: "മധ്യബിന്ദുവിന്റെ സൂചകസംഖ്യകൾ: ((x₁+x₃)/2, (y₁+y₃)/2) = ((x₂+x₄)/2, (y₂+y₄)/2)." },
+                    { text: "അതിനാൽ x₁ + x₃ = x₂ + x₄, y₁ + y₃ = y₂ + y₄." },
+                    { text: "<strong>തെളിയിച്ചു.</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "താഴെ തന്നിരിക്കുന്ന ഓരോ ജോടി ബിന്ദുക്കൾ യോജിപ്പിക്കുന്ന വരയുടെ മധ്യബിന്ദുവിന്റെ സൂചകസംഖ്യകൾ എഴുതുക: (i) (3,1), (11,1) (ii) (2,3), (8,3) (iii) (−1,2), (7,2) (iv) (1,2), (1,6) (v) (−3,−5), (−3,1)",
+                steps: [
+                    { text: "മധ്യബിന്ദു സൂത്രം: ((x₁+x₂)/2, (y₁+y₂)/2)." },
+                    { text: "<strong>(i)</strong> ((3+11)/2, (1+1)/2) = (7, 1)." },
+                    { text: "<strong>(ii)</strong> ((2+8)/2, (3+3)/2) = (5, 3)." },
+                    { text: "<strong>(iii)</strong> ((−1+7)/2, (2+2)/2) = (3, 2)." },
+                    { text: "<strong>(iv)</strong> ((1+1)/2, (2+6)/2) = (1, 4)." },
+                    { text: "<strong>(v)</strong> ((−3−3)/2, (−5+1)/2) = (−3, −2)." }
+                ]
+            },
+            {
+                id: 3,
+                title: "A(2,3), B(6,7) എന്നീ ബിന്ദുക്കൾ യോജിപ്പിക്കുന്ന വരയുടെ മധ്യബിന്ദു M-ന്റെ സൂചകസംഖ്യകൾ കണ്ടെത്തുക.",
+                steps: [
+                    { text: "മധ്യബിന്ദു സൂത്രം: ((x₁+x₂)/2, (y₁+y₂)/2)." },
+                    { text: "= ((2+6)/2, (3+7)/2)." },
+                    { text: "= (4, 5)." },
+                    { text: "<strong>M = (4, 5)</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "AB എന്ന വരയെ 1:2 എന്ന അംശബന്ധത്തിൽ ഭാഗിക്കുന്ന ബിന്ദു P-യുടെ സൂചകസംഖ്യകൾ കണക്കാക്കുക. A(3,4), B(9,7).",
+                steps: [
+                    { text: "x-സൂചകസംഖ്യയിലെ മാറ്റം = 9 − 3 = 6." },
+                    { text: "y-സൂചകസംഖ്യയിലെ മാറ്റം = 7 − 4 = 3." },
+                    { text: "A-യിൽ നിന്ന് P-യിലേക്കുള്ള മാറ്റം മൊത്തം മാറ്റത്തിന്റെ 1/3 ഭാഗമാണ് (1:2 അംശബന്ധം)." },
+                    { text: "x-ലെ മാറ്റം = 6 × (1/3) = 2." },
+                    { text: "y-ലെ മാറ്റം = 3 × (1/3) = 1." },
+                    { text: "P = (3+2, 4+1) = (5, 5)." },
+                    { text: "<strong>P = (5, 5)</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "താഴെ തന്നിരിക്കുന്ന ഓരോ ജോടി ബിന്ദുക്കൾ യോജിപ്പിക്കുന്ന വരയിലെ മറ്റ് രണ്ട് ബിന്ദുക്കളുടെ സൂചകസംഖ്യകൾ കണക്കാക്കുക: (i) (2,0), (3,2) (ii) (3,1), (5,4) (iii) (−2,3), (1,5) (iv) (−1,−2), (3,3) (v) (0,3), (2,7)",
+                steps: [
+                    { text: "വരയിലെ ബിന്ദുക്കൾ തമ്മിലുള്ള മാറ്റം സ്ഥിരമാണ്." },
+                    { text: "<strong>(i)</strong> x-മാറ്റം = 1, y-മാറ്റം = 2. അടുത്ത ബിന്ദുക്കൾ: (3+1, 2+2) = (4,4), (4+1, 4+2) = (5,6)." },
+                    { text: "<strong>(ii)</strong> x-മാറ്റം = 2, y-മാറ്റം = 3. അടുത്ത ബിന്ദുക്കൾ: (5+2, 4+3) = (7,7), (7+2, 7+3) = (9,10)." },
+                    { text: "<strong>(iii)</strong> x-മാറ്റം = 3, y-മാറ്റം = 2. അടുത്ത ബിന്ദുക്കൾ: (1+3, 5+2) = (4,7), (4+3, 7+2) = (7,9)." },
+                    { text: "<strong>(iv)</strong> x-മാറ്റം = 4, y-മാറ്റം = 5. അടുത്ത ബിന്ദുക്കൾ: (3+4, 3+5) = (7,8), (7+4, 8+5) = (11,13)." },
+                    { text: "<strong>(v)</strong> x-മാറ്റം = 2, y-മാറ്റം = 4. അടുത്ത ബിന്ദുക്കൾ: (2+2, 7+4) = (4,11), (4+2, 11+4) = (6,15)." }
+                ]
+            },
+            {
+                id: 6,
+                title: "താഴെ കൊടുത്തിരിക്കുന്ന ബിന്ദുക്കളിലൂടെ കടന്നുപോകുന്ന വരയുടെ ചരിവ് കണക്കാക്കുക: (i) (0,2), (6,4) (ii) (3,1), (−2,6) (iii) (4,7), (6,10) (iv) (5,−3), (4,−2) (v) (4,6), (6,3)",
+                steps: [
+                    { text: "ചരിവ് = (y₂ − y₁) / (x₂ − x₁)." },
+                    { text: "<strong>(i)</strong> (4−2)/(6−0) = 2/6 = 1/3." },
+                    { text: "<strong>(ii)</strong> (6−1)/(−2−3) = 5/(−5) = −1." },
+                    { text: "<strong>(iii)</strong> (10−7)/(6−4) = 3/2." },
+                    { text: "<strong>(iv)</strong> (−2−(−3))/(4−5) = (1)/(−1) = −1." },
+                    { text: "<strong>(v)</strong> (3−6)/(6−4) = (−3)/2 = −3/2." }
+                ]
+            },
+            {
+                id: 7,
+                title: "(1,4), (5,2), (3,6) എന്നീ ബിന്ദുക്കൾ ഒരേ വരയിലാണോ എന്ന് പരിശോധിക്കുക?",
+                steps: [
+                    { text: "(1,4), (5,2) എന്നിവയിലൂടെയുള്ള ചരിവ് = (2−4)/(5−1) = −2/4 = −1/2." },
+                    { text: "(1,4), (3,6) എന്നിവയിലൂടെയുള്ള ചരിവ് = (6−4)/(3−1) = 2/2 = 1." },
+                    { text: "ചരിവുകൾ തുല്യമല്ല (−1/2 ≠ 1)." },
+                    { text: "<strong>അതിനാൽ മൂന്ന് ബിന്ദുക്കളും ഒരേ വരയിലല്ല.</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "(4,3) എന്ന ബിന്ദുവിലൂടെ കടന്നുപോകുന്ന ഒരു വരയുടെ ചരിവ് 1/2 ആണ്. ഈ വരയിലെ മറ്റ് രണ്ട് ബിന്ദുക്കളുടെ സൂചകസംഖ്യകൾ കണക്കാക്കുക.",
+                steps: [
+                    { text: "ചരിവ് = 1/2 ⇒ x-ലെ മാറ്റം 2 ആകുമ്പോൾ y-ലെ മാറ്റം 1." },
+                    { text: "ബിന്ദു (4,3) ൽ നിന്ന് തുടങ്ങുക." },
+                    { text: "അടുത്ത ബിന്ദു: (4+2, 3+1) = (6,4)." },
+                    { text: "അതിനടുത്ത ബിന്ദു: (6+2, 4+1) = (8,5)." },
+                    { text: "<strong>മറ്റ് രണ്ട് ബിന്ദുക്കൾ: (6,4), (8,5)</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "(2,5) എന്ന ബിന്ദുവിലൂടെ കടന്നുപോകുന്ന ഒരു വരയുടെ ചരിവ് 1/3 ആണ്. താഴെ തന്നിരിക്കുന്ന ബിന്ദുക്കൾ ഈ വരയിലാണോ എന്ന് പരിശോധിക്കുക: i) (5,6) ii) (3,8) iii) (9,−7) iv) (17,10)",
+                steps: [
+                    { text: "വരയുടെ സമവാക്യം: y − 5 = (1/3)(x − 2) ⇒ 3y − 15 = x − 2 ⇒ x − 3y + 13 = 0." },
+                    { text: "<strong>i) (5,6):</strong> 5 − 3(6) + 13 = 5 − 18 + 13 = 0 ⇒ അതെ, വരയിൽ ഉണ്ട്." },
+                    { text: "<strong>ii) (3,8):</strong> 3 − 3(8) + 13 = 3 − 24 + 13 = −8 ≠ 0 ⇒ ഇല്ല." },
+                    { text: "<strong>iii) (9,−7):</strong> 9 − 3(−7) + 13 = 9 + 21 + 13 = 43 ≠ 0 ⇒ ഇല്ല." },
+                    { text: "<strong>iv) (17,10):</strong> 17 − 3(10) + 13 = 17 − 30 + 13 = 0 ⇒ അതെ, വരയിൽ ഉണ്ട്." }
+                ]
+            },
+            {
+                id: 10,
+                title: "താഴെ പറഞ്ഞിരിക്കുന്ന ഓരോ ജോടി ബിന്ദുക്കളെയും യോജിപ്പിക്കുന്ന വരകളുടെ സമവാക്യം എഴുതുക: i) (3,0), (5,1) ii) (0,2), (1,3) iii) (−1,2), (6,4) iv) (5,3), (8,5) v) (3,5), (7,4)",
+                steps: [
+                    { text: "ചരിവ് കണ്ടെത്തി, y − y₁ = m(x − x₁) ഉപയോഗിക്കുക." },
+                    { text: "<strong>i)</strong> m = (1−0)/(5−3) = 1/2. y − 0 = (1/2)(x − 3) ⇒ x − 2y − 3 = 0." },
+                    { text: "<strong>ii)</strong> m = (3−2)/(1−0) = 1. y − 2 = 1(x − 0) ⇒ x − y + 2 = 0." },
+                    { text: "<strong>iii)</strong> m = (4−2)/(6+1) = 2/7. y − 2 = (2/7)(x + 1) ⇒ 2x − 7y + 16 = 0." },
+                    { text: "<strong>iv)</strong> m = (5−3)/(8−5) = 2/3. y − 3 = (2/3)(x − 5) ⇒ 2x − 3y − 1 = 0." },
+                    { text: "<strong>v)</strong> m = (4−5)/(7−3) = −1/4. y − 5 = (−1/4)(x − 3) ⇒ x + 4y − 23 = 0." }
+                ]
+            },
+            {
+                id: 11,
+                title: "i) (2,4), (5,10) എന്നീ ബിന്ദുക്കൾ യോജിപ്പിക്കുന്ന വരയുടെ ചരിവ് കണക്കാക്കുക. ii) വരയുടെ സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "<strong>i)</strong> ചരിവ് = (10−4)/(5−2) = 6/3 = 2." },
+                    { text: "<strong>ii)</strong> y − 4 = 2(x − 2) ⇒ y − 4 = 2x − 4 ⇒ 2x − y = 0." },
+                    { text: "<strong>i) ചരിവ് = 2, ii) സമവാക്യം: 2x − y = 0</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "i) (1,1), (2,3) എന്നീ ബിന്ദുക്കൾ യോജിപ്പിക്കുന്ന വരയുടെ സമവാക്യം എഴുതുക. ii) (x, y) എന്ന ബിന്ദു ഈ വരയിലാണെങ്കിൽ (x+1, y+2) എന്ന ബിന്ദുവും ഈ വരയിൽ തന്നെയാണെന്ന് തെളിയിക്കുക.",
+                steps: [
+                    { text: "<strong>i)</strong> ചരിവ് = (3−1)/(2−1) = 2/1 = 2. y − 1 = 2(x − 1) ⇒ 2x − y − 1 = 0." },
+                    { text: "<strong>ii)</strong> (x, y) വരയിൽ ഉണ്ടെങ്കിൽ 2x − y − 1 = 0." },
+                    { text: "(x+1, y+2) പരിശോധിക്കുക: 2(x+1) − (y+2) − 1 = 2x + 2 − y − 2 − 1 = 2x − y − 1 = 0." },
+                    { text: "അതിനാൽ (x+1, y+2) എന്ന ബിന്ദുവും വരയിൽ ഉണ്ട്." },
+                    { text: "<strong>i) 2x − y − 1 = 0, ii) തെളിയിച്ചു.</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "വൃത്തകേന്ദ്രം (0,0), ആരം 3 യൂണിറ്റ് ആയ വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "ആധാരബിന്ദു കേന്ദ്രവും ആരം r ഉം ആയ വൃത്തത്തിന്റെ സമവാക്യം: x² + y² = r²." },
+                    { text: "r = 3 ⇒ x² + y² = 9." },
+                    { text: "<strong>സമവാക്യം: x² + y² = 9</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "ആധാരബിന്ദു കേന്ദ്രവും ആരം 4 യൂണിറ്റുമായ വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക. ഈ വൃത്തത്തിലെ 2 ബിന്ദുക്കളുടെ സൂചകസംഖ്യകൾ എഴുതുക.",
+                steps: [
+                    { text: "സമവാക്യം: x² + y² = 16." },
+                    { text: "ചില ബിന്ദുക്കൾ: (4,0), (0,4), (−4,0), (0,−4)." },
+                    { text: "<strong>സമവാക്യം: x² + y² = 16, ബിന്ദുക്കൾ: (4,0), (0,4)</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "വൃത്തകേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകൾ (3,4), ആരം 8 യൂണിറ്റ് ആയ വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "കേന്ദ്രം (h,k), ആരം r ആയ വൃത്തത്തിന്റെ സമവാക്യം: (x−h)² + (y−k)² = r²." },
+                    { text: "(x−3)² + (y−4)² = 64." },
+                    { text: "<strong>സമവാക്യം: (x−3)² + (y−4)² = 64</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "വൃത്തകേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകൾ (−2,4), ആരം 5 യൂണിറ്റ് ആയ വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "(x−(−2))² + (y−4)² = 5²." },
+                    { text: "(x+2)² + (y−4)² = 25." },
+                    { text: "<strong>സമവാക്യം: (x+2)² + (y−4)² = 25</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "വൃത്തകേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകൾ (−1,−3), ആരം 7 യൂണിറ്റ് ആയ വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "(x+1)² + (y+3)² = 49." },
+                    { text: "<strong>സമവാക്യം: (x+1)² + (y+3)² = 49</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "ഒരു വൃത്തത്തിലെ വ്യാസത്തിന്റെ അറ്റങ്ങളുടെ സൂചകസംഖ്യകൾ (1,2), (7,10) ആണ്. i) വൃത്തകേന്ദ്രത്തിന്റെ സൂചകസംഖ്യ എന്താണ്? ii) വൃത്തത്തിന്റെ സമവാക്യം എഴുതുക?",
+                steps: [
+                    { text: "<strong>i)</strong> കേന്ദ്രം = മധ്യബിന്ദു = ((1+7)/2, (2+10)/2) = (4, 6)." },
+                    { text: "ആരം = (1/2)√[(7−1)² + (10−2)²] = (1/2)√(36+64) = (1/2)(10) = 5." },
+                    { text: "<strong>ii)</strong> സമവാക്യം: (x−4)² + (y−6)² = 25." },
+                    { text: "<strong>i) (4,6), ii) (x−4)² + (y−6)² = 25</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "ഒരു വൃത്തത്തിന്റെ സമവാക്യം (x−1)² + (y−2)² = 16 ആണ്. ഇതിന്റെ കേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകളും ആരവും കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "താരതമ്യം ചെയ്യുക: (x−h)² + (y−k)² = r²." },
+                    { text: "h = 1, k = 2, r² = 16 ⇒ r = 4." },
+                    { text: "<strong>കേന്ദ്രം = (1, 2), ആരം = 4</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "ഒരു വൃത്തത്തിന്റെ സമവാക്യം x² + y² − 4x − 6y − 12 = 0 ആണ്. കേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകളും ആരവും കണ്ടുപിടിക്കുക.",
+                steps: [
+                    { text: "x² − 4x + y² − 6y = 12." },
+                    { text: "വർഗ്ഗം പൂർത്തിയാക്കുക: (x² − 4x + 4) + (y² − 6y + 9) = 12 + 4 + 9." },
+                    { text: "(x−2)² + (y−3)² = 25." },
+                    { text: "കേന്ദ്രം = (2, 3), ആരം = 5." },
+                    { text: "<strong>കേന്ദ്രം = (2, 3), ആരം = 5</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "ചിത്രത്തിൽ A, B എന്നീ ബിന്ദുക്കളുടെ സൂചകസംഖ്യകൾ (6,0), (0,8). AB എന്ന വര വ്യാസമായ വൃത്തത്തിന്റെ i) കേന്ദ്രത്തിന്റെ സൂചകസംഖ്യകൾ എന്താണ്? ii) ആരം കണ്ടുപിടിക്കുക. iii) സമവാക്യം എഴുതുക.",
+                steps: [
+                    { text: "<strong>i)</strong> കേന്ദ്രം = മധ്യബിന്ദു = ((6+0)/2, (0+8)/2) = (3, 4)." },
+                    { text: "<strong>ii)</strong> ആരം = (1/2)√[(6−0)² + (0−8)²] = (1/2)√(36+64) = 5." },
+                    { text: "<strong>iii)</strong> സമവാക്യം: (x−3)² + (y−4)² = 25." },
+                    { text: "<strong>i) (3,4), ii) ആരം = 5, iii) (x−3)² + (y−4)² = 25</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>
